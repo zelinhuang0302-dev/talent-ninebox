@@ -1,0 +1,32 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+server.log
+*.zip
+
+# Local imported/exported people data
+data/uploads/
+data/exports/
+data/人才档案/
+data/人才档案_HRBP拆分/
+data/盘点结果/
+data/报告生成/materials/
+data/报告生成/skills/
+data_update_backups/
+data/权限配置/hrbp_permissions.json
+
+# Runtime data and secrets
+data/ai_config.json
+data/app_settings.json
+data/talent_review_2026.json
+data/people_profiles.json
+data/employee_manager_map.json
+data/calibration_baseline.json
+data/calibration_overrides.json
+data/calibration_history.json
+data/talent_pools.json
+data/员工关系/
+data/25年度绩效/
+data/报告生成/generated_report.json
+data/报告生成/history/
+release/*.zip

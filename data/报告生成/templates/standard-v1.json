@@ -1,0 +1,16 @@
+{
+  "id": "standard-v1",
+  "name": "标准报告",
+  "builtin": true,
+  "cover": {
+    "title": "{{subtitle}} 人才盘点报告",
+    "subtitle": "标准版 · 含分布、风险与总结"
+  },
+  "sections": [
+    { "id": "overview", "title": "一、盘点概况", "type": "auto-stats", "enabled": true, "metrics": ["headcount", "cadreCount", "grid271", "perf271", "growthWarningCount"] },
+    { "id": "grid", "title": "二、九宫格分布", "type": "auto-grid", "enabled": true },
+    { "id": "cadre", "title": "三、干部分析", "type": "auto-cadre-summary", "enabled": true },
+    { "id": "risk", "title": "四、风险与预警", "type": "auto-risk-list", "enabled": true, "limit": 15 },
+    { "id": "narrative", "title": "五、总结与建议", "type": "ai-narrative", "enabled": true, "promptHint": "结合统计数据，输出核心发现、主要风险与可行动建议。" }
+  ]
+}

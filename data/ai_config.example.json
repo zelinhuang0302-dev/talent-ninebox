@@ -1,0 +1,7 @@
+{
+  "apiKey": "",
+  "baseUrl": "",
+  "apiPath": "/v1/chat/completions",
+  "model": "",
+  "updatedAt": ""
+}

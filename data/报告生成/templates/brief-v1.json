@@ -1,0 +1,14 @@
+{
+  "id": "brief-v1",
+  "name": "简版报告",
+  "builtin": true,
+  "cover": {
+    "title": "{{subtitle}} 人才盘点简报",
+    "subtitle": "人才盘点结果摘要"
+  },
+  "sections": [
+    { "id": "overview", "title": "一、盘点概况", "type": "auto-stats", "enabled": true, "metrics": ["headcount", "grid271", "perf271"] },
+    { "id": "grid", "title": "二、九宫格分布", "type": "auto-grid", "enabled": true },
+    { "id": "narrative", "title": "三、总结与建议", "type": "ai-narrative", "enabled": true, "promptHint": "用3条核心发现+3条行动建议，简洁面向部门负责人。" }
+  ]
+}

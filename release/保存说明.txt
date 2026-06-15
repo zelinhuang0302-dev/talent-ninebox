@@ -1,0 +1,26 @@
+三七互娱集团人才盘点 · 保存记录
+================================
+保存时间：2026-06-15
+
+【源码与配置（已写入磁盘）】
+- index.html          主程序页面（侧栏、九宫格、AI人才分析等）
+- server.py           后端服务
+- data/app_settings.json   副标题、AI干预建议等配置
+- data/               盘点数据、校准 overrides 等
+
+【测试分发包（已重新打包）】
+- release/三七互娱人才盘点-测试版.zip
+  解压后双击「启动人才九宫格.bat」即可使用
+  内置 50 人演示数据（271 比例），上传 Excel 后自动覆盖
+
+【演示数据】
+- data/demo/talent_review_demo_50.json   内置 50 人
+- data/demo/盘点-人才台账-演示50人.xlsx   同结构 Excel 样例
+- 重新生成：python scripts/generate_demo_data.py
+
+【局域网访问】
+- 本机：http://127.0.0.1:8770/index.html
+- 同事：http://你的IPv4:8770/index.html（需保持启动窗口不关）
+
+【说明】
+当前环境未检测到 Git，未做版本提交；所有改动已保存在上述文件中。
