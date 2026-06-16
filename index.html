@@ -101,31 +101,61 @@
 
     .sidebar-toggle {
       position: fixed;
-      left: calc(var(--sidebar-width) + 10px);
-      top: 14px;
+      left: calc(var(--sidebar-width) - 1px);
+      top: 50%;
       z-index: 40;
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 117, 0, .28);
-      background: linear-gradient(180deg, #fff 0%, #fff5eb 100%);
-      color: #9a4300;
-      box-shadow: 0 8px 20px rgba(255, 117, 0, .16);
+      width: 22px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      border-radius: 0 12px 12px 0;
+      border: 1px solid #dbe3ef;
+      border-left: none;
+      background: #fff;
+      color: #64748b;
+      box-shadow: 2px 0 10px rgba(15, 23, 42, .06);
       padding: 0;
-      font-size: 18px;
-      font-weight: 900;
+      cursor: pointer;
+      transition:
+        left .22s ease,
+        transform .22s ease,
+        color .15s ease,
+        background .15s ease,
+        border-color .15s ease,
+        box-shadow .15s ease;
+    }
+
+    .sidebar-toggle-icon {
+      display: block;
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      transition: transform .22s ease;
     }
 
     .sidebar-toggle:hover {
-      border-color: rgba(255, 117, 0, .55);
+      border-color: rgba(255, 117, 0, .32);
       color: #c2410c;
-      background: #fffaf5;
+      background: #fffaf8;
+      box-shadow: 2px 0 14px rgba(255, 117, 0, .12);
+    }
+
+    .sidebar-toggle:focus-visible {
+      outline: 2px solid rgba(255, 117, 0, .45);
+      outline-offset: 2px;
     }
 
     .shell.sidebar-collapsed .sidebar-toggle {
-      left: 14px;
+      left: 0;
+      transform: translate(0, -50%);
+      border-left: 1px solid #dbe3ef;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .shell.sidebar-collapsed .sidebar-toggle-icon {
+      transform: rotate(180deg);
     }
 
     .sidebar {
@@ -666,54 +696,7 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-    }
-
-    .cadre-table-head-sync {
-      flex: 0 0 auto;
-      overflow-x: auto;
-      overflow-y: hidden;
-      background: #fff;
-      border-bottom: 2px solid #94a3b8;
-      scrollbar-width: none;
-    }
-
-    .cadre-table-head-sync::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cadre-table-head-sync .cadre-table thead th {
-      top: auto;
-    }
-
-    .cadre-table-head-sync .cadre-table thead .cadre-col-row th {
-      top: auto;
-    }
-
-    .cadre-table-head-sync .cadre-table thead .cadre-zone-row th.cadre-zone-head-base {
-      position: sticky;
-      left: 0;
-      z-index: 9;
-      min-width: var(--cadre-base-w);
-      width: var(--cadre-base-w);
-      max-width: var(--cadre-base-w);
-      background: #475569;
-    }
-
-    .cadre-table-head-sync .cadre-table thead .cadre-col-row .cadre-zone-base {
-      position: sticky;
-      z-index: 8;
-      background: #64748b;
-    }
-
-    .cadre-table-head-sync .cadre-table thead .cadre-zone-base.col-name { left: 0; z-index: 8; }
-    .cadre-table-head-sync .cadre-table thead .cadre-zone-base.col-dept { left: var(--cadre-name-w); z-index: 8; }
-    .cadre-table-head-sync .cadre-table thead .cadre-zone-base.col-level { left: calc(var(--cadre-name-w) + var(--cadre-dept-w)); z-index: 8; }
-    .cadre-table-head-sync .cadre-table thead .cadre-zone-base.col-seq { left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w)); z-index: 8; }
-    .cadre-table-head-sync .cadre-table thead .cadre-zone-base.col-tenure {
-      left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w) + var(--cadre-seq-w));
-      z-index: 8;
-      border-right: 2px solid #94a3b8;
-      box-shadow: 4px 0 8px rgba(15, 23, 42, .08);
+      max-height: min(72vh, 760px);
     }
 
     .cadre-table-wrap {
@@ -721,6 +704,10 @@
       flex: 1 1 auto;
       overflow: auto;
       position: relative;
+    }
+
+    .cadre-table-wrap > .cadre-table thead .cadre-col-row th {
+      box-shadow: 0 3px 6px rgba(15, 23, 42, .1);
     }
 
     .cadre-table {
@@ -731,18 +718,22 @@
       border-spacing: 0;
       font-size: var(--caption);
       --cadre-name-w: 80px;
-      --cadre-dept-w: 156px;
+      --cadre-dept-w: 88px;
       --cadre-level-w: 60px;
       --cadre-seq-w: 84px;
       --cadre-tenure-w: 56px;
-      --cadre-lead-w: 120px;
+      --cadre-lead-score-w: 120px;
+      --cadre-360-scores-w: 132px;
+      --cadre-360-flag-w: 72px;
+      --cadre-360-anomaly-w: 180px;
+      --cadre-lead-w: calc(var(--cadre-lead-score-w) + var(--cadre-360-scores-w) + var(--cadre-360-flag-w) + var(--cadre-360-anomaly-w));
       --cadre-grid-w: 152px;
       --cadre-focus-w: 132px;
       --cadre-cal-w: 156px;
       --cadre-reason-w: 168px;
       --cadre-remark-w: 168px;
       --cadre-base-w: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w) + var(--cadre-seq-w) + var(--cadre-tenure-w));
-      --cadre-table-w: calc(var(--cadre-base-w) + var(--cadre-lead-w) + var(--cadre-grid-w) + var(--cadre-focus-w) * 3 + var(--cadre-cal-w) * 2 + var(--cadre-reason-w) + var(--cadre-remark-w));
+      --cadre-table-w: calc(var(--cadre-base-w) + var(--cadre-lead-w) + var(--cadre-grid-w) + var(--cadre-focus-w) * 4 + var(--cadre-cal-w) * 2 + var(--cadre-reason-w) + var(--cadre-remark-w));
     }
 
     .cadre-table col.cadre-col-name { width: var(--cadre-name-w); }
@@ -750,40 +741,74 @@
     .cadre-table col.cadre-col-level { width: var(--cadre-level-w); }
     .cadre-table col.cadre-col-seq { width: var(--cadre-seq-w); }
     .cadre-table col.cadre-col-tenure { width: var(--cadre-tenure-w); }
-    .cadre-table col.cadre-col-lead { width: var(--cadre-lead-w); }
+    .cadre-table col.cadre-col-lead-score { width: var(--cadre-lead-score-w); }
+    .cadre-table col.cadre-col-360-scores { width: var(--cadre-360-scores-w); }
+    .cadre-table col.cadre-col-360-flag { width: var(--cadre-360-flag-w); }
+    .cadre-table col.cadre-col-360-anomaly { width: var(--cadre-360-anomaly-w); }
     .cadre-table col.cadre-col-grid { width: var(--cadre-grid-w); }
     .cadre-table col.cadre-col-focus { width: var(--cadre-focus-w); }
     .cadre-table col.cadre-col-cal { width: var(--cadre-cal-w); }
     .cadre-table col.cadre-col-reason { width: var(--cadre-reason-w); }
     .cadre-table col.cadre-col-remark { width: var(--cadre-remark-w); }
 
-    .cadre-table-head-sync .cadre-table {
-      width: var(--cadre-table-w);
-      min-width: var(--cadre-table-w);
-    }
-
     .cadre-table-wrap > .cadre-table {
       width: var(--cadre-table-w);
       min-width: var(--cadre-table-w);
     }
 
-    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base {
+    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base,
+    .growth-table-wrap > .growth-table tbody .cadre-zone-base {
       position: sticky;
       z-index: 3;
       background: #f8fafc;
     }
 
-    .cadre-table-wrap > .cadre-table tbody tr:nth-child(even) .cadre-zone-base { background: #f1f5f9; }
-    .cadre-table-wrap > .cadre-table tbody tr:hover .cadre-zone-base { background: #e2e8f0; }
-    .cadre-table-wrap > .cadre-table tbody tr.cadre-row-warn .cadre-zone-base { background: #fef2f2; }
+    .cadre-table-wrap > .cadre-table tbody tr:nth-child(even) .cadre-zone-base,
+    .growth-table-wrap > .growth-table tbody tr:nth-child(even) .cadre-zone-base { background: #f1f5f9; }
+    .cadre-table-wrap > .cadre-table tbody tr:hover .cadre-zone-base,
+    .growth-table-wrap > .growth-table tbody tr:hover .cadre-zone-base { background: #e2e8f0; }
+    .cadre-table-wrap > .cadre-table tbody tr.cadre-row-warn .cadre-zone-base,
+    .growth-table-wrap > .growth-table tbody tr.cadre-row-warn .cadre-zone-base { background: #fef2f2; }
 
-    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-name { left: 0; z-index: 4; }
-    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-dept { left: var(--cadre-name-w); z-index: 4; }
-    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-level { left: calc(var(--cadre-name-w) + var(--cadre-dept-w)); z-index: 4; }
-    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-seq { left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w)); z-index: 4; }
-    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-tenure {
+    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-name,
+    .growth-table-wrap > .growth-table tbody .cadre-zone-base.col-name {
+      left: 0;
+      z-index: 4;
+      min-width: var(--cadre-name-w);
+      width: var(--cadre-name-w);
+      max-width: var(--cadre-name-w);
+    }
+    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-dept,
+    .growth-table-wrap > .growth-table tbody .cadre-zone-base.col-dept {
+      left: var(--cadre-name-w);
+      z-index: 4;
+      min-width: var(--cadre-dept-w);
+      width: var(--cadre-dept-w);
+      max-width: var(--cadre-dept-w);
+    }
+    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-level,
+    .growth-table-wrap > .growth-table tbody .cadre-zone-base.col-level {
+      left: calc(var(--cadre-name-w) + var(--cadre-dept-w));
+      z-index: 4;
+      min-width: var(--cadre-level-w);
+      width: var(--cadre-level-w);
+      max-width: var(--cadre-level-w);
+    }
+    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-seq,
+    .growth-table-wrap > .growth-table tbody .cadre-zone-base.col-seq {
+      left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w));
+      z-index: 4;
+      min-width: var(--cadre-seq-w);
+      width: var(--cadre-seq-w);
+      max-width: var(--cadre-seq-w);
+    }
+    .cadre-table-wrap > .cadre-table tbody .cadre-zone-base.col-tenure,
+    .growth-table-wrap > .growth-table tbody .cadre-zone-base.col-tenure {
       left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w) + var(--cadre-seq-w));
       z-index: 4;
+      min-width: var(--cadre-tenure-w);
+      width: var(--cadre-tenure-w);
+      max-width: var(--cadre-tenure-w);
       border-right: 2px solid #94a3b8;
       box-shadow: 4px 0 8px rgba(15, 23, 42, .08);
     }
@@ -812,6 +837,7 @@
       position: sticky;
       top: 0;
       z-index: 4;
+      height: 28px;
       padding: 5px 8px;
       font-size: 11px;
       font-weight: 900;
@@ -823,12 +849,14 @@
     .cadre-table thead .cadre-col-row th {
       top: 28px;
       z-index: 3;
+      height: 32px;
       font-size: 11px;
       padding: 7px 8px;
     }
 
     .cadre-zone-head-base { background: #475569; }
-    .cadre-zone-head-focus { background: #c2410c; }
+    .cadre-zone-head-lead { background: #c2410c; }
+    .cadre-zone-head-key { background: #1d4ed8; }
     .cadre-zone-head-action { background: #15803d; }
     .cadre-zone-head-cal { background: #15803d; }
     .cadre-zone-head-remark { background: #64748b; }
@@ -839,25 +867,30 @@
       z-index: 7;
       min-width: var(--cadre-base-w);
       width: var(--cadre-base-w);
+      max-width: var(--cadre-base-w);
     }
 
     .cadre-table thead .cadre-col-row .cadre-zone-base { background: #64748b; }
-    .cadre-table thead .cadre-col-row .cadre-zone-focus { background: #ea580c; }
+    .cadre-table thead .cadre-col-row .cadre-zone-lead { background: #ea580c; }
+    .cadre-table thead .cadre-col-row .cadre-zone-key { background: #3b82f6; }
     .cadre-table thead .cadre-col-row .cadre-zone-cal { background: #16a34a; }
     .cadre-table thead .cadre-col-row .cadre-zone-remark { background: #64748b; }
 
     .cadre-table tbody tr:nth-child(even) td.cadre-zone-base { background: #f1f5f9; }
-    .cadre-table tbody tr:nth-child(even) td.cadre-zone-focus { background: #fff7ed; }
+    .cadre-table tbody tr:nth-child(even) td.cadre-zone-lead { background: #fff7ed; }
+    .cadre-table tbody tr:nth-child(even) td.cadre-zone-key { background: #eff6ff; }
     .cadre-table tbody tr:nth-child(even) td.cadre-zone-cal { background: #f0fdf4; }
     .cadre-table tbody tr:nth-child(even) td.cadre-zone-remark { background: #f8fafc; }
 
     .cadre-table tbody tr:hover td.cadre-zone-base { background: #e2e8f0; }
-    .cadre-table tbody tr:hover td.cadre-zone-focus { background: #ffedd5; }
+    .cadre-table tbody tr:hover td.cadre-zone-lead { background: #ffedd5; }
+    .cadre-table tbody tr:hover td.cadre-zone-key { background: #dbeafe; }
     .cadre-table tbody tr:hover td.cadre-zone-cal { background: #dcfce7; }
     .cadre-table tbody tr:hover td.cadre-zone-remark { background: #f1f5f9; }
 
     .cadre-table tbody tr.cadre-row-warn td.cadre-zone-base { background: #fef2f2; }
-    .cadre-table tbody tr.cadre-row-warn td.cadre-zone-focus { background: #fff1f2; }
+    .cadre-table tbody tr.cadre-row-warn td.cadre-zone-lead { background: #fff1f2; }
+    .cadre-table tbody tr.cadre-row-warn td.cadre-zone-key { background: #fef2f2; }
     .cadre-table tbody tr.cadre-row-warn td.cadre-zone-cal { background: #fef2f2; }
 
     .cadre-table .cadre-zone-base {
@@ -870,6 +903,7 @@
     .cadre-table .cadre-zone-base.col-name {
       min-width: var(--cadre-name-w);
       width: var(--cadre-name-w);
+      max-width: var(--cadre-name-w);
       position: sticky;
       left: 0;
       z-index: 2;
@@ -879,17 +913,33 @@
     .cadre-table .cadre-zone-base.col-dept {
       min-width: var(--cadre-dept-w);
       width: var(--cadre-dept-w);
+      max-width: var(--cadre-dept-w);
       position: sticky;
       left: var(--cadre-name-w);
       z-index: 2;
-      line-height: 1.4;
+      line-height: 1.35;
       word-break: break-word;
       white-space: normal;
+      padding: 6px 6px;
+    }
+
+    .cadre-dept-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .cadre-dept-stack span {
+      display: block;
+      word-break: break-all;
     }
 
     .cadre-table .cadre-zone-base.col-level {
       min-width: var(--cadre-level-w);
       width: var(--cadre-level-w);
+      max-width: var(--cadre-level-w);
       position: sticky;
       left: calc(var(--cadre-name-w) + var(--cadre-dept-w));
       z-index: 2;
@@ -900,6 +950,7 @@
     .cadre-table .cadre-zone-base.col-seq {
       min-width: var(--cadre-seq-w);
       width: var(--cadre-seq-w);
+      max-width: var(--cadre-seq-w);
       position: sticky;
       left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w));
       z-index: 2;
@@ -912,6 +963,7 @@
     .cadre-table .cadre-zone-base.col-tenure {
       min-width: var(--cadre-tenure-w);
       width: var(--cadre-tenure-w);
+      max-width: var(--cadre-tenure-w);
       position: sticky;
       left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w) + var(--cadre-seq-w));
       z-index: 2;
@@ -927,6 +979,74 @@
     .cadre-table thead .cadre-zone-base.col-seq { z-index: 6; left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w)); }
     .cadre-table thead .cadre-zone-base.col-tenure { z-index: 6; left: calc(var(--cadre-name-w) + var(--cadre-dept-w) + var(--cadre-level-w) + var(--cadre-seq-w)); }
 
+    .cadre-table .cadre-zone-lead,
+    .cadre-table .cadre-zone-key {
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+
+    .cadre-table .cadre-zone-lead {
+      background: #fffbf5;
+      font-size: 11px;
+    }
+
+    .cadre-table .cadre-zone-key {
+      background: #f8fbff;
+    }
+
+    .cadre-table .cadre-zone-lead.col-leadership,
+    .cadre-table .cadre-zone-lead.col-360-scores,
+    .cadre-table .cadre-zone-lead.col-360-flag,
+    .cadre-table .cadre-zone-lead.col-360-anomaly {
+      font-size: 11px;
+    }
+
+    .cadre-table .cadre-zone-lead.col-leadership {
+      width: var(--cadre-lead-score-w);
+      min-width: var(--cadre-lead-score-w);
+      max-width: var(--cadre-lead-score-w);
+    }
+
+    .cadre-table .cadre-zone-lead.col-360-scores {
+      width: var(--cadre-360-scores-w);
+      min-width: var(--cadre-360-scores-w);
+      max-width: var(--cadre-360-scores-w);
+      white-space: normal;
+    }
+
+    .cadre-table .cadre-zone-lead.col-360-flag {
+      width: var(--cadre-360-flag-w);
+      min-width: var(--cadre-360-flag-w);
+      max-width: var(--cadre-360-flag-w);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .cadre-table .cadre-zone-lead.col-360-anomaly {
+      min-width: var(--cadre-360-anomaly-w);
+      max-width: var(--cadre-360-anomaly-w);
+      width: var(--cadre-360-anomaly-w);
+      line-height: 1.45;
+      word-break: break-word;
+      border-right: 2px solid #fdba74;
+    }
+
+    .cadre-table .cadre-zone-key {
+      width: var(--cadre-focus-w);
+      min-width: var(--cadre-focus-w);
+      max-width: var(--cadre-focus-w);
+    }
+
+    .cadre-table .cadre-zone-key.col-grid {
+      width: var(--cadre-grid-w);
+      min-width: var(--cadre-grid-w);
+      max-width: var(--cadre-grid-w);
+    }
+
+    .cadre-table .cadre-zone-key.col-key-end {
+      border-right: 2px solid #93c5fd;
+    }
+
     .cadre-table .cadre-zone-focus {
       width: var(--cadre-focus-w);
       min-width: var(--cadre-focus-w);
@@ -935,10 +1055,25 @@
       background: #fffbf5;
     }
 
+    .cadre-table .cadre-zone-focus.col-leadership,
+    .cadre-table .cadre-zone-focus.col-360-scores,
+    .cadre-table .cadre-zone-focus.col-360-flag,
+    .cadre-table .cadre-zone-focus.col-360-anomaly {
+      font-size: 11px;
+      vertical-align: top;
+    }
+
+    .cadre-table .cadre-zone-focus.col-360-anomaly {
+      min-width: var(--cadre-360-anomaly-w);
+      max-width: var(--cadre-360-anomaly-w);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
     .cadre-table .cadre-zone-focus.col-leadership {
-      width: var(--cadre-lead-w);
-      min-width: var(--cadre-lead-w);
-      max-width: var(--cadre-lead-w);
+      width: var(--cadre-lead-score-w);
+      min-width: var(--cadre-lead-score-w);
+      max-width: var(--cadre-lead-score-w);
     }
 
     .cadre-table .cadre-zone-focus.col-grid {
@@ -1103,18 +1238,41 @@
       color: #475569;
     }
 
-    .cadre-table tbody td.cadre-zone-focus:nth-child(10),
-    .cadre-table thead .cadre-col-row th:nth-child(10) {
+    .cadre-360-inline {
+      display: grid;
+      gap: 2px;
+      line-height: 1.3;
+    }
+
+    .cadre-360-inline-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .cadre-360-inline-item b {
+      color: #475569;
+      font-weight: 800;
+    }
+
+    .cadre-table tbody td.cadre-zone-lead.col-360-anomaly,
+    .cadre-table thead .cadre-col-row th.cadre-zone-lead.col-360-anomaly {
       border-right: 2px solid #fdba74;
     }
 
-    .cadre-table tbody td.cadre-zone-cal:nth-child(11),
-    .cadre-table thead .cadre-col-row th:nth-child(11) {
+    .cadre-table tbody td.cadre-zone-key.col-key-end,
+    .cadre-table thead .cadre-col-row th.cadre-zone-key.col-key-end {
+      border-right: 2px solid #93c5fd;
+    }
+
+    .cadre-table tbody td.cadre-zone-cal:nth-child(14),
+    .cadre-table thead .cadre-col-row th:nth-child(14) {
       border-left: 3px solid #86efac;
     }
 
-    .cadre-table tbody td.cadre-zone-cal:nth-child(12),
-    .cadre-table thead .cadre-col-row th:nth-child(12) {
+    .cadre-table tbody td.cadre-zone-cal:nth-child(15),
+    .cadre-table thead .cadre-col-row th:nth-child(15) {
       border-right: 2px solid #86efac;
     }
 
@@ -1222,6 +1380,13 @@
       flex-direction: column;
       gap: 4px;
       min-width: 118px;
+    }
+
+    .cadre-perf-readonly {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.4;
     }
 
     .cadre-grid-history {
@@ -1414,16 +1579,16 @@
     .ai-talent-overview {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      gap: 6px;
     }
 
     .ai-talent-card {
       position: relative;
-      border: 2px solid #dbe4f0;
-      border-radius: 12px;
-      padding: 12px 14px 12px 16px;
+      border: 1px solid #dbe4f0;
+      border-radius: 8px;
+      padding: 8px 10px 8px 12px;
       background: linear-gradient(180deg, #fff, #f8fbff);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .04);
       overflow: hidden;
     }
 
@@ -1433,30 +1598,65 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 5px;
+      width: 4px;
       background: #cbd5e1;
     }
 
+    .ai-talent-card[data-ai-talent-category] {
+      cursor: pointer;
+      user-select: none;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+
+    .ai-talent-card[data-ai-talent-category]:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .1);
+    }
+
+    .ai-talent-card[data-ai-talent-category]:active {
+      transform: translateY(0);
+    }
+
+    .ai-talent-card[data-ai-talent-category].active {
+      box-shadow: inset 0 0 0 2px currentColor, 0 4px 12px rgba(15, 23, 42, .08);
+    }
+
+    .ai-talent-card.ok.active { border-color: #16a34a; color: #16a34a; }
+    .ai-talent-card.warn.active { border-color: #d97706; color: #d97706; }
+    .ai-talent-card.danger.active { border-color: #dc2626; color: #dc2626; }
+
+    .ai-talent-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .ai-talent-card-stats {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
     .ai-talent-card.ok {
-      border-color: #4ade80;
+      border-color: rgba(74, 222, 128, .55);
       background: linear-gradient(180deg, #f0fdf4 0%, #fff 100%);
-      box-shadow: 0 6px 18px rgba(22, 163, 74, .12);
     }
 
     .ai-talent-card.ok::before { background: linear-gradient(180deg, #22c55e, #16a34a); }
 
     .ai-talent-card.warn {
-      border-color: #fbbf24;
+      border-color: rgba(251, 191, 36, .55);
       background: linear-gradient(180deg, #fffbeb 0%, #fff 100%);
-      box-shadow: 0 6px 18px rgba(217, 119, 6, .14);
     }
 
     .ai-talent-card.warn::before { background: linear-gradient(180deg, #fbbf24, #d97706); }
 
     .ai-talent-card.danger {
-      border-color: #f87171;
+      border-color: rgba(248, 113, 113, .55);
       background: linear-gradient(180deg, #fef2f2 0%, #fff 100%);
-      box-shadow: 0 6px 18px rgba(220, 38, 38, .16);
     }
 
     .ai-talent-card.danger::before { background: linear-gradient(180deg, #ef4444, #dc2626); }
@@ -1464,16 +1664,16 @@
     .ai-talent-card-label {
       font-size: 11px;
       font-weight: 800;
-      color: #64748b;
-      margin-bottom: 6px;
+      color: #475569;
+      margin: 0;
     }
 
     .ai-talent-card-pct {
-      font-size: 28px;
+      font-size: 20px;
       font-weight: 900;
       line-height: 1;
       color: #9a4300;
-      margin-bottom: 6px;
+      margin: 0;
     }
 
     .ai-talent-card.ok .ai-talent-card-pct { color: #15803d; }
@@ -1483,17 +1683,21 @@
     .ai-talent-card-meta {
       font-size: 11px;
       font-weight: 700;
-      color: #475569;
-      margin-bottom: 8px;
+      color: #64748b;
+      margin: 0;
     }
 
     .ai-talent-card-health {
-      margin-top: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.45;
-      padding: 6px 8px;
-      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.4;
+      padding: 4px 6px;
+      border-radius: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 4px;
     }
 
     .ai-talent-card.ok .ai-talent-card-health {
@@ -1512,18 +1716,27 @@
     }
 
     .ai-talent-card-badge {
-      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .ai-health-sm {
+      font-size: 10px;
+      padding: 2px 6px;
     }
 
     .ai-talent-card-suggest {
-      margin-top: 8px;
+      margin-top: 2px;
     }
 
     .ai-talent-card-suggest .ai-suggest-editor {
-      min-height: 30px;
-      padding: 5px 7px;
-      font-size: 11px;
+      min-height: 22px;
+      max-height: 44px;
+      overflow: auto;
+      padding: 3px 6px;
+      font-size: 10px;
+      line-height: 1.35;
       background: rgba(255, 255, 255, .72);
+      cursor: text;
     }
 
     .ai-talent-sheet {
@@ -1608,14 +1821,6 @@
 
     .ai-talent-table tbody tr:nth-child(even) td { background: #fffaf5; }
     .ai-talent-table tbody tr:hover td { background: #fff3e6; }
-
-    .ai-talent-table tbody tr.ai-row-risk td {
-      background: #fff5f5;
-    }
-
-    .ai-talent-table tbody tr.ai-row-risk:hover td {
-      background: #ffe8e8;
-    }
 
     .ai-talent-table tbody tr.ai-row-risk td:first-child {
       box-shadow: inset 3px 0 0 #ef4444;
@@ -1801,24 +2006,17 @@
 
     .ai-detail-ai-level {
       font-weight: 800;
-      color: #78350f;
-      background: #fff7ed;
-      border-radius: 6px;
-      box-shadow: inset 0 0 0 1px rgba(255, 117, 0, .15);
+      color: #475569;
     }
 
     .ai-detail-ai-level.low {
-      color: #b91c1c;
-      background: #fee2e2;
-      box-shadow: inset 0 0 0 1px rgba(239, 68, 68, .22);
+      color: #dc2626;
+      font-weight: 900;
     }
 
     .ai-detail-grid-risk {
       color: #dc2626;
       font-weight: 900;
-      background: #fee2e2;
-      border-radius: 6px;
-      box-shadow: inset 0 0 0 1px rgba(239, 68, 68, .2);
     }
 
     .ai-talent-table .ai-suggest-cell .ai-suggest-editor {
@@ -1872,6 +2070,14 @@
       display: flex;
       flex-direction: column;
       background: var(--page);
+    }
+
+    .growth-sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--page);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, .07);
     }
 
     .growth-head {
@@ -1953,7 +2159,64 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
-      padding: 6px 14px;
+      padding: 6px 14px 8px;
+      background: var(--page);
+    }
+
+    .cadre-stat[data-growth-stat] {
+      cursor: pointer;
+      user-select: none;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+
+    .cadre-stat[data-growth-stat]:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, .1);
+    }
+
+    .cadre-stat[data-growth-stat]:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, .08);
+    }
+
+    .cadre-stat[data-growth-stat] strong {
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: text-decoration-color .12s ease;
+    }
+
+    .cadre-stat[data-growth-stat]:hover strong {
+      text-decoration-color: currentColor;
+    }
+
+    .cadre-stat.cadre-stat-cadre {
+      border-color: rgba(234, 88, 12, .35);
+      background: linear-gradient(180deg, #fff7ed, #ffedd5);
+    }
+
+    .cadre-stat.cadre-stat-cadre strong { color: #c2410c; }
+
+    .cadre-stat.cadre-stat-cadre:hover {
+      border-color: rgba(234, 88, 12, .55);
+      box-shadow: 0 4px 14px rgba(234, 88, 12, .16);
+    }
+
+    .cadre-stat.cadre-stat-employee {
+      border-color: rgba(37, 99, 235, .32);
+      background: linear-gradient(180deg, #eff6ff, #dbeafe);
+    }
+
+    .cadre-stat.cadre-stat-employee strong { color: #1d4ed8; }
+
+    .cadre-stat.cadre-stat-employee:hover {
+      border-color: rgba(37, 99, 235, .5);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, .14);
+    }
+
+    .cadre-stat[data-growth-stat="total"]:hover {
+      border-color: rgba(220, 38, 38, .45);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, .12);
     }
 
     .growth-body {
@@ -1969,6 +2232,36 @@
       overflow: hidden;
       background: #fff;
       box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+      scroll-margin-top: 180px;
+      transition: box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .growth-sheet-cadre {
+      border-color: #fdba74;
+    }
+
+    .growth-sheet-cadre .growth-sheet-title {
+      background: linear-gradient(180deg, #fff7ed, #ffedd5);
+      border-bottom-color: #fdba74;
+      color: #9a3412;
+    }
+
+    .growth-sheet-cadre.growth-sheet-highlight {
+      box-shadow: 0 0 0 2px #ea580c, 0 8px 24px rgba(234, 88, 12, .14);
+    }
+
+    .growth-sheet-employee {
+      border-color: #93c5fd;
+    }
+
+    .growth-sheet-employee .growth-sheet-title {
+      background: linear-gradient(180deg, #eff6ff, #dbeafe);
+      border-bottom-color: #93c5fd;
+      color: #1e40af;
+    }
+
+    .growth-sheet-employee.growth-sheet-highlight {
+      box-shadow: 0 0 0 2px #3b82f6, 0 8px 24px rgba(37, 99, 235, .14);
     }
 
     .growth-sheet-title {
@@ -1982,14 +2275,36 @@
       flex: 0 0 auto;
     }
 
-    .growth-table-scrollbar {
-      position: relative;
+    .growth-table-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+      max-height: min(68vh, 680px);
+      overflow: hidden;
     }
 
     .growth-table-wrap {
-      overflow-x: auto;
-      overflow-y: visible;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      position: relative;
     }
+
+    .growth-table-wrap > .cadre-table thead .cadre-col-row th {
+      box-shadow: 0 3px 6px rgba(15, 23, 42, .1);
+    }
+
+    .growth-table {
+      --growth-content-w: 240px;
+      --growth-table-w: calc(var(--cadre-base-w) + var(--cadre-grid-w) + var(--cadre-focus-w) * 2 + var(--growth-content-w) + var(--cadre-reason-w) + var(--cadre-remark-w));
+    }
+
+    .growth-table-wrap > .growth-table {
+      width: var(--growth-table-w);
+      min-width: var(--growth-table-w);
+    }
+
+    .growth-table col.cadre-col-content { width: var(--growth-content-w); }
 
     .growth-table .col-content {
       min-width: 240px;
@@ -1998,10 +2313,63 @@
       line-height: 1.55;
     }
 
+    .growth-table .cadre-zone-head-growth-alert { background: #b91c1c; }
+    .growth-table .cadre-zone-head-growth-cal { background: #15803d; }
+    .growth-table .cadre-zone-head-growth-note { background: #64748b; }
+
+    .growth-table thead .cadre-col-row .cadre-zone-growth-alert { background: #dc2626; }
+    .growth-table thead .cadre-col-row .cadre-zone-growth-cal { background: #16a34a; }
+    .growth-table thead .cadre-col-row .cadre-zone-growth-note { background: #64748b; }
+
+    .growth-table .cadre-zone-growth-alert {
+      background: #fef2f2;
+      color: #991b1b;
+      font-size: 11px;
+      line-height: 1.55;
+      vertical-align: top;
+    }
+
+    .growth-table .cadre-zone-growth-cal {
+      background: #f0fdf4;
+      vertical-align: top;
+    }
+
+    .growth-table .cadre-zone-growth-note {
+      background: #f8fafc;
+      vertical-align: top;
+    }
+
+    .growth-table tbody tr:nth-child(even) td.cadre-zone-base { background: #f1f5f9; }
+    .growth-table tbody tr:nth-child(even) td.cadre-zone-key { background: #eff6ff; }
+    .growth-table tbody tr:nth-child(even) td.cadre-zone-growth-alert { background: #fee2e2; }
+    .growth-table tbody tr:nth-child(even) td.cadre-zone-growth-cal { background: #ecfdf5; }
+    .growth-table tbody tr:nth-child(even) td.cadre-zone-growth-note { background: #f1f5f9; }
+
+    .growth-table tbody tr:hover td.cadre-zone-base { background: #e2e8f0; }
+    .growth-table tbody tr:hover td.cadre-zone-key { background: #dbeafe; }
+    .growth-table tbody tr:hover td.cadre-zone-growth-alert { background: #fecaca; }
+    .growth-table tbody tr:hover td.cadre-zone-growth-cal { background: #dcfce7; }
+    .growth-table tbody tr:hover td.cadre-zone-growth-note { background: #e2e8f0; }
+
+    .growth-table tbody td.cadre-zone-key.col-key-end {
+      border-right: 2px solid #93c5fd;
+    }
+
+    .growth-table tbody td.cadre-zone-growth-alert.col-content,
+    .growth-table thead .cadre-col-row th.cadre-zone-growth-alert.col-content {
+      border-right: 2px solid #fca5a5;
+    }
+
+    .growth-table tbody td.cadre-zone-growth-cal,
+    .growth-table thead .cadre-col-row th.cadre-zone-growth-cal {
+      border-right: 2px solid #86efac;
+    }
+
     .growth-grid-risk { color: #dc2626; font-weight: 900; }
     .growth-perf-warn { color: #dc2626; font-weight: 900; }
     .growth-reason-item + .growth-reason-item { margin-top: 4px; }
-    .growth-reason-item strong { color: #9a3412; }
+    .growth-reason-item { color: #991b1b; }
+    .growth-reason-item strong { color: #b91c1c; }
 
     .growth-empty-row td {
       text-align: center;
@@ -2174,43 +2542,165 @@
       line-height: 1.45;
     }
 
-    .import-type-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .import-type-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .import-type-chip {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .import-type-chip.active {
-      background: var(--orange-soft);
-      border-color: rgba(255, 117, 0, .45);
-      color: #9a4300;
-    }
-
     .import-studio-body {
       display: grid;
-      grid-template-columns: 360px minmax(0, 1fr);
+      grid-template-columns: 1fr;
       gap: 14px;
       padding: 14px 18px 18px;
       min-height: 0;
       align-items: start;
+    }
+
+    .import-checklist-shell {
+      display: grid;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .import-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+    }
+
+    .import-checklist-item {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 12px;
+      padding: 14px 16px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .import-checklist-item:first-child {
+      border-top: none;
+    }
+
+    .import-checklist-num {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--orange-soft);
+      color: #9a4300;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      align-self: start;
+      margin-top: 2px;
+    }
+
+    .import-checklist-body {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .import-checklist-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .import-checklist-item .import-drop-zone {
+      padding: 10px 12px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 12px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .import-checklist-item .import-drop-title,
+    .import-checklist-item .import-drop-hint,
+    .import-checklist-item .import-drop-name {
+      grid-column: 1;
+    }
+
+    .import-checklist-item .import-drop-name {
+      grid-column: 1 / -1;
+    }
+
+    .import-checklist-item .import-upload-actions {
+      justify-self: end;
+      align-self: center;
+    }
+
+    .import-checklist-item .import-upload-actions button {
+      white-space: nowrap;
+    }
+
+    .import-checklist-divider {
+      padding: 8px 16px;
+      background: #faf7f2;
+      border-top: 1px solid var(--line);
+      font-size: var(--caption);
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .import-integrity-shell {
+      display: grid;
+      gap: 10px;
+    }
+
+    .import-integrity-shell h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--dark);
+    }
+
+    .import-integrity-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .import-integrity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .import-integrity-check {
+      display: grid;
+      gap: 4px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: var(--caption);
+    }
+
+    .import-integrity-check strong {
+      color: var(--dark);
+      font-size: var(--text-sm);
+    }
+
+    .import-integrity-status {
+      font-weight: 800;
+      color: #9a4300;
+    }
+
+    .import-integrity-check.import-integrity-warn .import-integrity-status {
+      color: var(--red);
+    }
+
+    .import-integrity-check.import-integrity-info .import-integrity-status {
+      color: var(--muted);
+    }
+
+    .import-integrity-detail {
+      color: var(--muted);
+      line-height: 1.45;
+      font-weight: 700;
+      word-break: break-word;
     }
 
     .import-upload-side,
@@ -2223,7 +2713,7 @@
 
     .import-upload-card {
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
 
     .import-upload-card[hidden] {
@@ -2346,7 +2836,7 @@
     }
 
     .import-inventory-shell {
-      min-height: 420px;
+      min-height: 280px;
       display: grid;
       align-content: start;
     }
@@ -2426,12 +2916,20 @@
     }
 
     @media (max-width: 980px) {
-      .import-studio-body {
+      .import-stats-row {
         grid-template-columns: 1fr;
       }
 
-      .import-stats-row {
+      .import-checklist-item .import-drop-zone {
         grid-template-columns: 1fr;
+      }
+
+      .import-checklist-row {
+        grid-template-columns: 1fr;
+      }
+
+      .import-checklist-item .import-upload-actions {
+        justify-self: stretch;
       }
 
       .server-status-grid {
@@ -2580,6 +3078,81 @@
       font-size: var(--caption);
       color: var(--muted);
       font-weight: 700;
+    }
+
+    .server-page { background: var(--page); }
+
+    .server-app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .server-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      background: linear-gradient(180deg, #fff, #f8fafc);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .server-head-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .server-head h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .server-head p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 720px;
+    }
+
+    .server-body {
+      padding: 14px 18px 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      max-width: 960px;
+    }
+
+    .server-help-card {
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .server-help-card strong {
+      color: #334155;
+    }
+
+    .server-help-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .server-body .server-status-panel {
+      padding: 16px;
+      border: 1px solid #c5d4e8;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
     }
 
     .side-server-pill {
@@ -3396,18 +3969,38 @@
     .filter-toolbar-clear {
       height: 28px;
       padding: 0 10px;
-      border: 1px solid #eadfd5;
+      border: 1px solid #fca5a5;
       border-radius: 7px;
-      background: #fff;
+      background: linear-gradient(180deg, #fff5f5, #fee2e2);
       font-size: 13px;
       font-weight: 700;
-      color: #5f554e;
+      color: #b91c1c;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .filter-toolbar-clear:hover {
-      border-color: rgba(255, 117, 0, .38);
-      color: var(--orange);
+      border-color: #f87171;
+      background: linear-gradient(180deg, #fee2e2, #fecaca);
+      color: #991b1b;
+    }
+
+    .filter-actions button:not(.primary) {
+      height: 28px;
+      padding: 0 12px;
+      border: 1px solid #fca5a5;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #fff5f5, #fee2e2);
+      font-size: 12px;
+      font-weight: 700;
+      color: #b91c1c;
+      cursor: pointer;
+    }
+
+    .filter-actions button:not(.primary):hover {
+      border-color: #f87171;
+      background: linear-gradient(180deg, #fee2e2, #fecaca);
+      color: #991b1b;
     }
 
     .calibration-page .filter-chip-groups {
@@ -3977,7 +4570,7 @@
 
     .cell h2 { margin: 0; font-size: var(--text-md); line-height: 1.25; font-weight: 900; }
     .ratio { color: var(--muted); font-size: var(--text-xs); font-weight: 800; white-space: nowrap; }
-    .cell-note { margin: 0 0 5px; color: #5f554e; font-size: var(--text-xs); line-height: 1.4; }
+    .cell-note { margin: 0 0 5px; color: #5f554e; font-size: var(--text-xs); line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .people {
       min-height: 0;
@@ -4830,6 +5423,223 @@
       font-weight: 700;
     }
 
+    .profile-basic-lines {
+      margin-top: 8px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .profile-basic-line {
+      color: var(--muted);
+      font-size: var(--caption);
+      font-weight: 700;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .profile-focus-grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .profile-focus-item {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--soft-line);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .profile-focus-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--soft-line);
+    }
+
+    .profile-focus-head strong {
+      color: var(--dark);
+      font-size: var(--text-sm);
+      font-weight: 900;
+    }
+
+    .profile-focus-block {
+      display: grid;
+      gap: 6px;
+    }
+
+    .profile-focus-block-label {
+      font-size: 11px;
+      font-weight: 900;
+      color: #9a4300;
+      letter-spacing: .02em;
+    }
+
+    .profile-focus-block-body {
+      display: grid;
+      gap: 4px;
+      font-size: var(--caption);
+      color: var(--ink);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .profile-detail-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 2px 0;
+    }
+
+    .profile-detail-line span {
+      color: var(--muted);
+      flex: 0 0 auto;
+      min-width: 72px;
+    }
+
+    .profile-detail-line strong {
+      color: var(--dark);
+      text-align: right;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .profile-detail-line-l1 {
+      padding: 5px 0;
+      border-bottom: 1px solid var(--soft-line);
+    }
+
+    .profile-detail-line-l1 span {
+      color: var(--dark);
+      font-size: var(--text-sm);
+      font-weight: 900;
+      min-width: 80px;
+    }
+
+    .profile-detail-line-l1 strong {
+      font-size: var(--text-sm);
+      font-weight: 900;
+    }
+
+    .profile-detail-line-l2 span {
+      min-width: 88px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .profile-detail-line-l2 strong {
+      font-weight: 800;
+    }
+
+    .profile-focus-block-body > .profile-detail-line-l2:first-of-type {
+      margin-top: 6px;
+    }
+
+    .profile-detail-edit {
+      align-items: center;
+    }
+
+    .profile-detail-edit .profile-inline-select {
+      flex: 0 0 auto;
+      margin-left: auto;
+      width: 76px;
+      min-width: 76px;
+      max-width: 96px;
+    }
+
+    .profile-score-inline-l3 {
+      margin: -2px 0 8px 12px;
+      padding-left: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      gap: 4px 8px;
+    }
+
+    .profile-score-inline-l3 span {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .profile-grid-calibrated-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      padding: 2px 0;
+    }
+
+    .profile-grid-calibrated-row > span {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: var(--caption);
+      font-weight: 700;
+    }
+
+    .profile-grid-calibrated-row select {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .profile-detail-group {
+      display: grid;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+
+    .profile-detail-group-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .profile-focus-calibrated .flow-row {
+      margin: 0;
+    }
+
+    .profile-score-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: var(--caption);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .profile-score-inline span {
+      white-space: nowrap;
+    }
+
+    .profile-growth-jump {
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--brand);
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .profile-growth-jump:hover {
+      color: #9a4300;
+    }
+
+    .profile-focus-item .profile-grid-timeline {
+      margin-top: 4px;
+      padding: 8px;
+    }
+
     .cadre-remark-editor[data-remark-kind="reason"] {
       border-left: 3px solid rgba(255, 117, 0, .45);
       padding-left: 8px;
@@ -4952,10 +5762,9 @@
     }
 
     .calibration-page .cell-note {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
       margin: 7px 0 0;
       padding-top: 6px;
       border-top: 1px solid rgba(0, 0, 0, .06);
@@ -5182,12 +5991,20 @@
     .calibration-page .axis-x div:nth-child(1) { color: #b91c1c; }
 
     .calibration-page .axis-x-foot {
-      min-height: 18px;
+      min-height: 22px;
+      padding-bottom: 4px;
+      position: relative;
+      z-index: 2;
+      background: var(--page);
     }
 
     .calibration-page .axis-y {
       grid-template-rows: repeat(3, 1fr);
       height: 100%;
+    }
+
+    .calibration-page .axis-x div {
+      line-height: 1;
     }
 
     .calibration-page .workspace.profile-open {
@@ -5217,7 +6034,7 @@
       color: var(--orange);
     }
 
-    .distribution-body { padding-top: 8px; overflow-x: auto; }
+    .distribution-body { padding-top: 10px; overflow-x: auto; }
 
     .distribution-body td.deviation-high { color: var(--move-warn); font-weight: 900; }
     .distribution-body td.deviation-ok { color: var(--move-good); font-weight: 900; }
@@ -5356,8 +6173,9 @@
       }
       .shell.sidebar-collapsed .sidebar { display: none; }
       .sidebar-toggle, .shell.sidebar-collapsed .sidebar-toggle {
-        left: 12px;
-        top: 12px;
+        left: 0;
+        top: 50%;
+        transform: translate(0, -50%);
       }
       .nav-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cover-page { padding: 28px 20px; }
@@ -5383,14 +6201,18 @@
 </head>
 <body>
   <div class="shell" id="shell">
-    <button class="sidebar-toggle" id="sidebarToggle" title="隐藏导航栏" aria-label="隐藏导航栏">‹</button>
+    <button class="sidebar-toggle" id="sidebarToggle" type="button" title="隐藏导航栏" aria-label="隐藏导航栏" aria-expanded="true">
+      <svg class="sidebar-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
     <aside class="sidebar">
       <div class="side-brand">
         <div class="side-brand-head">
           <div class="side-logo"><img class="brand-logo" src="assets/brand/logo-cropped.png" alt="三七互娱"></div>
-          <h1 class="side-brand-title">三七互娱集团人才盘点</h1>
+          <h1 class="side-brand-title">三七互娱人才盘点</h1>
         </div>
-        <p id="sidebarSubtitle" class="side-brand-subtitle editable-text" contenteditable="true" spellcheck="false" title="点击编辑副标题">【2026年三七互娱人才盘点】</p>
+        <p id="sidebarSubtitle" class="side-brand-subtitle">2026年6月16日</p>
       </div>
       <nav class="nav-list" aria-label="功能导航">
         <div class="nav-section">
@@ -5415,7 +6237,7 @@
           </div>
         </div>
       </nav>
-      <button type="button" class="side-server-pill ok" id="sideServerPill" title="点击查看服务器状态">服务已连接</button>
+      <button type="button" class="side-server-pill ok" id="sideServerPill" title="点击查看服务器状态与管理">服务已连接</button>
       <div class="side-foot">三七互娱人力资源行政中心</div>
     </aside>
 
@@ -5609,8 +6431,8 @@
                 </div>
                 <div class="filter-field" data-filter="aiAbility">
                   <button class="sf-chip" type="button" data-filter-trigger="aiAbility">
-                    <span class="sf-chip-text" id="aiAbilityFilterLabel">AI能力</span>
-                    <span class="sf-chip-x" data-filter-chip-clear="aiAbility" aria-label="清除AI能力筛选" role="button">×</span>
+                    <span class="sf-chip-text" id="aiAbilityFilterLabel">AI人才标签</span>
+                    <span class="sf-chip-x" data-filter-chip-clear="aiAbility" aria-label="清除AI人才标签筛选" role="button">×</span>
                   </button>
                   <div class="filter-panel" id="aiAbilityFilterPanel"></div>
                 </div>
@@ -5742,116 +6564,156 @@
                 <span id="importSourceLabel">数据来源加载中…</span>
               </div>
             </div>
-
-            <div class="report-panel import-type-bar">
-              <strong style="color:var(--muted);font-size:var(--text-sm)">导入类型</strong>
-              <div class="import-type-chips" id="importTypeChips">
-                <button type="button" class="import-type-chip active" data-import-type="review">盘点台账<span class="required-mark">*</span></button>
-                <button type="button" class="import-type-chip" data-import-type="employee">全部人员</button>
-                <button type="button" class="import-type-chip" data-import-type="profiles">25年度绩效</button>
-              </div>
-            </div>
           </header>
 
           <div class="import-studio-body">
-            <aside class="import-upload-side">
-              <form class="report-panel import-upload-card" data-import-panel="review" id="reviewImportForm">
-                <div class="import-upload-head">
-                  <h2>盘点台账 Excel</h2>
-                  <button class="import-link-clear" type="button" data-clear-module="review" data-clear-label="清空盘点台账">清空本类</button>
-                </div>
-                <p class="import-upload-desc">必传。可一次选多个文件；继续上传会在已有数据上叠加，同一人以后上传的为准。</p>
-                <label class="import-drop-zone" data-drop-for="reviewExcelInput">
-                  <input id="reviewExcelInput" type="file" accept=".xlsx" multiple>
-                  <div class="import-drop-title">点击选择 Excel 文件</div>
-                  <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                  <div class="import-drop-name" id="reviewExcelInputName">尚未选择文件</div>
-                </label>
-                <div class="import-upload-actions">
-                  <button class="primary" type="submit">上传并合并</button>
-                </div>
-                <div class="status-line" id="reviewImportStatus"></div>
-              </form>
-
-              <form class="report-panel import-upload-card" data-import-panel="employee" id="employeeRosterImportForm" hidden>
-                <div class="import-upload-head">
-                  <h2>全部人员 Excel</h2>
-                  <button class="import-link-clear" type="button" data-clear-module="employee" data-clear-label="清空人员关系">清空本类</button>
-                </div>
-                <p class="import-upload-desc">选传。万象人员导出表，补充直线经理、职务等；可分批上传合并。</p>
-                <label class="import-drop-zone" data-drop-for="employeeRosterExcelInput">
-                  <input id="employeeRosterExcelInput" type="file" accept=".xlsx" multiple>
-                  <div class="import-drop-title">点击选择 Excel 文件</div>
-                  <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                  <div class="import-drop-name" id="employeeRosterExcelInputName">尚未选择文件</div>
-                </label>
-                <div class="import-upload-actions">
-                  <button class="primary" type="submit">上传并合并</button>
-                </div>
-                <div class="status-line" id="employeeRosterImportStatus"></div>
-              </form>
-
-              <form class="report-panel import-upload-card" data-import-panel="profiles" id="profileImportForm" hidden>
-                <div class="import-upload-head">
-                  <h2>25年度绩效 Excel</h2>
-                  <button class="import-link-clear" type="button" data-clear-module="profiles" data-clear-label="清空25年度绩效">清空本类</button>
-                </div>
-                <p class="import-upload-desc">选传。按姓名关联总评语；后上传的同一人数据会覆盖先前记录。</p>
-                <label class="import-drop-zone" data-drop-for="profileJsonInput">
-                  <input id="profileJsonInput" type="file" accept=".xlsx" multiple>
-                  <div class="import-drop-title">点击选择 Excel 文件</div>
-                  <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                  <div class="import-drop-name" id="profileJsonInputName">尚未选择文件</div>
-                </label>
-                <div class="import-upload-actions">
-                  <button class="primary" type="submit">上传并合并</button>
-                </div>
-                <div class="status-line" id="profileImportStatus"></div>
-              </form>
-
-              <details class="import-more">
-                <summary>更多设置（服务器 / 基准补录 / 人才池 / 高级）</summary>
-                <div class="import-more-body">
-                  <section class="report-panel server-status-panel">
-                    <div class="server-status-head">
-                      <div>
-                        <h2>服务器状态</h2>
-                        <p class="report-panel-sub">查看本地服务连接状态；断网或误关机后，可在此一键重启。</p>
-                      </div>
-                      <div class="server-status-actions">
-                        <span class="server-status-badge ok" id="serverStatusBadge">已连接</span>
-                        <button type="button" id="serverStatusRefreshBtn">刷新状态</button>
-                        <button type="button" class="primary" id="serverRestartBtn">重启服务器</button>
+            <section class="report-panel import-checklist-shell">
+              <ol class="import-checklist">
+                <li class="import-checklist-item">
+                  <span class="import-checklist-num">1</span>
+                  <form class="import-checklist-body" data-import-panel="review" id="reviewImportForm">
+                    <div class="import-upload-head">
+                      <h2>盘点台账 Excel</h2>
+                      <button class="import-link-clear" type="button" data-clear-module="review" data-clear-label="清空盘点台账">清空本类</button>
+                    </div>
+                    <p class="import-upload-desc">必传。可一次选多个文件；继续上传会在已有数据上叠加，同一人以后上传的为准。</p>
+                    <div class="import-checklist-row">
+                      <label class="import-drop-zone" data-drop-for="reviewExcelInput">
+                        <input id="reviewExcelInput" type="file" accept=".xlsx" multiple>
+                        <div class="import-drop-title">点击选择 Excel 文件</div>
+                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
+                        <div class="import-drop-name" id="reviewExcelInputName">尚未选择文件</div>
+                      </label>
+                      <div class="import-upload-actions">
+                        <button class="primary" type="submit">上传并合并</button>
                       </div>
                     </div>
-                    <div class="server-status-grid">
-                      <div><span>连接状态</span><strong id="serverConnState">—</strong></div>
-                      <div><span>运行地址</span><strong id="serverPortLabel">—</strong></div>
-                      <div><span>进程 ID</span><strong id="serverPidLabel">—</strong></div>
-                      <div><span>启动时间</span><strong id="serverStartedLabel">—</strong></div>
-                    </div>
-                    <div class="server-status-foot" id="serverLastCheckLabel">最后检查：—</div>
-                  </section>
+                    <div class="status-line" id="reviewImportStatus"></div>
+                  </form>
+                </li>
 
-                  <form class="import-upload-card" id="baselineImportForm">
+                <li class="import-checklist-item">
+                  <span class="import-checklist-num">2</span>
+                  <form class="import-checklist-body" data-import-panel="employee" id="employeeRosterImportForm">
+                    <div class="import-upload-head">
+                      <h2>全部人员 Excel</h2>
+                      <button class="import-link-clear" type="button" data-clear-module="employee" data-clear-label="清空人员关系">清空本类</button>
+                    </div>
+                    <p class="import-upload-desc">选传。万象人员导出表，补充直线经理、职务等；可分批上传合并。</p>
+                    <div class="import-checklist-row">
+                      <label class="import-drop-zone" data-drop-for="employeeRosterExcelInput">
+                        <input id="employeeRosterExcelInput" type="file" accept=".xlsx" multiple>
+                        <div class="import-drop-title">点击选择 Excel 文件</div>
+                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
+                        <div class="import-drop-name" id="employeeRosterExcelInputName">尚未选择文件</div>
+                      </label>
+                      <div class="import-upload-actions">
+                        <button class="primary" type="submit">上传并合并</button>
+                      </div>
+                    </div>
+                    <div class="status-line" id="employeeRosterImportStatus"></div>
+                  </form>
+                </li>
+
+                <li class="import-checklist-item">
+                  <span class="import-checklist-num">3</span>
+                  <form class="import-checklist-body" data-import-panel="profiles" id="profileImportForm">
+                    <div class="import-upload-head">
+                      <h2>25年度绩效 Excel</h2>
+                      <button class="import-link-clear" type="button" data-clear-module="profiles" data-clear-label="清空25年度绩效">清空本类</button>
+                    </div>
+                    <p class="import-upload-desc">选传。按姓名关联总评语；后上传的同一人数据会覆盖先前记录。</p>
+                    <div class="import-checklist-row">
+                      <label class="import-drop-zone" data-drop-for="profileJsonInput">
+                        <input id="profileJsonInput" type="file" accept=".xlsx" multiple>
+                        <div class="import-drop-title">点击选择 Excel 文件</div>
+                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
+                        <div class="import-drop-name" id="profileJsonInputName">尚未选择文件</div>
+                      </label>
+                      <div class="import-upload-actions">
+                        <button class="primary" type="submit">上传并合并</button>
+                      </div>
+                    </div>
+                    <div class="status-line" id="profileImportStatus"></div>
+                  </form>
+                </li>
+
+                <li class="import-checklist-item">
+                  <span class="import-checklist-num">4</span>
+                  <form class="import-checklist-body" data-import-panel="cadre360" id="cadre360ImportForm">
+                    <div class="import-upload-head">
+                      <h2>干部360评分 Excel</h2>
+                      <button class="import-link-clear" type="button" data-clear-module="cadre360" data-clear-label="清空干部360评分">清空本类</button>
+                    </div>
+                    <p class="import-upload-desc">选传。表内需含姓名及上级/下级/同事评分列；可分批上传合并，按工号或姓名关联干部分析。</p>
+                    <div class="import-checklist-row">
+                      <label class="import-drop-zone" data-drop-for="cadre360ExcelInput">
+                        <input id="cadre360ExcelInput" type="file" accept=".xlsx" multiple>
+                        <div class="import-drop-title">点击选择 Excel 文件</div>
+                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
+                        <div class="import-drop-name" id="cadre360ExcelInputName">尚未选择文件</div>
+                      </label>
+                      <div class="import-upload-actions">
+                        <button class="primary" type="submit">上传并合并</button>
+                      </div>
+                    </div>
+                    <div class="status-line" id="cadre360ImportStatus"></div>
+                  </form>
+                </li>
+
+                <li class="import-checklist-item">
+                  <span class="import-checklist-num">5</span>
+                  <form class="import-checklist-body" data-import-panel="noGrowth" id="noGrowthImportForm">
+                    <div class="import-upload-head">
+                      <h2>无成长预警表 Excel</h2>
+                      <button class="import-link-clear" type="button" data-clear-module="noGrowth" data-clear-label="清空无成长表">清空本类</button>
+                    </div>
+                    <p class="import-upload-desc">选传。使用「无成长预警导入模板」，含晋升/人才盘点/绩效/进取/360/红线/无成长/AI 各维度『是否预警』与最终『综合预警』。导入后按姓名+工号匹配，成长性预警以本表结论为准。</p>
+                    <div class="import-checklist-row">
+                      <label class="import-drop-zone" data-drop-for="noGrowthExcelInput">
+                        <input id="noGrowthExcelInput" type="file" accept=".xlsx" multiple>
+                        <div class="import-drop-title">点击选择 Excel 文件</div>
+                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
+                        <div class="import-drop-name" id="noGrowthExcelInputName">尚未选择文件</div>
+                      </label>
+                      <div class="import-upload-actions">
+                        <button class="primary" type="submit">上传并合并</button>
+                      </div>
+                    </div>
+                    <div class="status-line" id="noGrowthImportStatus"></div>
+                  </form>
+                </li>
+              </ol>
+
+              <div class="import-checklist-divider">更多设置（基准补录 / 人才池 / 高级）</div>
+
+              <ol class="import-checklist">
+                <li class="import-checklist-item">
+                  <span class="import-checklist-num">6</span>
+                  <form class="import-checklist-body" id="baselineImportForm">
                     <div class="import-upload-head">
                       <h2>补录初始基准</h2>
                       <button class="import-link-clear" type="button" data-clear-module="baseline" data-clear-label="清空初始基准">清空基准</button>
                     </div>
                     <p class="import-upload-desc">校准中途使用：上传最早台账，仅建立对比基准，不覆盖当前盘点。</p>
-                    <label class="import-drop-zone" data-drop-for="baselineExcelInput">
-                      <input id="baselineExcelInput" type="file" accept=".xlsx" multiple>
-                      <div class="import-drop-title">点击选择 Excel 文件</div>
-                      <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                      <div class="import-drop-name" id="baselineExcelInputName">尚未选择文件</div>
-                    </label>
-                    <div class="import-upload-actions">
-                      <button type="submit">补录基准</button>
+                    <div class="import-checklist-row">
+                      <label class="import-drop-zone" data-drop-for="baselineExcelInput">
+                        <input id="baselineExcelInput" type="file" accept=".xlsx" multiple>
+                        <div class="import-drop-title">点击选择 Excel 文件</div>
+                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
+                        <div class="import-drop-name" id="baselineExcelInputName">尚未选择文件</div>
+                      </label>
+                      <div class="import-upload-actions">
+                        <button type="submit">补录基准</button>
+                      </div>
                     </div>
                     <div class="status-line" id="baselineImportStatus"></div>
                   </form>
+                </li>
 
-                  <section class="import-upload-card talent-pool-card">
+                <li class="import-checklist-item import-checklist-block">
+                  <span class="import-checklist-num">7</span>
+                  <div class="import-checklist-body talent-pool-card">
                     <div class="import-upload-head">
                       <h2>人才池配置</h2>
                       <button class="import-link-clear" type="button" data-clear-module="talentPools" data-clear-label="清空人才池">清空人才池</button>
@@ -5873,37 +6735,91 @@
                     </div>
                     <div class="pool-list" id="talentPoolList"></div>
                     <div class="status-line" id="talentPoolStatus"></div>
-                  </section>
+                  </div>
+                </li>
 
-                  <section class="import-upload-card">
+                <li class="import-checklist-item import-checklist-block">
+                  <span class="import-checklist-num">8</span>
+                  <div class="import-checklist-body">
                     <div class="import-upload-head">
                       <h2>高级</h2>
                     </div>
                     <p class="import-upload-desc">清空后将删除本机已保存的校准调整，一般仅在重新开始校准时使用。</p>
                     <button class="import-link-clear danger" type="button" data-clear-module="calibration" data-clear-label="清空校准调整">清空全部校准调整</button>
                     <div class="status-line" id="importAdvancedStatus"></div>
-                  </section>
-                </div>
-              </details>
-            </aside>
-
-            <main class="import-inventory-side">
-              <section class="report-panel import-inventory-shell">
-                <div class="import-inventory-toolbar">
-                  <h2>已上传记录</h2>
-                  <div class="import-inventory-filters" id="importInventoryFilters">
-                    <button type="button" class="import-inventory-filter active" data-filter="all">全部</button>
-                    <button type="button" class="import-inventory-filter" data-filter="review">盘点台账</button>
-                    <button type="button" class="import-inventory-filter" data-filter="employee">全部人员</button>
-                    <button type="button" class="import-inventory-filter" data-filter="profiles">25年度绩效</button>
                   </div>
+                </li>
+              </ol>
+            </section>
+
+            <section class="report-panel import-integrity-shell">
+              <h2>数据整合复查</h2>
+              <p class="import-integrity-desc">上传后自动核对盘点人数、人员表/绩效/360 关联及重名情况；映射到九宫格与各分析页前请确认下列项。</p>
+              <div id="importIntegrityBody">
+                <div class="empty-report">加载复查结果…</div>
+              </div>
+            </section>
+
+            <section class="report-panel import-inventory-shell">
+              <div class="import-inventory-toolbar">
+                <h2>已上传记录</h2>
+                <div class="import-inventory-filters" id="importInventoryFilters">
+                  <button type="button" class="import-inventory-filter active" data-filter="all">全部</button>
+                  <button type="button" class="import-inventory-filter" data-filter="review">盘点台账</button>
+                  <button type="button" class="import-inventory-filter" data-filter="employee">全部人员</button>
+                  <button type="button" class="import-inventory-filter" data-filter="profiles">25年度绩效</button>
+                  <button type="button" class="import-inventory-filter" data-filter="cadre360">干部360评分</button>
                 </div>
-                <div class="import-inventory-summary" id="importInventorySummary"></div>
-                <div id="importFileInventory">
-                  <div class="empty-report">暂无上传记录。左侧选择类型并上传 Excel 后，这里会显示文件名，避免重复上传。</div>
+              </div>
+              <div class="import-inventory-summary" id="importInventorySummary"></div>
+              <div id="importFileInventory">
+                <div class="empty-report">暂无上传记录。在上方对应行上传 Excel 后，这里会显示文件名，避免重复上传。</div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-page server-page" id="page-10">
+        <div class="server-app">
+          <header class="server-head">
+            <div class="server-head-main">
+              <div class="mark logo-mark"><img class="brand-logo" src="assets/brand/logo-cropped.png" alt="三七游戏"></div>
+              <div>
+                <h1>服务器状态</h1>
+                <p>查看本机数据服务连接情况；页面打不开或保存失败时，可在此刷新状态或一键重启服务。</p>
+              </div>
+            </div>
+          </header>
+          <div class="server-body">
+            <section class="report-panel server-status-panel">
+              <div class="server-status-head">
+                <div>
+                  <h2>本地服务</h2>
+                  <p class="report-panel-sub">人才九宫格依赖本机 Python 服务（默认 127.0.0.1:8770）读写数据。</p>
                 </div>
-              </section>
-            </main>
+                <div class="server-status-actions">
+                  <span class="server-status-badge ok" id="serverStatusBadge">已连接</span>
+                  <button type="button" id="serverStatusRefreshBtn">刷新状态</button>
+                  <button type="button" class="primary" id="serverRestartBtn">重启服务器</button>
+                </div>
+              </div>
+              <div class="server-status-grid">
+                <div><span>连接状态</span><strong id="serverConnState">—</strong></div>
+                <div><span>运行地址</span><strong id="serverPortLabel">—</strong></div>
+                <div><span>进程 ID</span><strong id="serverPidLabel">—</strong></div>
+                <div><span>启动时间</span><strong id="serverStartedLabel">—</strong></div>
+              </div>
+              <div class="server-status-foot" id="serverLastCheckLabel">最后检查：—</div>
+            </section>
+            <section class="server-help-card">
+              <strong>常见处理</strong>
+              <ul>
+                <li>浏览器提示「无法连接」：先双击项目目录中的「启动人才九宫格.bat」，再刷新本页。</li>
+                <li>页面能开但显示「已断开」：点击「刷新状态」；仍异常再点「重启服务器」（重启前请先保存未提交的校准）。</li>
+                <li>左侧边栏底部「服务已连接」与本页状态同步，是查看与管理服务器的唯一入口。</li>
+              </ul>
+            </section>
           </div>
         </div>
       </section>
@@ -5941,15 +6857,18 @@
               <h2 class="cadre-sheet-title">干部情况汇总表</h2>
               <div class="cadre-table-scrollbar">
                 <div class="cadre-table-shell">
-                  <div class="cadre-table-head-sync" id="cadreTableHeadSync">
-                    <table class="cadre-table" id="cadreTableHead">
+                  <div class="cadre-table-wrap" id="cadreTableWrap">
+                    <table class="cadre-table" id="cadreTable">
                       <colgroup>
                         <col class="cadre-col-name">
                         <col class="cadre-col-dept">
                         <col class="cadre-col-level">
                         <col class="cadre-col-seq">
                         <col class="cadre-col-tenure">
-                        <col class="cadre-col-lead">
+                        <col class="cadre-col-lead-score">
+                        <col class="cadre-col-360-scores">
+                        <col class="cadre-col-360-flag">
+                        <col class="cadre-col-360-anomaly">
                         <col class="cadre-col-grid">
                         <col class="cadre-col-focus">
                         <col class="cadre-col-focus">
@@ -5962,8 +6881,9 @@
                       <thead>
                         <tr class="cadre-zone-row">
                           <th colspan="5" class="cadre-zone-head cadre-zone-head-base">基础信息</th>
-                          <th colspan="5" class="cadre-zone-head cadre-zone-head-focus">重点关注</th>
-                          <th colspan="2" class="cadre-zone-head cadre-zone-head-action">发展动作</th>
+                          <th colspan="4" class="cadre-zone-head cadre-zone-head-lead">领导力</th>
+                          <th colspan="4" class="cadre-zone-head cadre-zone-head-key">盘点结果</th>
+                          <th colspan="2" class="cadre-zone-head cadre-zone-head-action">发展计划</th>
                           <th class="cadre-zone-head cadre-zone-head-remark">校准原因</th>
                           <th class="cadre-zone-head cadre-zone-head-remark">备注</th>
                         </tr>
@@ -5973,52 +6893,24 @@
                           <th class="cadre-zone-base col-level">职级</th>
                           <th class="cadre-zone-base col-seq">职务</th>
                           <th class="cadre-zone-base col-tenure">司龄</th>
-                          <th class="cadre-zone-focus col-leadership">领导力</th>
-                          <th class="cadre-zone-focus col-grid">九宫格</th>
-                          <th class="cadre-zone-focus">年度绩效</th>
-                          <th class="cadre-zone-focus">AI人才标签</th>
-                          <th class="cadre-zone-focus">无成长预警</th>
+                          <th class="cadre-zone-lead col-leadership">领导力评分</th>
+                          <th class="cadre-zone-lead col-360-scores">360评分</th>
+                          <th class="cadre-zone-lead col-360-flag">360预警</th>
+                          <th class="cadre-zone-lead col-360-anomaly">异常分析</th>
+                          <th class="cadre-zone-key col-grid">九宫格</th>
+                          <th class="cadre-zone-key">年度绩效</th>
+                          <th class="cadre-zone-key">AI人才标签</th>
+                          <th class="cadre-zone-key col-key-end">无成长预警</th>
                           <th class="cadre-zone-cal">激励</th>
                           <th class="cadre-zone-cal">发展建议</th>
                           <th class="cadre-zone-remark">校准原因</th>
                           <th class="cadre-zone-remark">备注</th>
                         </tr>
                       </thead>
-                    </table>
-                  </div>
-                  <div class="cadre-table-wrap" id="cadreTableWrap">
-                    <table class="cadre-table" id="cadreTable">
-                      <colgroup>
-                        <col class="cadre-col-name">
-                        <col class="cadre-col-dept">
-                        <col class="cadre-col-level">
-                        <col class="cadre-col-seq">
-                        <col class="cadre-col-tenure">
-                        <col class="cadre-col-lead">
-                        <col class="cadre-col-grid">
-                        <col class="cadre-col-focus">
-                        <col class="cadre-col-focus">
-                        <col class="cadre-col-focus">
-                        <col class="cadre-col-cal">
-                        <col class="cadre-col-cal">
-                        <col class="cadre-col-reason">
-                        <col class="cadre-col-remark">
-                      </colgroup>
                       <tbody id="cadreTableBody"></tbody>
                     </table>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-          <div class="cadre-reason-modal hidden" id="cadreReasonModal" aria-hidden="true">
-            <div class="cadre-reason-dialog" role="dialog" aria-labelledby="cadreReasonModalTitle">
-              <h3 id="cadreReasonModalTitle">填写校准原因</h3>
-              <p id="cadreReasonModalDesc">请说明本次校准依据，将写入「校准原因」栏（选填，可留空直接提交）。</p>
-              <textarea id="cadreReasonModalInput" placeholder="选填，留空可直接确认校准…"></textarea>
-              <div class="cadre-reason-actions">
-                <button type="button" id="cadreReasonCancel">取消</button>
-                <button class="primary" type="button" id="cadreReasonConfirm">确认校准</button>
               </div>
             </div>
           </div>
@@ -6027,6 +6919,7 @@
 
       <section class="report-page growth-warning-page" id="page-8">
         <div class="growth-app">
+          <div class="growth-sticky-top" id="growthStickyTop">
           <header class="growth-head">
             <div class="growth-head-main">
               <div class="mark logo-mark"><img class="brand-logo" src="assets/brand/logo-cropped.png" alt="三七游戏"></div>
@@ -6051,20 +6944,35 @@
           </section>
 
           <section class="growth-summary" id="growthSummary"></section>
+          </div>
 
-          <div class="growth-body">
-            <div class="growth-sheet">
+          <div class="growth-body" id="growthBody">
+            <div class="growth-sheet growth-sheet-cadre" id="growthCadreSheet">
               <h2 class="growth-sheet-title">干部成长预警名单</h2>
-              <div class="growth-table-scrollbar">
-                <div class="growth-table-wrap">
+              <div class="growth-table-shell">
+                <div class="growth-table-wrap" id="growthCadreTableWrap">
                   <table class="cadre-table growth-table" id="growthCadreTable">
+                    <colgroup>
+                      <col class="cadre-col-name">
+                      <col class="cadre-col-dept">
+                      <col class="cadre-col-level">
+                      <col class="cadre-col-seq">
+                      <col class="cadre-col-tenure">
+                      <col class="cadre-col-grid">
+                      <col class="cadre-col-focus">
+                      <col class="cadre-col-focus">
+                      <col class="cadre-col-content">
+                      <col class="cadre-col-focus">
+                      <col class="cadre-col-reason">
+                      <col class="cadre-col-remark">
+                    </colgroup>
                     <thead>
                       <tr class="cadre-zone-row">
                         <th colspan="5" class="cadre-zone-head cadre-zone-head-base">基础信息</th>
-                        <th colspan="3" class="cadre-zone-head cadre-zone-head-focus">重点关注</th>
-                        <th class="cadre-zone-head cadre-zone-head-remark">预警内容</th>
-                        <th class="cadre-zone-head cadre-zone-head-remark">校准原因</th>
-                        <th class="cadre-zone-head cadre-zone-head-remark">备注</th>
+                        <th colspan="3" class="cadre-zone-head cadre-zone-head-key">重点关注</th>
+                        <th class="cadre-zone-head cadre-zone-head-growth-alert">预警内容</th>
+                        <th colspan="2" class="cadre-zone-head cadre-zone-head-growth-cal">校准后无成长预警</th>
+                        <th class="cadre-zone-head cadre-zone-head-growth-note">备注</th>
                       </tr>
                       <tr class="cadre-col-row">
                         <th class="cadre-zone-base col-name">姓名</th>
@@ -6072,12 +6980,13 @@
                         <th class="cadre-zone-base col-level">职级</th>
                         <th class="cadre-zone-base col-seq">职务</th>
                         <th class="cadre-zone-base col-tenure">司龄</th>
-                        <th class="cadre-zone-focus col-grid">九宫格</th>
-                        <th class="cadre-zone-focus">年度绩效</th>
-                        <th class="cadre-zone-focus">AI人才标签</th>
-                        <th class="cadre-zone-remark col-content">预警内容</th>
-                        <th class="cadre-zone-remark">校准原因</th>
-                        <th class="cadre-zone-remark">备注</th>
+                        <th class="cadre-zone-key col-grid">九宫格</th>
+                        <th class="cadre-zone-key">年度绩效</th>
+                        <th class="cadre-zone-key col-key-end">AI人才标签</th>
+                        <th class="cadre-zone-growth-alert col-content">预警内容</th>
+                        <th class="cadre-zone-growth-cal">校准后无成长预警</th>
+                        <th class="cadre-zone-growth-cal">校准原因</th>
+                        <th class="cadre-zone-growth-note">备注</th>
                       </tr>
                     </thead>
                     <tbody id="growthCadreTableBody"></tbody>
@@ -6086,18 +6995,32 @@
               </div>
             </div>
 
-            <div class="growth-sheet">
+            <div class="growth-sheet growth-sheet-employee" id="growthEmployeeSheet">
               <h2 class="growth-sheet-title">员工成长预警名单</h2>
-              <div class="growth-table-scrollbar">
-                <div class="growth-table-wrap">
+              <div class="growth-table-shell">
+                <div class="growth-table-wrap" id="growthEmployeeTableWrap">
                   <table class="cadre-table growth-table" id="growthEmployeeTable">
+                    <colgroup>
+                      <col class="cadre-col-name">
+                      <col class="cadre-col-dept">
+                      <col class="cadre-col-level">
+                      <col class="cadre-col-seq">
+                      <col class="cadre-col-tenure">
+                      <col class="cadre-col-grid">
+                      <col class="cadre-col-focus">
+                      <col class="cadre-col-focus">
+                      <col class="cadre-col-content">
+                      <col class="cadre-col-focus">
+                      <col class="cadre-col-reason">
+                      <col class="cadre-col-remark">
+                    </colgroup>
                     <thead>
                       <tr class="cadre-zone-row">
                         <th colspan="5" class="cadre-zone-head cadre-zone-head-base">基础信息</th>
-                        <th colspan="3" class="cadre-zone-head cadre-zone-head-focus">重点关注</th>
-                        <th class="cadre-zone-head cadre-zone-head-remark">预警内容</th>
-                        <th class="cadre-zone-head cadre-zone-head-remark">校准原因</th>
-                        <th class="cadre-zone-head cadre-zone-head-remark">备注</th>
+                        <th colspan="3" class="cadre-zone-head cadre-zone-head-key">重点关注</th>
+                        <th class="cadre-zone-head cadre-zone-head-growth-alert">预警内容</th>
+                        <th colspan="2" class="cadre-zone-head cadre-zone-head-growth-cal">校准后无成长预警</th>
+                        <th class="cadre-zone-head cadre-zone-head-growth-note">备注</th>
                       </tr>
                       <tr class="cadre-col-row">
                         <th class="cadre-zone-base col-name">姓名</th>
@@ -6105,12 +7028,13 @@
                         <th class="cadre-zone-base col-level">职级</th>
                         <th class="cadre-zone-base col-seq">职务</th>
                         <th class="cadre-zone-base col-tenure">司龄</th>
-                        <th class="cadre-zone-focus col-grid">九宫格</th>
-                        <th class="cadre-zone-focus">年度绩效</th>
-                        <th class="cadre-zone-focus">AI人才标签</th>
-                        <th class="cadre-zone-remark col-content">预警内容</th>
-                        <th class="cadre-zone-remark">校准原因</th>
-                        <th class="cadre-zone-remark">备注</th>
+                        <th class="cadre-zone-key col-grid">九宫格</th>
+                        <th class="cadre-zone-key">年度绩效</th>
+                        <th class="cadre-zone-key col-key-end">AI人才标签</th>
+                        <th class="cadre-zone-growth-alert col-content">预警内容</th>
+                        <th class="cadre-zone-growth-cal">校准后无成长预警</th>
+                        <th class="cadre-zone-growth-cal">校准原因</th>
+                        <th class="cadre-zone-growth-note">备注</th>
                       </tr>
                     </thead>
                     <tbody id="growthEmployeeTableBody"></tbody>
@@ -6183,26 +7107,38 @@
     <button type="button" id="serverOfflineRetryBtn">重试连接</button>
   </div>
 
+  <div class="cadre-reason-modal hidden" id="cadreReasonModal" aria-hidden="true">
+    <div class="cadre-reason-dialog" role="dialog" aria-labelledby="cadreReasonModalTitle">
+      <h3 id="cadreReasonModalTitle">填写校准原因</h3>
+      <p id="cadreReasonModalDesc">请说明本次校准依据，将写入「校准原因」栏（选填，可留空直接提交）。</p>
+      <textarea id="cadreReasonModalInput" placeholder="选填，留空可直接确认校准…"></textarea>
+      <div class="cadre-reason-actions">
+        <button type="button" id="cadreReasonCancel">取消</button>
+        <button class="primary" type="button" id="cadreReasonConfirm">确认校准</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     if (window.location.protocol === "file:") {
       window.location.replace("http://127.0.0.1:8770/index.html");
     }
 
     const gridDefs = [
-      { id: 6, name: "熟练员工", perf: "高", potential: "低", band: "blue", ratio: 10, row: 0, col: 0, hint: "技术专家或“有资源”的人才。给予认可，担当导师；可用轮岗保持积极性。" },
-      { id: 8, name: "绩效之星", perf: "高", potential: "中", band: "orange", ratio: 10, row: 0, col: 1, hint: "有闪光点也有短板的“牛人”。重点投入资源；给予历练的机会。" },
-      { id: 9, name: "超级明星", perf: "高", potential: "高", band: "orange", ratio: 5, row: 0, col: 2, hint: "干大事的人。重点投入资源；给挑战性任务和机会；激发其进一步成长。" },
-      { id: 3, name: "基本胜任", perf: "中", potential: "低", band: "green", ratio: 10, row: 1, col: 0, hint: "混日子、安于现状的人。设置绩效挑战目标；培养提升。" },
-      { id: 5, name: "中坚力量", perf: "中", potential: "中", band: "blue", ratio: 30, row: 1, col: 1, hint: "大部分骨干人群。设置绩效挑战目标；差异化投入资源；向7/8/9迈进。" },
-      { id: 7, name: "潜力之星", perf: "中", potential: "高", band: "orange", ratio: 10, row: 1, col: 2, hint: "受保护的冲锋者。重点投入资源；设置业务挑战目标；给机会和时间产出绩效。" },
-      { id: 1, name: "问题员工", perf: "低", potential: "低", band: "green", ratio: 5, row: 2, col: 0, hint: "问题员工。降级或淘汰；尽快剥离出组织。" },
-      { id: 2, name: "差距员工", perf: "低", potential: "中", band: "green", ratio: 10, row: 2, col: 1, hint: "新人 / 小聪明、执行力差的人。辅导改进；考虑调岗。" },
-      { id: 4, name: "待发展者", perf: "低", potential: "高", band: "blue", ratio: 10, row: 2, col: 2, hint: "有个性的新人 / 不投入的老人。给时间和机会产出绩效；或放到合适的岗位。" }
+      { id: 6, name: "熟练员工", perf: "高", potential: "低", band: "blue", ratio: 10, row: 0, col: 0, def: "技术专家或“有资源”的人才，绩效优秀，但潜力已接近天花板", hint: "技术专家或“有资源”的人才。给予认可，担当导师；可用轮岗保持积极性。" },
+      { id: 8, name: "绩效之星", perf: "高", potential: "中", band: "orange", ratio: 10, row: 0, col: 1, def: "业务支柱，绩效稳定突出但潜力中等，是岗位专家型人才", hint: "有闪光点也有短板的“牛人”。重点投入资源；给予历练的机会。" },
+      { id: 9, name: "超级明星", perf: "高", potential: "高", band: "orange", ratio: 5, row: 0, col: 2, def: "组织最核心的人才，绩效突出且具备快速成长与晋升到更高层级的潜力", hint: "干大事的人。重点投入资源；给挑战性任务和机会；激发其进一步成长。" },
+      { id: 3, name: "基本胜任", perf: "中", potential: "低", band: "green", ratio: 10, row: 1, col: 0, def: "混日子、安于现状的人，胜任现职级，但成长空间有限", hint: "混日子、安于现状的人。设置绩效挑战目标；培养提升。" },
+      { id: 5, name: "中坚力量", perf: "中", potential: "中", band: "blue", ratio: 30, row: 1, col: 1, def: "稳定贡献者，大部分骨干人群，胜任现有岗位", hint: "大部分骨干人群。设置绩效挑战目标；差异化投入资源；向7/8/9迈进。" },
+      { id: 7, name: "潜力之星", perf: "中", potential: "高", band: "orange", ratio: 10, row: 1, col: 2, def: "高潜培养对象，绩效良好，潜力突出", hint: "受保护的冲锋者。重点投入资源；设置业务挑战目标；给机会和时间产出绩效。" },
+      { id: 1, name: "问题员工", perf: "低", potential: "低", band: "green", ratio: 5, row: 2, col: 0, def: "问题员工，绩效与潜力低，无法胜任当前工作", hint: "问题员工。降级或淘汰；尽快剥离出组织。" },
+      { id: 2, name: "差距员工", perf: "低", potential: "中", band: "green", ratio: 10, row: 2, col: 1, def: "新人/小聪明、执行力差的人，潜力一般，绩效低于预期", hint: "新人 / 小聪明、执行力差的人。辅导改进；考虑调岗。" },
+      { id: 4, name: "待发展者", perf: "低", potential: "高", band: "blue", ratio: 10, row: 2, col: 2, def: "有个性的新人/不投入的老人，有高成长空间，但潜力还未转化为绩效", hint: "有个性的新人 / 不投入的老人。给时间和机会产出绩效；或放到合适的岗位。" }
     ];
 
     const levelWeight = { M6: 12, M5: 11, P10: 10, M4: 9.5, P9: 9, M3: 8.5, P8: 8, M2: 7.5, P7: 7, P6: 6, P5: 5, P4: 4 };
     const aiAbilityOptions = ["AI KOL", "AI潜力股", "AI待提升者", "AI无成长者"];
-    const performanceOptions = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "-"];
+    const performanceOptions = ["S", "A", "B", "C", "C-", "D", "-"];
     const incentiveOptions = ["晋升/任命", "调薪", "评优", "表扬与认可", "降级", "职能分解", "淘汰", "无"];
     const developmentOptions = ["扩展职能/调整业务", "担任导师", "业务交流分享", "内外交流分享", "外部学习", "管理授权", "人才活水", "调整到非管理岗", "学习成长辅导", "挑战性目标/任务", "重点项目参与/统筹", "IDP个人发展规划", "PIP辅导改进", "无"];
     let people = [];
@@ -6210,11 +7146,12 @@
     let profileExpanded = false;
     const expandedDepartments = new Set();
     const expandedManagers = new Set();
-    const SIDEBAR_MAIN_TITLE = "三七互娱集团人才盘点";
-    const DEFAULT_SIDEBAR_SUBTITLE = "【2026年三七互娱人才盘点】";
+    const SIDEBAR_MAIN_TITLE = "三七互娱人才盘点";
+    const DEFAULT_SIDEBAR_SUBTITLE = "";
     let appSettingsCache = {};
     let aiTalentSettings = { categorySuggestions: {}, personSuggestions: {}, personNotes: {} };
     let aiTalentDirty = false;
+    let aiTalentCategoryFocus = null;
     let aiTalentFilterShellReady = false;
     let aiTalentFiltersBound = false;
     const aiTalentFilters = {
@@ -6255,6 +7192,7 @@
     let cadreFiltersBound = false;
     let cadreStatFocus = null;
     let cadreReasonResolver = null;
+    let calibrationSyncData = null;
     const cadreFieldLabels = {
       grid: "九宫格",
       performance: "年度绩效",
@@ -6267,14 +7205,18 @@
       department: new Set(),
       level: new Set(),
       sequence: new Set(),
+      primarySequence: new Set(),
+      secondarySequence: new Set(),
       grid: new Set(),
       performance: new Set(),
       aiAbility: new Set(),
-      growthWarning: new Set()
+      growthWarning: new Set(),
+      warning360: new Set()
     };
     const CADRE_GROUP = "干部";
     const GROWTH_RISK_GRIDS = [1, 2, 3, 6];
-    let growthStatFocus = null;
+    const CADRE_360_SCORE_THRESHOLD = 3.92;
+    const CADRE_360_DIFF_THRESHOLD = 0.5;
     let growthPageReady = false;
     let growthFilterShellReady = false;
     let growthFiltersBound = false;
@@ -6283,7 +7225,8 @@
       level: new Set(),
       sequence: new Set(),
       grid: new Set(),
-      aiAbility: new Set()
+      aiAbility: new Set(),
+      growthFlag: new Set()
     };
     const cadreLeadershipLowThreshold = 3.5;
     const cadreQualityLowThreshold = 3.5;
@@ -6313,7 +7256,7 @@
       sequence: "职务",
       managerTeam: "直属经理",
       growthWarning: "无成长预警",
-      aiAbility: "AI能力",
+      aiAbility: "AI人才标签",
       talentPool: "人才池",
       supervisorAdjusted: "上级调整",
       calibrationDiff: "校准差异"
@@ -6387,6 +7330,8 @@
       return `<span class="${className}" title="${escapeHtml(move.label)}" aria-label="${escapeHtml(move.label)}">${movementArrowSvg(move.dirClass)}</span>`;
     };
     const profileValue = (person, key, fallback = "-") => key === "sequence" ? (person[key] || person.profile?.[key] || fallback) : (person.profile?.[key] || person[key] || fallback);
+    const primarySequenceValue = (person, fallback = "-") => person.primarySequence || person["一级序列"] || fallback;
+    const secondarySequenceValue = (person, fallback = "-") => person.secondarySequence || person["二级序列"] || fallback;
     const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
       "&": "&amp;",
       "<": "&lt;",
@@ -6416,30 +7361,27 @@
       return ($(id)?.innerText || "").replace(/\s+/g, " ").trim();
     }
 
+    function currentDateSubtitle() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      return `${year}年${month}月${day}日`;
+    }
+
     function applyAppSettings(settings) {
       appSettingsCache = settings || {};
-      const sidebarSubtitle = String(settings.sidebarSubtitle || "").trim() || DEFAULT_SIDEBAR_SUBTITLE;
-      if ($("sidebarSubtitle")) $("sidebarSubtitle").textContent = sidebarSubtitle;
+      if ($("sidebarSubtitle")) $("sidebarSubtitle").textContent = currentDateSubtitle();
       document.title = SIDEBAR_MAIN_TITLE;
       applyAiTalentSettings(settings.aiTalentAnalysis);
     }
 
     function sidebarSubtitleValue() {
-      return plainEditableText("sidebarSubtitle") || DEFAULT_SIDEBAR_SUBTITLE;
+      return currentDateSubtitle();
     }
 
     function initSidebarSubtitleEvents() {
-      if (document.body.dataset.sidebarSubtitleBound) return;
-      document.body.dataset.sidebarSubtitleBound = "1";
-      $("sidebarSubtitle")?.addEventListener("blur", () => {
-        saveAppSettings().catch(() => {});
-      });
-      $("sidebarSubtitle")?.addEventListener("keydown", event => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          event.target.blur();
-        }
-      });
+      if ($("sidebarSubtitle")) $("sidebarSubtitle").textContent = currentDateSubtitle();
     }
 
     function applyAiTalentSettings(data) {
@@ -6507,8 +7449,8 @@
     }
 
     async function requestLeaveCalibrationPage(targetPage) {
-      const onCalibrationPage = currentPage === "3" || currentPage === "7";
-      const toCalibrationPage = String(targetPage) === "3" || String(targetPage) === "7";
+      const onCalibrationPage = currentPage === "3" || currentPage === "7" || currentPage === "8";
+      const toCalibrationPage = String(targetPage) === "3" || String(targetPage) === "7" || String(targetPage) === "8";
       if (!dirty || !onCalibrationPage || (onCalibrationPage && toCalibrationPage)) {
         return true;
       }
@@ -6541,6 +7483,7 @@
           if (String(page) === "7") renderCadreAnalysis();
           else if (String(page) === "8") renderGrowthWarningPage();
           else if (String(page) === "9") renderAiTalentAnalysis();
+          else if (String(page) === "10") checkServerStatus(true).catch(() => {});
           else if (String(page) === "3") render();
         }
       } catch (error) {
@@ -6577,9 +7520,81 @@
       return scores.reduce((sum, score) => sum + score, 0) / scores.length;
     }
 
+    function leadership360Scores(person) {
+      const block = person.leadership360 || {};
+      return {
+        superior: scoreNumber(block.superior),
+        subordinate: scoreNumber(block.subordinate),
+        colleague: scoreNumber(block.colleague)
+      };
+    }
+
+    function hasLeadership360Data(person) {
+      const scores = leadership360Scores(person);
+      return scores.superior > 0 || scores.subordinate > 0 || scores.colleague > 0;
+    }
+
+    function current360Warning(person) {
+      const scores = leadership360Scores(person);
+      const values = [scores.superior, scores.subordinate, scores.colleague].filter(score => score > 0);
+      if (!values.length) return "否";
+      if (values.some(score => score < CADRE_360_SCORE_THRESHOLD)) return "是";
+      const pairs = [
+        [scores.superior, scores.subordinate],
+        [scores.superior, scores.colleague],
+        [scores.subordinate, scores.colleague]
+      ];
+      return pairs.some(([a, b]) => a > 0 && b > 0 && Math.abs(a - b) > CADRE_360_DIFF_THRESHOLD) ? "是" : "否";
+    }
+
+    function cadre360AnomalyText(person) {
+      const scores = leadership360Scores(person);
+      const parts = [];
+      if (scores.superior > 0 && scores.superior < CADRE_360_SCORE_THRESHOLD) {
+        parts.push(`上级评分偏低(${scores.superior.toFixed(2)})`);
+      }
+      if (scores.subordinate > 0 && scores.subordinate < CADRE_360_SCORE_THRESHOLD) {
+        parts.push(`下级评分偏低(${scores.subordinate.toFixed(2)})`);
+      }
+      if (scores.colleague > 0 && scores.colleague < CADRE_360_SCORE_THRESHOLD) {
+        parts.push(`同事评分偏低(${scores.colleague.toFixed(2)})`);
+      }
+      if (scores.superior > 0 && scores.colleague > 0 && Math.abs(scores.superior - scores.colleague) > CADRE_360_DIFF_THRESHOLD) {
+        parts.push(`上级与同事差异大(${Math.abs(scores.superior - scores.colleague).toFixed(2)})`);
+      }
+      if (scores.superior > 0 && scores.subordinate > 0 && Math.abs(scores.superior - scores.subordinate) > CADRE_360_DIFF_THRESHOLD) {
+        parts.push(`上级与下级差异大(${Math.abs(scores.superior - scores.subordinate).toFixed(2)})`);
+      }
+      if (scores.colleague > 0 && scores.subordinate > 0 && Math.abs(scores.colleague - scores.subordinate) > CADRE_360_DIFF_THRESHOLD) {
+        parts.push(`同事与下级差异大(${Math.abs(scores.colleague - scores.subordinate).toFixed(2)})`);
+      }
+      return parts.length ? parts.join("；") : "—";
+    }
+
+    function cadre360ScoreCell(value) {
+      const score = scoreNumber(value);
+      if (!score) return "-";
+      const text = score.toFixed(score % 1 ? 2 : 1);
+      return score < CADRE_360_SCORE_THRESHOLD ? `<span class="cadre-cell-warn">${text}</span>` : text;
+    }
+
+    function cadre360CompactCell(scores360) {
+      const rows = [
+        { label: "上级", value: scores360.superior },
+        { label: "下级", value: scores360.subordinate },
+        { label: "同事", value: scores360.colleague }
+      ];
+      return `
+        <div class="cadre-360-inline">
+          ${rows.map(row => `<div class="cadre-360-inline-item"><b>${row.label}</b><span>${cadre360ScoreCell(row.value)}</span></div>`).join("")}
+        </div>
+      `;
+    }
+
     function cadreWarnings(person) {
       const warnings = [];
       if (currentGrowthWarning(person) === "是") warnings.push("无成长预警");
+      if (current360Warning(person) === "是") warnings.push("360预警");
       const grid = cadreActiveGrid(person);
       if (grid && grid <= 3) warnings.push(`九宫格${grid}风险区`);
       const quality = cadreQualityScore(person);
@@ -6624,10 +7639,13 @@
         }
         if (!matches("level", reviewValue(person, "level"))) return false;
         if (!matches("sequence", profileValue(person, "sequence"))) return false;
+        if (!matches("primarySequence", primarySequenceValue(person))) return false;
+        if (!matches("secondarySequence", secondarySequenceValue(person))) return false;
         if (!matches("grid", cadreGridFilterValue(person))) return false;
         if (!matches("performance", cadrePerformanceFilterValue(person))) return false;
         if (!matches("aiAbility", aiAbilityFilterValue(person))) return false;
         if (!matches("growthWarning", currentGrowthWarning(person))) return false;
+        if (!matches("warning360", current360Warning(person))) return false;
         return true;
       });
     }
@@ -6647,12 +7665,8 @@
           return currentGrowthWarning(person) === "是";
         case "aiKol":
           return currentAiAbility(person) === "AI KOL";
-        case "lowLead": {
-          const avg = cadreLeadershipAverage(basePeople);
-          if (!avg) return false;
-          const score = cadreLeadershipAvg(person);
-          return score > 0 && score < avg;
-        }
+        case "warning360":
+          return current360Warning(person) === "是";
         default:
           return true;
       }
@@ -6691,10 +7705,13 @@
         department: "部门",
         level: "职级",
         sequence: "职务",
+        primarySequence: "一级序列",
+        secondarySequence: "二级序列",
         grid: "九宫格",
         performance: "年度绩效",
         aiAbility: "AI人才标签",
-        growthWarning: "无成长预警"
+        growthWarning: "无成长预警",
+        warning360: "360预警"
       };
       const selected = [...cadreFilters[key]];
       if (!selected.length) return labels[key] || key;
@@ -6752,6 +7769,14 @@
             <button class="sf-chip" type="button" data-cadre-filter-trigger="sequence"><span class="sf-chip-text" id="cadreSequenceFilterLabel">职务</span><span class="sf-chip-x" data-cadre-filter-chip-clear="sequence" role="button">×</span></button>
             <div class="filter-panel" id="cadreSequenceFilterPanel"></div>
           </div>
+          <div class="filter-field" data-cadre-filter="primarySequence">
+            <button class="sf-chip" type="button" data-cadre-filter-trigger="primarySequence"><span class="sf-chip-text" id="cadrePrimarySequenceFilterLabel">一级序列</span><span class="sf-chip-x" data-cadre-filter-chip-clear="primarySequence" role="button">×</span></button>
+            <div class="filter-panel" id="cadrePrimarySequenceFilterPanel"></div>
+          </div>
+          <div class="filter-field" data-cadre-filter="secondarySequence">
+            <button class="sf-chip" type="button" data-cadre-filter-trigger="secondarySequence"><span class="sf-chip-text" id="cadreSecondarySequenceFilterLabel">二级序列</span><span class="sf-chip-x" data-cadre-filter-chip-clear="secondarySequence" role="button">×</span></button>
+            <div class="filter-panel" id="cadreSecondarySequenceFilterPanel"></div>
+          </div>
         </div>
         <div class="cadre-chip-group">
           <div class="filter-field" data-cadre-filter="grid">
@@ -6770,6 +7795,10 @@
             <button class="sf-chip" type="button" data-cadre-filter-trigger="growthWarning"><span class="sf-chip-text" id="cadreGrowthWarningFilterLabel">无成长预警</span><span class="sf-chip-x" data-cadre-filter-chip-clear="growthWarning" role="button">×</span></button>
             <div class="filter-panel" id="cadreGrowthWarningFilterPanel"></div>
           </div>
+          <div class="filter-field" data-cadre-filter="warning360">
+            <button class="sf-chip" type="button" data-cadre-filter-trigger="warning360"><span class="sf-chip-text" id="cadreWarning360FilterLabel">360预警</span><span class="sf-chip-x" data-cadre-filter-chip-clear="warning360" role="button">×</span></button>
+            <div class="filter-panel" id="cadreWarning360FilterPanel"></div>
+          </div>
         </div>
       `;
       cadreFilterShellReady = true;
@@ -6780,10 +7809,13 @@
       fillCadreDepartmentFilter();
       fillCadreMultiFilter("level", unique(base.map(person => reviewValue(person, "level"))).sort((a, b) => (levelWeight[b] || 0) - (levelWeight[a] || 0)), "cadreLevelFilterPanel");
       fillCadreMultiFilter("sequence", unique(base.map(person => profileValue(person, "sequence"))), "cadreSequenceFilterPanel");
+      fillCadreMultiFilter("primarySequence", unique(base.map(person => primarySequenceValue(person))), "cadrePrimarySequenceFilterPanel");
+      fillCadreMultiFilter("secondarySequence", unique(base.map(person => secondarySequenceValue(person))), "cadreSecondarySequenceFilterPanel");
       fillCadreMultiFilter("grid", unique(base.map(cadreGridFilterValue)).sort(), "cadreGridFilterPanel");
       fillCadreMultiFilter("performance", unique(base.map(cadrePerformanceFilterValue)).sort(), "cadrePerformanceFilterPanel");
       fillCadreMultiFilter("aiAbility", unique(base.map(aiAbilityFilterValue)).sort(), "cadreAiAbilityFilterPanel");
       fillCadreMultiFilter("growthWarning", unique(base.map(currentGrowthWarning)).sort(), "cadreGrowthWarningFilterPanel");
+      fillCadreMultiFilter("warning360", unique(base.map(current360Warning)).sort(), "cadreWarning360FilterPanel");
       if (cadreFiltersBound) bindCadreFilterPanels();
     }
 
@@ -6811,7 +7843,7 @@
     }
 
     function updateCadreFilterLabels() {
-      ["department", "level", "sequence", "grid", "performance", "aiAbility", "growthWarning"].forEach(key => {
+      ["department", "level", "sequence", "primarySequence", "secondarySequence", "grid", "performance", "aiAbility", "growthWarning", "warning360"].forEach(key => {
         const label = $(`cadre${key.charAt(0).toUpperCase()}${key.slice(1)}FilterLabel`);
         if (label) label.textContent = cadreFilterLabel(key);
         const field = document.querySelector(`.filter-field[data-cadre-filter="${key}"]`);
@@ -6904,14 +7936,7 @@
       const grid123 = items.filter(person => [1, 2, 3].includes(cadreActiveGrid(person))).length;
       const growthWarn = items.filter(person => currentGrowthWarning(person) === "是").length;
       const aiKol = items.filter(person => currentAiAbility(person) === "AI KOL").length;
-      const leadScores = items.map(person => cadreLeadershipAvg(person)).filter(score => score > 0);
-      const avgLead = leadScores.length ? leadScores.reduce((sum, score) => sum + score, 0) / leadScores.length : 0;
-      const lowLead = avgLead
-        ? items.filter(person => {
-          const score = cadreLeadershipAvg(person);
-          return score > 0 && score < avgLead;
-        }).length
-        : 0;
+      const warn360 = items.filter(person => current360Warning(person) === "是").length;
       const statCard = (key, count, label, tone) => `
         <article class="cadre-stat ${tone}${cadreStatFocus === key ? " active" : ""}" data-cadre-stat="${key}" role="button" tabindex="0" title="点击筛选对应干部">
           <strong>${count}</strong><span>${label}</span>
@@ -6922,7 +7947,7 @@
         statCard("grid123", grid123, "123 风险区", "warn"),
         statCard("growthWarn", growthWarn, "无成长预警", "warn"),
         statCard("aiKol", aiKol, "AI KOL", "info"),
-        statCard("lowLead", lowLead, "低领导力（低于均分）", "warn")
+        statCard("warning360", warn360, "360预警", "warn")
       ].join("");
     }
 
@@ -6933,12 +7958,24 @@
       return def ? `${def.name}(格${grid})` : `格${grid}`;
     }
 
-    function cadreDeptShort(person) {
+    function cadreDeptLevels(person) {
       const levels = personOrgLevels(person);
-      if (levels.length >= 2) return levels.slice(-2).join(" / ");
-      if (levels.length === 1) return levels[0];
+      if (levels.length >= 2) return levels.slice(0, 2);
+      if (levels.length === 1) return [levels[0]];
       const parts = String(person.departmentPath || "").split("/").filter(Boolean);
-      return parts.slice(-2).join(" / ") || "-";
+      if (parts.length >= 2) return parts.slice(0, 2);
+      return parts.length ? [parts[0]] : [];
+    }
+
+    function cadreDeptShort(person) {
+      const levels = cadreDeptLevels(person);
+      return levels.length ? levels.join(" / ") : "-";
+    }
+
+    function cadreDeptCellHtml(person) {
+      const levels = cadreDeptLevels(person);
+      if (!levels.length) return "-";
+      return `<div class="cadre-dept-stack">${levels.map(level => `<span>${escapeHtml(level)}</span>`).join("")}</div>`;
     }
 
     function cadreHistoryLabel(person) {
@@ -6980,7 +8017,7 @@
     function isLowPerformanceValue(value) {
       const perf = String(value || "").trim().toUpperCase();
       if (!perf || perf === "-") return false;
-      if (/^C/.test(perf) || perf === "D" || perf === "E") return true;
+      if (/^C-/.test(perf) || perf === "D" || perf === "E") return true;
       return /低|差/.test(String(value || ""));
     }
 
@@ -7005,7 +8042,26 @@
       return person.noGrowthWarningSystem;
     }
 
+    function importedGrowthReasons(person) {
+      const imp = person?.noGrowthImport;
+      if (!imp || !imp.hasData) return null;
+      const dims = Array.isArray(imp.dimensions) ? imp.dimensions : [];
+      const reasons = [];
+      dims.forEach(dim => {
+        if (!dim) return;
+        if (dim.warned || dim.flag === "是") {
+          const details = Array.isArray(dim.details) && dim.details.length
+            ? "：" + dim.details.map(item => `${item.label || ""}${item.value || ""}`).join("、")
+            : "";
+          reasons.push(`${dim.name}${details}`);
+        }
+      });
+      return reasons;
+    }
+
     function growthWarningReasonsCore(person) {
+      const imported = importedGrowthReasons(person);
+      if (imported) return imported;
       const reasons = [];
       const yearEntries = growthYearGridEntries(person);
       const currentGrid = growthCurrentInventoryGrid(person);
@@ -7085,6 +8141,10 @@
     }
 
     function systemGrowthWarningValue(person) {
+      const imp = person?.noGrowthImport;
+      if (imp && imp.hasData) {
+        return imp.verdict === "是" ? "是" : "否";
+      }
       return growthWarningReasonsCore(person).length ? "是" : "否";
     }
 
@@ -7485,7 +8545,6 @@
       const originalLabel = validGridId(person.gridOriginal) ? gridLabel(person.gridOriginal) : "未落格";
       return `
         <div class="cadre-cal-wrap">
-          <span class="cadre-cal-label">当前落格${diffStar(diff)}</span>
           <select class="cadre-cal-select${diff ? " calibrated" : ""}${riskClass}" data-cadre-field="grid" data-id="${escapeHtml(person.employeeId)}">
             <option value="" ${!validGridId(person.gridCurrent) ? "selected" : ""}>未落格</option>
             ${gridDefs.slice().sort((a, b) => a.id - b.id).map(grid => `
@@ -7496,6 +8555,12 @@
           ${cadreGridHistoryHtml(person)}
         </div>
       `;
+    }
+
+    function cadrePerformanceReadonlyHtml(person) {
+      const current = currentPerformance(person) || "-";
+      const riskClass = cadreFocusSelectRiskClass(person, "performance");
+      return `<span class="cadre-perf-readonly${riskClass}">${escapeHtml(current)}</span>`;
     }
 
     function cadrePerformanceSelectHtml(person) {
@@ -7517,7 +8582,6 @@
       const current = currentAiAbility(person) || "-";
       return `
         <div class="cadre-cal-wrap">
-          <span class="cadre-cal-label">AI标签${diffStar(diff)}</span>
           <select class="cadre-cal-select${diff ? " calibrated" : ""}${cadreFocusSelectRiskClass(person, "ai")}" data-cadre-field="ai" data-id="${escapeHtml(person.employeeId)}">
             ${[...aiAbilityOptions, "-"].map(value => `<option value="${value}" ${current === value ? "selected" : ""}>${value}</option>`).join("")}
           </select>
@@ -7529,16 +8593,15 @@
     function cadreGrowthSelectHtml(person) {
       syncPersonGrowthWarningState(person);
       const diff = hasGrowthCalibrationDifference(person);
-      const systemVal = person.noGrowthWarningSystem || systemGrowthWarningValue(person);
+      const originalVal = person.noGrowthWarningOriginal || person.noGrowthWarningSystem || systemGrowthWarningValue(person) || "-";
       const current = currentGrowthWarning(person) || "-";
       return `
         <div class="cadre-cal-wrap">
-          <span class="cadre-cal-label">无成长预警${diffStar(diff)}</span>
+          <span class="cadre-cal-label">校准后无成长预警${diffStar(diff)}</span>
           <select class="cadre-cal-select${diff ? " calibrated" : ""}" data-cadre-field="growth" data-id="${escapeHtml(person.employeeId)}">
             ${["否", "是", "-"].map(value => `<option value="${value}" ${current === value ? "selected" : ""}>${value}</option>`).join("")}
           </select>
-          <span class="cadre-sys-growth">系统判定：${escapeHtml(systemVal)}</span>
-          ${cadreOriginalNoteIf(diff, `系统：${systemVal}`)}
+          <span class="cadre-sys-growth">原无成长预警：${escapeHtml(originalVal)}</span>
         </div>
       `;
     }
@@ -7551,7 +8614,6 @@
         : normalizeMultiValue(person.developmentAdviceOriginal);
       return `
         <div class="cadre-cal-wrap">
-          <span class="cadre-cal-label">${key === "incentives" ? "激励" : "发展建议"}${diffStar(diff)}</span>
           <div class="${diff ? "calibrated" : ""}">${multiDropdown(id, key === "incentives" ? "激励" : "发展建议", options, multiValues(person[key]))}</div>
           ${cadreOriginalNoteIf(diff, original || "-")}
         </div>
@@ -7560,10 +8622,10 @@
 
     function markCalibrationDirty() {
       dirty = true;
-      syncActiveCalibrationPage();
+      syncAllCalibrationViews();
     }
 
-    function syncActiveCalibrationPage() {
+    function syncAllCalibrationViews(message) {
       if (currentPage === "3") {
         initFilters();
         render();
@@ -7576,17 +8638,24 @@
           const focusHint = cadreStatFocus ? " · 已按统计项筛选" : "";
           $("cadreFilterCount").innerHTML = `当前 <strong>${items.length}</strong> 人${focusHint}`;
         }
-        updateCadreSaveStatus();
         syncCadreTableLayout();
       } else if (currentPage === "8") {
         renderGrowthWarningPage();
       }
-      updateWorkbenchStatus();
+      updateWorkbenchStatus(message);
+      updateCadreSaveStatus(message);
+    }
+
+    function syncActiveCalibrationPage() {
+      syncAllCalibrationViews();
     }
 
     function updateCadreSaveStatus(message) {
       const unsaved = unsavedChangeCount();
-      const statusText = message || (dirty ? `未保存调整 <strong>${unsaved}</strong> 项` : `已同步，未保存调整 <strong>0</strong> 项`);
+      const saved = calibrationSyncData?.savedCount ?? 0;
+      const statusText = message || (dirty
+        ? `未保存调整 <strong>${unsaved}</strong> 项（九宫格/干部/成长性预警共用）`
+        : `已保存 <strong>${saved}</strong> 条校准记录`);
       ["cadreSaveStatus", "growthSaveStatus"].forEach(id => {
         const status = $(id);
         if (status) status.innerHTML = statusText;
@@ -7727,6 +8796,10 @@
       });
 
       if (currentGrowthWarning(person) === "是") parts.push("无成长预警，需制定改进计划");
+      if (current360Warning(person) === "是") {
+        const anomaly = cadre360AnomalyText(person);
+        parts.push(anomaly && anomaly !== "—" ? `360预警：${anomaly}` : "360预警");
+      }
 
       const aiTag = currentAiAbility(person);
       if (aiTag && /待提升|无成长|风险/.test(aiTag)) parts.push(`AI标签${aiTag}`);
@@ -7768,24 +8841,30 @@
       const body = $("cadreTableBody");
       if (!body) return;
       if (!items.length) {
-        body.innerHTML = `<tr class="cadre-empty-row"><td colspan="14">暂无干部数据，请确认盘点结果中「群体=干部」已导入。</td></tr>`;
+        body.innerHTML = `<tr class="cadre-empty-row"><td colspan="17">暂无干部数据，请确认盘点结果中「群体=干部」已导入。</td></tr>`;
         return;
       }
       body.innerHTML = items.map((person, index) => {
         const warnings = cadreWarnings(person);
         const adjusted = hasCalibrationDifference(person);
+        const scores360 = leadership360Scores(person);
+        const warn360 = current360Warning(person);
+        const anomaly = cadre360AnomalyText(person);
         return `
           <tr class="${warnings.length ? "cadre-row-warn" : ""}${adjusted ? " cadre-row-adjusted" : ""}">
             <td class="cadre-zone-base col-name"><strong>${escapeHtml(person.name)}</strong>${adjusted ? `<span class="diff-star" title="有校准差异">*</span>` : ""}</td>
-            <td class="cadre-zone-base col-dept">${escapeHtml(cadreDeptShort(person))}</td>
+            <td class="cadre-zone-base col-dept">${cadreDeptCellHtml(person)}</td>
             <td class="cadre-zone-base col-level">${escapeHtml(profileValue(person, "level"))}</td>
             <td class="cadre-zone-base col-seq">${escapeHtml(profileValue(person, "sequence"))}</td>
             <td class="cadre-zone-base col-tenure">${escapeHtml(person.tenure || "-")}</td>
-            <td class="cadre-zone-focus col-leadership">${cadreLeadershipBlock(person)}</td>
-            <td class="cadre-zone-focus col-grid">${cadreGridSelectHtml(person)}</td>
-            <td class="cadre-zone-focus">${cadrePerformanceSelectHtml(person)}</td>
-            <td class="cadre-zone-focus">${cadreAiSelectHtml(person)}</td>
-            <td class="cadre-zone-focus">${cadreGrowthSelectHtml(person)}</td>
+            <td class="cadre-zone-lead col-leadership">${cadreLeadershipBlock(person)}</td>
+            <td class="cadre-zone-lead col-360-scores">${cadre360CompactCell(scores360)}</td>
+            <td class="cadre-zone-lead col-360-flag">${warn360 === "是" ? '<span class="cadre-cell-warn">是</span>' : escapeHtml(warn360)}</td>
+            <td class="cadre-zone-lead col-360-anomaly">${warn360 === "是" ? `<span class="cadre-cell-warn">${escapeHtml(anomaly)}</span>` : escapeHtml(anomaly)}</td>
+            <td class="cadre-zone-key col-grid">${cadreGridSelectHtml(person)}</td>
+            <td class="cadre-zone-key">${cadrePerformanceReadonlyHtml(person)}</td>
+            <td class="cadre-zone-key">${cadreAiSelectHtml(person)}</td>
+            <td class="cadre-zone-key col-key-end">${cadreGrowthSelectHtml(person)}</td>
             <td class="cadre-zone-cal">${cadreMultiDropdownHtml(person, index, "incentives", incentiveOptions)}</td>
             <td class="cadre-zone-cal">${cadreMultiDropdownHtml(person, index, "developmentAdvice", developmentOptions)}</td>
             <td class="cadre-zone-remark">${cadreReasonCell(person)}</td>
@@ -7794,61 +8873,13 @@
         `;
       }).join("");
       bindCadreRowDropdowns(items);
-      requestAnimationFrame(() => requestAnimationFrame(syncCadreTableLayout));
     }
 
     function syncCadreTableLayout() {
-      const wrap = $("cadreTableWrap");
-      const headSync = $("cadreTableHeadSync");
-      const headTable = $("cadreTableHead");
-      const bodyTable = $("cadreTable");
-      if (!wrap || !headSync || !headTable || !bodyTable) return;
-
-      const gutter = Math.max(0, wrap.offsetWidth - wrap.clientWidth);
-      headSync.style.paddingRight = `${gutter}px`;
-
-      const bodyRow = bodyTable.querySelector("tbody tr:not(.cadre-empty-row)");
-      const headCells = headTable.querySelectorAll("thead .cadre-col-row th");
-      if (bodyRow && headCells.length && bodyRow.children.length === headCells.length) {
-        let totalWidth = 0;
-        [...headCells].forEach((cell, index) => {
-          const bodyCell = bodyRow.children[index];
-          const width = Math.ceil(bodyCell.getBoundingClientRect().width);
-          const widthPx = `${width}px`;
-          cell.style.width = widthPx;
-          cell.style.minWidth = widthPx;
-          cell.style.maxWidth = widthPx;
-          bodyCell.style.width = widthPx;
-          bodyCell.style.minWidth = widthPx;
-          bodyCell.style.maxWidth = widthPx;
-          totalWidth += width;
-        });
-        const tableWidth = `${totalWidth}px`;
-        headTable.style.width = tableWidth;
-        bodyTable.style.width = tableWidth;
-      } else {
-        headTable.style.width = "var(--cadre-table-w)";
-        bodyTable.style.width = "var(--cadre-table-w)";
-        headCells.forEach(cell => {
-          cell.style.width = "";
-          cell.style.minWidth = "";
-          cell.style.maxWidth = "";
-        });
-      }
-
-      headSync.scrollLeft = wrap.scrollLeft;
+      // 单表布局：thead 与 tbody 同表同滚动，列宽由浏览器自动对齐
     }
 
-    function bindCadreTableScroll() {
-      const wrap = $("cadreTableWrap");
-      const headSync = $("cadreTableHeadSync");
-      if (!wrap || wrap.dataset.scrollBound) return;
-      wrap.dataset.scrollBound = "1";
-      wrap.addEventListener("scroll", () => {
-        if (headSync) headSync.scrollLeft = wrap.scrollLeft;
-      }, { passive: true });
-      window.addEventListener("resize", syncCadreTableLayout);
-    }
+    function bindCadreTableScroll() {}
 
     function renderCadreAnalysis() {
       if (currentPage !== "7") return;
@@ -7857,7 +8888,6 @@
         bindCadreCalibrationEvents();
         bindCadreSummaryEvents();
         initCadreReasonModal();
-        bindCadreTableScroll();
         cadrePageReady = true;
       } else {
         refreshCadreFilterOptions();
@@ -7877,9 +8907,12 @@
 
     function toggleSidebar() {
       const collapsed = $("shell").classList.toggle("sidebar-collapsed");
-      $("sidebarToggle").textContent = collapsed ? "›" : "‹";
-      $("sidebarToggle").title = collapsed ? "显示导航栏" : "隐藏导航栏";
-      $("sidebarToggle").setAttribute("aria-label", collapsed ? "显示导航栏" : "隐藏导航栏");
+      const toggle = $("sidebarToggle");
+      if (toggle) {
+        toggle.title = collapsed ? "显示导航栏" : "隐藏导航栏";
+        toggle.setAttribute("aria-label", collapsed ? "显示导航栏" : "隐藏导航栏");
+        toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      }
     }
 
     function unique(values) {
@@ -8318,12 +9351,17 @@
         const pct = total ? (count / total) * 100 : 0;
         const health = evaluateAiCategoryHealth(label, pct, members);
         const suggestion = getAiCategorySuggestion(label, members);
+        const active = aiTalentCategoryFocus === label ? " active" : "";
         return `
-          <article class="ai-talent-card ${health.level}">
-            <div class="ai-talent-card-label">${escapeHtml(label)}</div>
-            <div class="ai-talent-card-pct">${pct.toFixed(1)}%</div>
-            <div class="ai-talent-card-meta">${count} 人</div>
-            <div class="ai-talent-card-badge"><span class="ai-health ai-health-lg ${health.level}">${health.label}</span></div>
+          <article class="ai-talent-card ${health.level}${active}" data-ai-talent-category="${escapeHtml(label)}" role="button" tabindex="0" title="点击筛选下方清单">
+            <div class="ai-talent-card-top">
+              <div class="ai-talent-card-label">${escapeHtml(label)}</div>
+              <div class="ai-talent-card-badge"><span class="ai-health ai-health-sm ${health.level}">${health.label}</span></div>
+            </div>
+            <div class="ai-talent-card-stats">
+              <span class="ai-talent-card-pct">${pct.toFixed(1)}%</span>
+              <span class="ai-talent-card-meta">${count} 人</span>
+            </div>
             <div class="ai-talent-card-health">${escapeHtml(health.reason)}</div>
             <div class="ai-talent-card-suggest">${aiSuggestEditorHtml("category", label, suggestion, "干预建议…")}</div>
           </article>
@@ -8331,13 +9369,54 @@
       }).join("");
     }
 
-    function renderAiNoGrowthList(items) {
+    function aiTalentTablePeople(base) {
+      if (!aiTalentCategoryFocus) return base.filter(isAiNoGrowthByLevel);
+      return base.filter(person => aiTalentCategory(person) === aiTalentCategoryFocus);
+    }
+
+    function aiTalentListTitle(count) {
+      if (!aiTalentCategoryFocus) return `AI无成长者 紧急干预清单（${count}人）`;
+      return `${aiTalentCategoryFocus} 人才清单（${count}人）`;
+    }
+
+    function bindAiTalentOverviewEvents() {
+      const target = $("aiTalentOverview");
+      if (!target || target.dataset.bound) return;
+      target.dataset.bound = "1";
+      const handleCard = card => {
+        const key = card.dataset.aiTalentCategory;
+        if (!key) return;
+        aiTalentCategoryFocus = aiTalentCategoryFocus === key ? null : key;
+        renderAiTalentAnalysis();
+        if (aiTalentCategoryFocus) {
+          $("aiNoGrowthListTable")?.closest(".ai-talent-sheet")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      };
+      target.addEventListener("click", event => {
+        if (event.target.closest(".ai-suggest-editor")) return;
+        const card = event.target.closest("[data-ai-talent-category]");
+        if (!card) return;
+        handleCard(card);
+      });
+      target.addEventListener("keydown", event => {
+        const card = event.target.closest("[data-ai-talent-category]");
+        if (!card || (event.key !== "Enter" && event.key !== " ")) return;
+        if (event.target.closest(".ai-suggest-editor")) return;
+        event.preventDefault();
+        handleCard(card);
+      });
+    }
+
+    function renderAiTalentList(items) {
       const body = $("aiNoGrowthListBody");
       const title = $("aiNoGrowthListTitle");
-      if (title) title.textContent = `AI无成长者 紧急干预清单（${items.length}人）`;
+      if (title) title.textContent = aiTalentListTitle(items.length);
       if (!body) return;
       if (!items.length) {
-        body.innerHTML = `<tr class="ai-empty-row"><td colspan="7">暂无 AI思维/AI应用 ≤ L2 人员</td></tr>`;
+        const emptyText = aiTalentCategoryFocus
+          ? `暂无「${aiTalentCategoryFocus}」人员`
+          : "暂无 AI思维/AI应用 ≤ L2 人员";
+        body.innerHTML = `<tr class="ai-empty-row"><td colspan="7">${escapeHtml(emptyText)}</td></tr>`;
         return;
       }
       const sorted = [...items].sort((a, b) => {
@@ -8402,17 +9481,19 @@
     function renderAiTalentAnalysis() {
       if (currentPage !== "9") return;
       initAiTalentFilters();
+      bindAiTalentOverviewEvents();
       const base = aiTalentFilterBasePeople();
-      const noGrowthList = base.filter(isAiNoGrowthByLevel);
+      const tableList = aiTalentTablePeople(base);
       const total = base.length;
       if ($("aiTalentMeta")) {
         $("aiTalentMeta").innerHTML = `已纳入分析 <strong>${total}</strong> 人`;
       }
       if ($("aiTalentFilterCount")) {
-        $("aiTalentFilterCount").innerHTML = `当前 <strong>${total}</strong> 人`;
+        const focusHint = aiTalentCategoryFocus ? ` · 已筛选 ${aiTalentCategoryFocus}` : "";
+        $("aiTalentFilterCount").innerHTML = `当前 <strong>${tableList.length}</strong> 人${focusHint}`;
       }
       renderAiTalentOverview(base, total);
-      renderAiNoGrowthList(noGrowthList);
+      renderAiTalentList(tableList);
       updateAiTalentSaveStatus();
     }
 
@@ -8433,6 +9514,11 @@
     }
 
     function growthBasePeople() {
+      const flags = growthFilters.growthFlag;
+      const wantWarn = !flags || !flags.size || flags.has("是");
+      const wantOther = flags && flags.has("否");
+      if (wantWarn && wantOther) return people.slice();
+      if (wantOther) return people.filter(person => !isGrowthWarningPerson(person));
       return people.filter(isGrowthWarningPerson);
     }
 
@@ -8463,26 +9549,34 @@
       return entries.length >= 3 && entries.every(entry => GROWTH_RISK_GRIDS.includes(entry.grid));
     }
 
-    function matchesGrowthStatFocus(person, focus) {
-      switch (focus) {
-        case "cadre":
-          return !isEmployeeGroup(person);
-        case "employee":
-          return isEmployeeGroup(person);
-        default:
-          return true;
+    let growthSheetHighlightTimer = null;
+    const growthSheetTargets = {
+      total: "growthBody",
+      cadre: "growthCadreSheet",
+      employee: "growthEmployeeSheet"
+    };
+
+    function scrollToGrowthSheet(key) {
+      const targetId = growthSheetTargets[key];
+      const sheet = targetId ? $(targetId) : null;
+      if (!sheet) return;
+      const stickyTop = $("growthStickyTop");
+      const offset = stickyTop ? stickyTop.offsetHeight + 8 : 180;
+      sheet.style.scrollMarginTop = `${offset}px`;
+      sheet.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (key === "cadre" || key === "employee") {
+        sheet.classList.add("growth-sheet-highlight");
+        clearTimeout(growthSheetHighlightTimer);
+        growthSheetHighlightTimer = setTimeout(() => sheet.classList.remove("growth-sheet-highlight"), 1400);
       }
     }
 
-    function filteredGrowthPeople() {
-      const base = growthFilterBasePeople();
-      if (!growthStatFocus || growthStatFocus === "total") return base;
-      return base.filter(person => matchesGrowthStatFocus(person, growthStatFocus));
-    }
+    function syncGrowthTableHeadGutter() {}
 
-    function applyGrowthStatFocus(key) {
-      growthStatFocus = growthStatFocus === key ? null : key;
-      renderGrowthWarningPage();
+    function bindGrowthTableScroll() {}
+
+    function filteredGrowthPeople() {
+      return growthFilterBasePeople();
     }
 
     function growthFilterLabel(key) {
@@ -8491,7 +9585,8 @@
         level: "职级",
         sequence: "职务",
         grid: "九宫格",
-        aiAbility: "AI人才标签"
+        aiAbility: "AI人才标签",
+        growthFlag: "是否无成长"
       };
       const selected = [...growthFilters[key]];
       if (!selected.length) return labels[key] || key;
@@ -8578,6 +9673,10 @@
             <button class="sf-chip" type="button" data-growth-filter-trigger="aiAbility"><span class="sf-chip-text" id="growthAiAbilityFilterLabel">AI人才标签</span><span class="sf-chip-x" data-growth-filter-chip-clear="aiAbility" role="button">×</span></button>
             <div class="filter-panel" id="growthAiAbilityFilterPanel"></div>
           </div>
+          <div class="filter-field" data-growth-filter="growthFlag">
+            <button class="sf-chip" type="button" data-growth-filter-trigger="growthFlag"><span class="sf-chip-text" id="growthGrowthFlagFilterLabel">是否无成长</span><span class="sf-chip-x" data-growth-filter-chip-clear="growthFlag" role="button">×</span></button>
+            <div class="filter-panel" id="growthGrowthFlagFilterPanel"></div>
+          </div>
         </div>
       `;
       growthFilterShellReady = true;
@@ -8590,11 +9689,12 @@
       fillGrowthMultiFilter("sequence", unique(base.map(person => profileValue(person, "sequence"))), "growthSequenceFilterPanel");
       fillGrowthMultiFilter("grid", unique(base.map(growthGridFilterValue)).sort(), "growthGridFilterPanel");
       fillGrowthMultiFilter("aiAbility", unique(base.map(aiAbilityFilterValue)).sort(), "growthAiAbilityFilterPanel");
+      fillGrowthMultiFilter("growthFlag", ["是", "否"], "growthGrowthFlagFilterPanel");
       if (growthFiltersBound) bindGrowthFilterPanels();
     }
 
     function updateGrowthFilterLabels() {
-      ["department", "level", "sequence", "grid", "aiAbility"].forEach(key => {
+      ["department", "level", "sequence", "grid", "aiAbility", "growthFlag"].forEach(key => {
         const label = $(`growth${key.charAt(0).toUpperCase()}${key.slice(1)}FilterLabel`);
         if (label) label.textContent = growthFilterLabel(key);
         const field = document.querySelector(`.filter-field[data-growth-filter="${key}"]`);
@@ -8696,13 +9796,13 @@
       target.addEventListener("click", event => {
         const card = event.target.closest("[data-growth-stat]");
         if (!card) return;
-        applyGrowthStatFocus(card.dataset.growthStat);
+        scrollToGrowthSheet(card.dataset.growthStat);
       });
       target.addEventListener("keydown", event => {
         const card = event.target.closest("[data-growth-stat]");
         if (!card || (event.key !== "Enter" && event.key !== " ")) return;
         event.preventDefault();
-        applyGrowthStatFocus(card.dataset.growthStat);
+        scrollToGrowthSheet(card.dataset.growthStat);
       });
     }
 
@@ -8711,15 +9811,20 @@
       if (!target) return;
       const cadreCount = items.filter(person => !isEmployeeGroup(person)).length;
       const employeeCount = items.filter(isEmployeeGroup).length;
+      const statTitles = {
+        total: "点击定位到名单区域",
+        cadre: "点击定位到干部表格",
+        employee: "点击定位到员工表格"
+      };
       const statCard = (key, count, label, tone) => `
-        <article class="cadre-stat ${tone}${growthStatFocus === key ? " active" : ""}" data-growth-stat="${key}" role="button" tabindex="0" title="点击筛选对应人员">
+        <article class="cadre-stat ${tone}" data-growth-stat="${key}" role="button" tabindex="0" title="${statTitles[key] || "点击查看"}">
           <strong>${count}</strong><span>${label}</span>
         </article>
       `;
       target.innerHTML = [
         statCard("total", items.length, "预警总人数", "warn"),
-        statCard("cadre", cadreCount, "干部", "info"),
-        statCard("employee", employeeCount, "员工", "info")
+        statCard("cadre", cadreCount, "干部", "cadre-stat-cadre"),
+        statCard("employee", employeeCount, "员工", "cadre-stat-employee")
       ].join("");
     }
 
@@ -8821,7 +9926,6 @@
       const current = currentAiAbility(person) || "-";
       return `
         <div class="cadre-cal-wrap">
-          <span class="cadre-cal-label">AI人才标签${diffStar(diff)}</span>
           <select class="cadre-cal-select${diff ? " calibrated" : ""}${cadreFocusSelectRiskClass(person, "ai")}" data-cadre-field="ai" data-id="${escapeHtml(person.employeeId)}">
             ${[...aiAbilityOptions, "-"].map(value => `<option value="${value}" ${current === value ? "selected" : ""}>${value}</option>`).join("")}
           </select>
@@ -8830,21 +9934,37 @@
       `;
     }
 
+    function growthCalSelectHtml(person) {
+      syncPersonGrowthWarningState(person);
+      const diff = hasGrowthCalibrationDifference(person);
+      const current = currentGrowthWarning(person) || "-";
+      const originalVal = person.noGrowthWarningOriginal || person.noGrowthWarningSystem || systemGrowthWarningValue(person) || "-";
+      return `
+        <div class="cadre-cal-wrap">
+          <select class="cadre-cal-select${diff ? " calibrated" : ""}" data-cadre-field="growth" data-id="${escapeHtml(person.employeeId)}">
+            ${["否", "是", "-"].map(value => `<option value="${value}" ${current === value ? "selected" : ""}>${value}</option>`).join("")}
+          </select>
+          <span class="cadre-sys-growth">原无成长预警：${escapeHtml(originalVal)}</span>
+        </div>
+      `;
+    }
+
     function growthWarningRowHtml(person) {
       const adjusted = hasCalibrationDifference(person);
       return `
-        <tr class="cadre-row-warn${adjusted ? " cadre-row-adjusted" : ""}">
+        <tr class="${adjusted ? "cadre-row-adjusted" : ""}">
           <td class="cadre-zone-base col-name"><strong>${escapeHtml(person.name)}</strong>${adjusted ? `<span class="diff-star" title="有校准差异">*</span>` : ""}</td>
-          <td class="cadre-zone-base col-dept">${escapeHtml(cadreDeptShort(person))}</td>
+          <td class="cadre-zone-base col-dept">${cadreDeptCellHtml(person)}</td>
           <td class="cadre-zone-base col-level">${escapeHtml(profileValue(person, "level"))}</td>
           <td class="cadre-zone-base col-seq">${escapeHtml(profileValue(person, "sequence"))}</td>
           <td class="cadre-zone-base col-tenure">${escapeHtml(person.tenure || "-")}</td>
-          <td class="cadre-zone-focus col-grid">${cadreGridSelectHtml(person)}</td>
-          <td class="cadre-zone-focus">${cadrePerformanceSelectHtml(person)}</td>
-          <td class="cadre-zone-focus">${growthAiSelectHtml(person)}</td>
-          <td class="cadre-zone-remark col-content">${growthWarningContentHtml(person)}</td>
-          <td class="cadre-zone-remark">${cadreReasonCell(person)}</td>
-          <td class="cadre-zone-remark">${cadreNoteCell(person)}</td>
+          <td class="cadre-zone-key col-grid">${cadreGridSelectHtml(person)}</td>
+          <td class="cadre-zone-key">${cadrePerformanceReadonlyHtml(person)}</td>
+          <td class="cadre-zone-key col-key-end">${growthAiSelectHtml(person)}</td>
+          <td class="cadre-zone-growth-alert col-content">${growthWarningContentHtml(person)}</td>
+          <td class="cadre-zone-growth-cal">${growthCalSelectHtml(person)}</td>
+          <td class="cadre-zone-growth-cal">${cadreReasonCell(person)}</td>
+          <td class="cadre-zone-growth-note">${cadreNoteCell(person)}</td>
         </tr>
       `;
     }
@@ -8853,7 +9973,7 @@
       const body = $(bodyId);
       if (!body) return;
       if (!items.length) {
-        body.innerHTML = `<tr class="growth-empty-row"><td colspan="11">无</td></tr>`;
+        body.innerHTML = `<tr class="growth-empty-row"><td colspan="12">无</td></tr>`;
         return;
       }
       body.innerHTML = items.map(person => growthWarningRowHtml(person)).join("");
@@ -8874,8 +9994,7 @@
       const base = growthFilterBasePeople();
       const items = filteredGrowthPeople();
       if ($("growthFilterCount")) {
-        const focusHint = growthStatFocus && growthStatFocus !== "total" ? " · 已按统计项筛选" : "";
-        $("growthFilterCount").innerHTML = `当前 <strong>${items.length}</strong> 人${focusHint}`;
+        $("growthFilterCount").innerHTML = `当前 <strong>${items.length}</strong> 人`;
       }
       renderGrowthSummary(base);
       const cadreList = items.filter(person => !isEmployeeGroup(person));
@@ -8986,7 +10105,7 @@
           button.querySelector(".check").textContent = values.includes(button.dataset.multiOption) ? "✓" : "";
         });
       };
-      const applyValue = value => {
+      const applyValue = async value => {
         const values = new Set(multiValues(person[key]));
         if (value === "无") {
           values.clear();
@@ -8995,22 +10114,12 @@
           values.delete("无");
           values.has(value) ? values.delete(value) : values.add(value);
         }
-        person[key] = [...values].join(",");
-        person.adjustment = person.adjustment || {};
-        person.adjustment[key] = person[key];
-        dirty = true;
-        refresh();
-        if (onAfterChange) {
-          onAfterChange();
-        } else {
-          const label = key === "incentives" ? $("incentivesDiffLabel") : $("developmentAdviceDiffLabel");
-          if (label) {
-            label.innerHTML = key === "incentives"
-              ? `激励${diffStar(hasIncentivesDifference(person))}`
-              : `发展建议${diffStar(hasDevelopmentAdviceDifference(person))}`;
-          }
-          markCalibrationDirty();
-        }
+        const nextValue = [...values].join(",");
+        const previous = getCadreFieldValue(person, key);
+        if (nextValue === previous) return;
+        root.classList.remove("open");
+        await commitCadreCalibrationChange(person, key, nextValue);
+        if (onAfterChange) onAfterChange();
       };
       root.querySelector(".multi-dropdown-toggle").addEventListener("click", event => {
         event.stopPropagation();
@@ -9884,7 +10993,7 @@
       } catch (error) {
         serverFailCount += 1;
         const offlineMessage = manual
-          ? `无法连接本地服务：${error.message || "网络中断"}。请双击「启动人才九宫格.bat」重新启动，连接恢复后可在数据导入页点击「重启服务器」。`
+          ? `无法连接本地服务：${error.message || "网络中断"}。请双击「启动人才九宫格.bat」重新启动，连接恢复后可在「服务器状态」页点击「重启服务器」。`
           : "本地服务已断开，可能因关机或网络中断。请双击「启动人才九宫格.bat」重新启动；若启动窗口仍在，可稍等自动恢复或点击「重试连接」。";
         if (serverFailCount >= 2 || manual) {
           setServerUiState("danger", offlineMessage);
@@ -9950,11 +11059,7 @@
     }
 
     function openServerStatusPanel() {
-      goToPage("6");
-      const details = document.querySelector(".import-more");
-      if (details) details.open = true;
-      document.querySelector(".server-status-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      checkServerStatus(true).catch(() => {});
+      goToPage("10");
     }
 
     function initServerMonitor() {
@@ -9998,16 +11103,6 @@
     }
 
     function initImportStudio() {
-      document.querySelectorAll(".import-type-chip").forEach(chip => {
-        chip.addEventListener("click", () => {
-          document.querySelectorAll(".import-type-chip").forEach(node => node.classList.remove("active"));
-          chip.classList.add("active");
-          const type = chip.dataset.importType;
-          document.querySelectorAll("[data-import-panel]").forEach(panel => {
-            panel.hidden = panel.dataset.importPanel !== type;
-          });
-        });
-      });
       document.querySelectorAll(".import-inventory-filter").forEach(chip => {
         chip.addEventListener("click", () => {
           document.querySelectorAll(".import-inventory-filter").forEach(node => node.classList.remove("active"));
@@ -10046,6 +11141,7 @@
         { key: "review", block: data.review },
         { key: "employee", block: data.employee },
         { key: "profiles", block: data.profiles },
+        { key: "cadre360", block: data.cadre360 },
       ];
       const totalFiles = blocks.reduce((sum, item) => sum + (item.block?.fileCount || 0), 0);
       if ($("importFileCount")) $("importFileCount").textContent = String(totalFiles);
@@ -10079,7 +11175,7 @@
         host.innerHTML = `<div class="empty-report">${
           totalFiles
             ? "当前筛选下暂无记录，可切换上方标签查看其他类型。"
-            : "暂无上传记录。左侧选择类型并上传 Excel 后，这里会显示文件名，避免重复上传。"
+            : "暂无上传记录。在上方对应行上传 Excel 后，这里会显示文件名，避免重复上传。"
         }</div>`;
         return;
       }
@@ -10108,6 +11204,28 @@
       `;
     }
 
+    function renderImportIntegrity(data) {
+      const host = $("importIntegrityBody");
+      if (!host) return;
+      const integrity = data?.integrity || {};
+      const checks = integrity.checks || [];
+      if (!checks.length) {
+        host.innerHTML = `<div class="empty-report">上传数据后将自动复查人员与各类 Excel 的对应关系。</div>`;
+        return;
+      }
+      host.innerHTML = `
+        <div class="import-integrity-grid">
+          ${checks.map(check => `
+            <div class="import-integrity-check import-integrity-${escapeHtml(check.level || "ok")}">
+              <strong>${escapeHtml(check.label || "")}</strong>
+              <span class="import-integrity-status">${escapeHtml(check.status || "")}</span>
+              <span class="import-integrity-detail">${escapeHtml(check.detail || "")}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
     async function loadImportInventory() {
       const response = await fetch("/api/import/inventory");
       const data = await response.json();
@@ -10120,13 +11238,24 @@
           ? "当前为内置演示数据；上传盘点台账后自动切换为正式数据"
           : summary.reviewDataSource === "imported"
             ? `已导入盘点台账，共 ${summary.reviewPeople || 0} 人`
-            : "尚未上传盘点台账，请先在左侧上传";
+            : "尚未上传盘点台账，请先在上方第 1 行上传";
       }
+      renderImportIntegrity(data);
       renderImportFileInventory(data);
     }
 
     function updateReviewDataSourceStatus() {
       loadImportInventory().catch(() => {});
+    }
+
+    async function loadCalibrationSyncStatus() {
+      try {
+        const response = await fetch("/api/calibration/verify");
+        if (!response.ok) return;
+        calibrationSyncData = await response.json();
+      } catch {
+        calibrationSyncData = null;
+      }
     }
 
     async function loadPeople() {
@@ -10150,7 +11279,7 @@
         syncPersonGrowthWarningState(person);
         if (person.adjustment) syncCadreReasonField(person);
       });
-      await loadTalentPools();
+      await Promise.all([loadTalentPools(), loadCalibrationSyncStatus()]);
       if (!selectedId || !people.some(person => person.employeeId === selectedId)) {
         selectedId = null;
         profileExpanded = false;
@@ -10217,20 +11346,25 @@
       const items = filteredPeople();
       const gridAdjustments = gridAdjustmentCount();
       const unsaved = unsavedChangeCount();
+      const saved = calibrationSyncData?.savedCount ?? 0;
       const filterEl = $("statusFilterCount");
       const calibrationEl = $("statusCalibrationCount");
       const saveBtn = $("saveBtn");
       if (filterEl) filterEl.innerHTML = `当前筛选 <strong>${items.length}</strong> 人`;
       if ($("filterBarCount")) $("filterBarCount").innerHTML = `当前筛选 <strong>${items.length}</strong> 人`;
       if (calibrationEl) {
-        calibrationEl.innerHTML = `最后校准调整 <strong>${gridAdjustments}</strong> 项`;
-        calibrationEl.classList.toggle("active", gridAdjustments > 0);
+        calibrationEl.innerHTML = dirty
+          ? `未保存 <strong>${unsaved}</strong> 项`
+          : `已保存 <strong>${saved}</strong> 条校准记录`;
+        calibrationEl.classList.toggle("active", saved > 0 || unsaved > 0);
       }
       if (saveBtn) saveBtn.classList.toggle("dirty-pulse", unsaved > 0);
       if ($("statusLine")) {
-        $("statusLine").textContent = message || (dirty ? `有 ${unsaved} 项未保存，定位调整 ${gridAdjustments} 项` : `定位调整 ${gridAdjustments} 项`);
+        $("statusLine").textContent = message || (dirty
+          ? `有 ${unsaved} 项未保存（与干部/成长性预警共用），落格调整 ${gridAdjustments} 项`
+          : `已拉通各入口 · 已保存 ${saved} 条校准记录 · 落格调整 ${gridAdjustments} 项`);
       }
-      if (currentPage === "7") updateCadreSaveStatus(message);
+      if (currentPage === "7" || currentPage === "8") updateCadreSaveStatus(message);
       updateFilterLabels();
     }
 
@@ -10365,18 +11499,17 @@
 
     function renderStats(items) {
       const total = items.length || 1;
-      const recommendOf = ids => ids.reduce((sum, id) => sum + (gridById(id).ratio || 0), 0);
-      const band = (label, ids, zoneClass) => {
+      const band = (label, ids, zoneClass, suggestion = "") => {
         const count = items.filter(person => ids.includes(Number(person.gridCurrent))).length;
         const actual = Math.round(count / total * 100);
-        const recommend = recommendOf(ids);
-        return `<article class="summary-card ${zoneClass}"><strong>${count}人 · ${actual}%</strong><span>${label}（建议 ${recommend}%）</span></article>`;
+        const suffix = suggestion ? `（${suggestion}）` : "";
+        return `<article class="summary-card ${zoneClass}"><strong>${count}人 · ${actual}%</strong><span>${label}${suffix}</span></article>`;
       };
       $("stats").innerHTML = [
         `<article class="summary-card"><strong>${items.length}</strong><span>当前筛选人数</span></article>`,
-        band("123 风险区", [1, 2, 3], "zone-risk"),
-        band("456 主体区", [4, 5, 6], "zone-core"),
-        band("789 明星区", [7, 8, 9], "zone-star")
+        band("123", [1, 2, 3], "zone-risk", "建议≥10%"),
+        band("456", [4, 5, 6], "zone-core"),
+        band("789", [7, 8, 9], "zone-star", "建议≤20%")
       ].join("");
     }
 
@@ -10397,7 +11530,7 @@
       if (!person) return;
       selectedId = employeeId;
       profileExpanded = true;
-      applyCadreFieldChange(person, "grid", gridId ? String(gridId) : "");
+      commitCadreCalibrationChange(person, "grid", gridId ? String(gridId) : "");
     }
 
     function peopleGridColumns(count) {
@@ -10428,10 +11561,9 @@
                 <div class="cell-metrics">
                   <span class="cell-count">${count}人</span>
                   <span class="cell-actual">实际 ${actualPct}%</span>
-                  <span class="cell-target">建议 ${grid.ratio}%</span>
                 </div>
               </div>
-              <p class="cell-note" title="${escapeHtml(grid.hint)}">${escapeHtml(grid.hint)}</p>
+              <p class="cell-note" title="${escapeHtml(grid.def || grid.hint)}">${escapeHtml(grid.def || grid.hint)}</p>
             </div>
             <div class="people"${peopleStyle}>${count ? inGrid.map(personCard).join("") : `<div class="empty">暂无人员</div>`}</div>
           </section>
@@ -10578,9 +11710,9 @@
 
     function gridHistoryItems(person) {
       return [
-        ["25年", person.grid2025],
+        ["23年", person.grid2023],
         ["24年", person.grid2024],
-        ["23年", person.grid2023]
+        ["25年", person.grid2025]
       ].filter(([, grid]) => grid);
     }
 	
@@ -10607,6 +11739,225 @@
       }).join("");
     }
 
+    function profileDetailLine(label, value, level = 2) {
+      const text = String(value ?? "").trim();
+      if (!text || text === "-") return "";
+      const levelClass = level === 1 ? " profile-detail-line-l1" : " profile-detail-line-l2";
+      return `<div class="profile-detail-line${levelClass}"><span>${escapeHtml(label)}</span><strong>${escapeHtml(text)}</strong></div>`;
+    }
+
+    function profileDetailGroup(title, linesHtml) {
+      if (!linesHtml) return "";
+      return `
+        <div class="profile-detail-group">
+          <div class="profile-detail-group-title">${escapeHtml(title)}</div>
+          ${linesHtml}
+        </div>
+      `;
+    }
+
+    function profileFocusBlock(title, bodyHtml) {
+      return `
+        <div class="profile-focus-block">
+          <div class="profile-focus-block-label">${title}</div>
+          <div class="profile-focus-block-body">${bodyHtml || `<div class="profile-empty-hint">—</div>`}</div>
+        </div>
+      `;
+    }
+
+    function profileOrgPillText(person) {
+      const path = personOrgPath(person) || profileValue(person, "departmentPath", "") || displayEmployeeId(person);
+      const name = String(person.name || "").trim();
+      const text = String(path || "").trim();
+      if (name) {
+        if (text.startsWith(`${name}|`)) return text.slice(name.length + 1);
+        if (text.startsWith(`${name}｜`)) return text.slice(name.length + 1);
+      }
+      return text || "-";
+    }
+
+    async function openGrowthWarningForPerson(person) {
+      if ($("growthSearchInput")) $("growthSearchInput").value = person.name || person.employeeId || "";
+      await goToPage("8");
+    }
+
+    function profileScoreInline(items, level = "") {
+      const levelClass = level ? ` profile-score-inline-${level}` : "";
+      const chips = items
+        .map(([name, value]) => {
+          const text = scoreText(value, name === "成就欲" || name === "韧性" || name === "谦逊好学" ? 3 : 5);
+          if (!text || text === "-") return "";
+          return `<span>${escapeHtml(name)} ${escapeHtml(text)}</span>`;
+        })
+        .filter(Boolean);
+      return chips.length ? `<div class="profile-score-inline${levelClass}">${chips.join("")}</div>` : "";
+    }
+
+    function profilePotentialOnlyHtml(person) {
+      const professional = person.professionalAbility?.detail || [];
+      const leadership = person.leadership?.detail || [];
+      const growth = person.growthMindset?.detail || [];
+      const knowledge = detailValue(professional, "知识及技能");
+      const cadreQuality = detailValue(professional, "干部品质");
+      const leadershipItems = [["干部品质", cadreQuality], ...leadership];
+      const growthItems = ["成就欲", "韧性", "谦逊好学"].map(name => [name, detailValue(growth, name)]);
+      const leadershipScores = leadershipItems.map(([, value]) => scoreNumber(value)).filter(score => score > 0);
+      const growthTotal = growthItems.reduce((sum, [, value]) => sum + scoreNumber(value), 0);
+      const leadershipTotal = leadershipScores.length
+        ? (leadershipScores.reduce((sum, score) => sum + score, 0) / leadershipScores.length).toFixed(1)
+        : "-";
+      const potentialTotal = person.potentialScore ? `${person.potentialScore} / 5` : "-";
+      return [
+        profileDetailLine("潜能综合", `${potentialTotal}（${person.potentialBand || "-"}）`, 1),
+        profileDetailLine("潜能等级", person.potentialBand || "-", 1),
+        profileDetailLine("知识与技能", scoreText(knowledge, 5), 2),
+        leadershipScores.length ? `
+          ${profileDetailLine("领导力", `${leadershipTotal} / 5`, 2)}
+          ${profileScoreInline(leadershipItems, "l3")}
+        ` : "",
+        growthTotal || growthItems.some(([, value]) => value && value !== "-") ? `
+          ${profileDetailLine("成长型思维", growthTotal ? `${growthTotal.toFixed(1)} / 9` : "-", 2)}
+          ${profileScoreInline(growthItems, "l3")}
+        ` : ""
+      ].join("") || `<div class="profile-empty-hint">暂无潜能评分明细</div>`;
+    }
+
+    function profileBasicInfoHtml(person) {
+      const group = escapeHtml(profileValue(person, "group", "-"));
+      const manager = escapeHtml(profileValue(person, "manager", "-"));
+      const age = escapeHtml(person.age || "-");
+      const tenure = escapeHtml(person.tenure || "-");
+      return `
+        <div class="profile-basic-lines">
+          <div class="profile-basic-line">${group} / 直线经理：${manager} / 年龄：${age} / 司龄：${tenure}</div>
+        </div>
+      `;
+    }
+
+    function profilePerformanceModuleHtml(person) {
+      return `
+        <div class="profile-focus-block-body">
+          ${profileDetailLine("年度绩效（原结果）", person.performanceOriginal || "-", 2)}
+          <div class="profile-detail-line profile-detail-line-l2 profile-detail-edit">
+            <span>年度绩效（校准后）${diffStar(hasPerformanceDifference(person))}</span>
+            <select id="performanceSelect" class="profile-inline-select">${performanceOptionsFor(person).map(value => `<option value="${value}" ${currentPerformance(person) === value ? "selected" : ""}>${value}</option>`).join("")}</select>
+          </div>
+          ${profileDetailLine("绩效等级（校准后）", person.performanceBand || person.performanceLatest || "-", 2)}
+        </div>
+      `;
+    }
+
+    function profileGridThreeYearHtml(person) {
+      const items = gridHistoryItems(person);
+      if (!items.length) return `<div class="profile-empty-hint">暂无近3年落格记录</div>`;
+      return `<div class="profile-grid-timeline">${gridHistoryTimelineHtml(person)}</div>`;
+    }
+
+    function profileGridModuleHtml(person) {
+      const grid26 = gridLabel(person.gridOriginal) || "-";
+      return `
+        ${profileFocusBlock("【近三年落格】", profileGridThreeYearHtml(person))}
+        <div class="profile-detail-line profile-detail-line-l2"><span>26年落格</span><strong>${escapeHtml(grid26)}</strong></div>
+        <div class="profile-grid-calibrated-row">
+          <span>校准后落格：${diffStar(hasGridCalibrationDifference(person))}</span>
+          <select id="gridSelect">
+            <option value="" ${!validGridId(person.gridCurrent) ? "selected" : ""}>未落格</option>
+            ${gridDefs.slice().sort((a, b) => a.id - b.id).map(grid => `<option value="${grid.id}" ${Number(person.gridCurrent) === grid.id ? "selected" : ""}>${grid.id} ${grid.name}</option>`).join("")}
+          </select>
+        </div>
+        ${hasGridCalibrationDifference(person) ? `<div class="profile-empty-hint">变化方向：${escapeHtml(movementLabel(person))}</div>` : ""}
+      `;
+    }
+
+    function profileGrowthWarningValueHtml(person, value, field) {
+      const text = String(value || "-").trim();
+      if (field === "original" && text === "是") {
+        return `<button type="button" class="profile-growth-jump" title="查看成长性预警详情">是</button>`;
+      }
+      return escapeHtml(text || "-");
+    }
+
+    function profileGrowthOriginalHtml(person) {
+      const original = person.noGrowthWarningOriginal || "-";
+      const valueHtml = profileGrowthWarningValueHtml(person, original, "original");
+      const body = `
+        <div class="profile-detail-line">
+          <span>预警结果</span>
+          <strong>${valueHtml}</strong>
+        </div>
+      `;
+      const reasons = growthWarningReasons(person);
+      const reasonHtml = reasons.length
+        ? `<div class="growth-reason-list">${growthWarningContentHtml(person)}</div>`
+        : "";
+      return `${body}${reasonHtml}` || `<div class="profile-empty-hint">—</div>`;
+    }
+
+    function profileAiOriginalHtml(person) {
+      const thinking = person.aiThinking || person.raw?.["AI思维"] || "";
+      const application = person.aiApplication || person.raw?.["AI应用"] || "";
+      return [
+        profileDetailLine("AI人才标签", person.aiAbilityOriginal || "-"),
+        profileDetailLine("AI思维", thinking || "-"),
+        profileDetailLine("AI应用", application || "-")
+      ].join("") || `<div class="profile-empty-hint">—</div>`;
+    }
+
+    function profileDevelopmentOnlyHtml(person) {
+      return `
+        <div class="profile-focus-calibrated">
+          <div class="flow-row"><span>激励${diffStar(hasIncentivesDifference(person))}</span>${multiDropdown("incentivesDropdown", "激励", incentiveOptions, multiValues(person.incentives))}</div>
+          <div class="flow-row"><span>发展建议${diffStar(hasDevelopmentAdviceDifference(person))}</span>${multiDropdown("developmentDropdown", "发展建议", developmentOptions, multiValues(person.developmentAdvice))}</div>
+        </div>
+      `;
+    }
+
+    function renderProfileFocusModules(person) {
+      const modules = [
+        { title: "潜能", mode: "single", body: profilePotentialOnlyHtml(person) },
+        { title: "绩效", mode: "single", body: profilePerformanceModuleHtml(person) },
+        { title: "九宫格", mode: "single", body: profileGridModuleHtml(person) },
+        {
+          title: "AI人才标签",
+          mode: "dual",
+          original: profileAiOriginalHtml(person),
+          calibrated: `
+            <div class="profile-focus-calibrated">
+              <div class="flow-row">
+                <span>AI人才标签${diffStar(hasAiCalibrationDifference(person))}</span>
+                <select id="aiSelect">${[...aiAbilityOptions, "-"].map(value => `<option value="${value}" ${person.aiAbilityCalibrated === value ? "selected" : ""}>${value}</option>`).join("")}</select>
+              </div>
+            </div>
+          `
+        },
+        {
+          title: "无成长预警",
+          mode: "dual",
+          original: profileGrowthOriginalHtml(person),
+          calibrated: `
+            <div class="profile-focus-calibrated">
+              <div class="flow-row">
+                <span>预警结果${diffStar(hasGrowthCalibrationDifference(person))}</span>
+                <select id="growthSelect">${["否", "是", "-"].map(value => `<option value="${value}" ${(person.noGrowthWarningCalibrated || person.noGrowthWarning) === value ? "selected" : ""}>${value}</option>`).join("")}</select>
+              </div>
+            </div>
+          `
+        },
+        { title: "发展计划", mode: "single", body: profileDevelopmentOnlyHtml(person) }
+      ];
+      return modules.map(module => {
+        const body = module.mode === "dual"
+          ? `${profileFocusBlock("【原结果】", module.original)}${profileFocusBlock("【校准后】", module.calibrated)}`
+          : `<div class="profile-focus-block-body">${module.body}</div>`;
+        return `
+          <div class="profile-focus-item">
+            <div class="profile-focus-head"><strong>${module.title}</strong></div>
+            ${body}
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderProfile() {
       const person = selectedPerson();
       const workspace = $("workspace");
@@ -10622,99 +11973,36 @@
         $("profile").innerHTML = `<div class="reason-note">暂无人员数据</div>`;
         return;
       }
-      const hasCalibratedGrid = Boolean(person.hasCalibratedGrid || person.adjustment?.calibratedGrid);
-      const move = gridMovement(person);
-      const calibrationLine = `
-        <div class="change-line">
-          <span class="from"><span class="grid-chip grid-${person.gridOriginal}">${person.gridOriginal || "-"}</span> ${gridLabel(person.gridOriginal)}</span>
-          ${move.arrow ? movementArrowHtml(move, "profile") : `<span class="change-line-arrow neutral" aria-hidden="true">—</span>`}
-          <span class="to"><span class="grid-chip grid-${person.gridCurrent}">${person.gridCurrent || "-"}</span> ${gridLabel(person.gridCurrent)}</span>
-        </div>
-      `;
-      const annualPerformanceReview = managerComment2025(person)
-        || profileValue(person, "annualPerformanceReview", profileValue(person, "managerComment2025", ""));
-      const annualPerformanceReviewRow = annualPerformanceReview
-        ? `<span class="k">2025上级评语</span><span class="v">${escapeHtml(annualPerformanceReview)}</span>`
-        : "";
       const supervisorAdjustments = supervisorAdjustmentItems(person);
       const supervisorAdjustmentHtml = supervisorAdjustments.length ? `
         <div class="profile-record-block history">
           ${supervisorAdjustments.map(item => `<span class="pill">上级调整：【${escapeHtml(item.label)}】${escapeHtml(item.from)} → ${escapeHtml(item.to)}</span>`).join("")}
         </div>
       ` : `<div class="profile-empty-hint">暂无上级调整记录</div>`;
-      const currentChangeHtml = (hasCalibratedGrid || hasGridCalibrationDifference(person)) ? `
-        <div class="profile-current-change">
-          <span class="pill ok">本次校准</span>
-          <span>${gridLabel(person.gridOriginal)} → ${gridLabel(person.gridCurrent)}</span>
-        </div>
-      ` : "";
       const profileSummary = String(person.reviewNote || profileValue(person, "profileSummary", "")).trim();
       $("profile").innerHTML = `
         <div>
           <div class="profile-name">
             <h3>${escapeHtml(person.name)}</h3>
-            <span class="pill">${escapeHtml(displayEmployeeId(person))}</span>
+            <span class="pill">${escapeHtml(profileOrgPillText(person))}</span>
             <span class="pill">${escapeHtml(profileValue(person, "level"))}</span>
             ${hasCalibrationDifference(person) ? `<span class="pill warn">已调整</span>` : ""}
           </div>
-          <div class="profile-sub">${escapeHtml(profileValue(person, "departmentPath"))} / ${escapeHtml(profileValue(person, "title"))}</div>
+          ${profileBasicInfoHtml(person)}
         </div>
 
-        <h5 class="profile-section-title">基础信息</h5>
-        <div class="kv">
-          <span class="k">群体</span><span class="v">${escapeHtml(profileValue(person, "group"))}</span>
-          <span class="k">职务</span><span class="v">${escapeHtml(profileValue(person, "sequence"))}</span>
-          <span class="k">直线经理</span><span class="v">${escapeHtml(profileValue(person, "manager"))}</span>
-          <span class="k">年龄/司龄</span><span class="v">${escapeHtml(person.age || "-")} / ${escapeHtml(person.tenure || "-")}</span>
+        <h5 class="profile-section-title">校准情况</h5>
+        <div class="profile-focus-grid">
+          ${renderProfileFocusModules(person)}
         </div>
-
-        <h5 class="profile-section-title">绩效材料</h5>
-        <div class="kv">
-          <span class="k">原始绩效</span><span class="v">${escapeHtml(person.performanceOriginal || "-")}</span>
-          <span class="k">绩效等级</span><span class="v">${escapeHtml(person.performanceBand || "-")}</span>
-          <span class="k">潜能等级</span><span class="v">${escapeHtml(person.potentialBand || "-")}</span>
-          ${annualPerformanceReviewRow}
-        </div>
-        <div class="flow">
-          <div class="flow-row"><span>绩效校准后${diffStar(hasPerformanceDifference(person))}</span><select id="performanceSelect">${performanceOptionsFor(person).map(value => `<option value="${value}" ${currentPerformance(person) === value ? "selected" : ""}>${value}</option>`).join("")}</select></div>
-        </div>
-
-        <h5 class="profile-section-title">九宫格校准</h5>
-        <div class="profile-calibration-hero">
-          ${calibrationLine}
-          ${currentChangeHtml}
-        </div>
-        <div class="flow">
-          <div class="flow-row"><span>原始宫格</span><span>${gridLabel(person.gridOriginal)}</span></div>
-          <div class="flow-row"><span>当前宫格${diffStar(hasGridCalibrationDifference(person))}</span><select id="gridSelect"><option value="" ${!validGridId(person.gridCurrent) ? "selected" : ""}>未落格</option>${gridDefs.slice().sort((a, b) => a.id - b.id).map(grid => `<option value="${grid.id}" ${Number(person.gridCurrent) === grid.id ? "selected" : ""}>${grid.id} ${grid.name}</option>`).join("")}</select></div>
-          <div class="flow-row"><span>变化方向</span><span>${hasCalibratedGrid || hasGridCalibrationDifference(person) ? movementLabel(person) : "-"}</span></div>
-          <div class="flow-row"><span id="incentivesDiffLabel">激励${diffStar(hasIncentivesDifference(person))}</span>${multiDropdown("incentivesDropdown", "激励", incentiveOptions, multiValues(person.incentives))}</div>
-          <div class="flow-row"><span id="developmentAdviceDiffLabel">发展建议${diffStar(hasDevelopmentAdviceDifference(person))}</span>${multiDropdown("developmentDropdown", "发展建议", developmentOptions, multiValues(person.developmentAdvice))}</div>
-        </div>
-
-        <h5 class="profile-section-title">近3年落格</h5>
-        <div class="profile-grid-timeline">${gridHistoryTimelineHtml(person)}</div>
 
         <h5 class="profile-section-title">校准记录</h5>
         ${supervisorAdjustmentHtml}
 
-        <h5 class="profile-section-title">AI能力 / 无成长预警</h5>
-        <div class="flow">
-          <div class="flow-row"><span>AI原结果</span><span>${escapeHtml(person.aiAbilityOriginal || "-")}</span></div>
-          <div class="flow-row"><span>AI校准后${diffStar(hasAiCalibrationDifference(person))}</span><select id="aiSelect">${[...aiAbilityOptions, "-"].map(value => `<option value="${value}" ${person.aiAbilityCalibrated === value ? "selected" : ""}>${value}</option>`).join("")}</select></div>
-          <div class="flow-row"><span>无成长原结果</span><span>${escapeHtml(person.noGrowthWarningOriginal || "-")}</span></div>
-          <div class="flow-row"><span>无成长校准后${diffStar(hasGrowthCalibrationDifference(person))}</span><select id="growthSelect">${["否", "是", "-"].map(value => `<option value="${value}" ${(person.noGrowthWarningCalibrated || person.noGrowthWarning) === value ? "selected" : ""}>${value}</option>`).join("")}</select></div>
-        </div>
-
-        <h5 class="profile-section-title">潜能评分</h5>
-        ${renderPotentialScores(person) || `<div class="profile-empty-hint">暂无潜能评分明细</div>`}
-
         <h5 class="profile-section-title">校准原因</h5>
-        <p class="profile-section-desc">记录校准依据，用于业务洽谈与留痕。</p>
         <div class="cadre-remark-section" data-remark-kind="reason">${cadreRemarkEditorHtml(person, "reason")}</div>
 
         <h5 class="profile-section-title">备注</h5>
-        <p class="profile-section-desc">补充说明此人特殊情况，便于后续查阅。</p>
         <div class="cadre-remark-section" data-remark-kind="note">${cadreRemarkEditorHtml(person, "note")}</div>
         ${profileSummary ? `<div class="profile-summary-readonly"><strong>档案摘要（只读）</strong><br>${escapeHtml(profileSummary)}</div>` : ""}
       `;
@@ -10722,29 +12010,28 @@
       $("gridSelect").addEventListener("change", event => {
         selectedId = person.employeeId;
         profileExpanded = true;
-        if (event.target.value) {
-          applyCadreFieldChange(person, "grid", event.target.value);
-          return;
-        }
-        applyCadreFieldChange(person, "grid", "");
+        commitCadreCalibrationChange(person, "grid", event.target.value || "");
       });
-      $("performanceSelect").addEventListener("change", event => {
+      $("performanceSelect")?.addEventListener("change", event => {
         selectedId = person.employeeId;
         profileExpanded = true;
-        applyCadreFieldChange(person, "performance", event.target.value);
+        commitCadreCalibrationChange(person, "performance", event.target.value);
       });
       $("aiSelect").addEventListener("change", event => {
         selectedId = person.employeeId;
         profileExpanded = true;
-        applyCadreFieldChange(person, "ai", event.target.value);
+        commitCadreCalibrationChange(person, "ai", event.target.value);
       });
       $("growthSelect").addEventListener("change", event => {
         selectedId = person.employeeId;
         profileExpanded = true;
-        applyCadreFieldChange(person, "growth", event.target.value);
+        commitCadreCalibrationChange(person, "growth", event.target.value);
       });
       bindMultiDropdown("incentivesDropdown", person, "incentives", incentiveOptions);
       bindMultiDropdown("developmentDropdown", person, "developmentAdvice", developmentOptions);
+      $("profile")?.querySelector(".profile-growth-jump")?.addEventListener("click", () => {
+        openGrowthWarningForPerson(person);
+      });
     }
 
     function updateStatus(message) {
@@ -10784,17 +12071,35 @@
       });
       dirty = false;
       lastSavedAt = payload.updatedAt || lastSavedAt;
-      if (currentPage === "7") renderCadreAnalysis();
-      else if (currentPage === "8") renderGrowthWarningPage();
-      else render();
+      await loadCalibrationSyncStatus();
       const historyText = payload.historyAdded ? `，新增 ${payload.historyAdded} 条历史` : "，本次无新增历史";
       const saveMessage = `已保存 ${payload.changes.length} 条调整${historyText}`;
-      updateWorkbenchStatus(saveMessage);
-      updateCadreSaveStatus(saveMessage);
+      syncAllCalibrationViews(saveMessage);
     }
 
     async function exportChanges(mode) {
       if (dirty) await saveOverrides();
+      let verify = {};
+      try {
+        const verifyRes = await fetch("/api/calibration/verify");
+        verify = await verifyRes.json();
+      } catch {
+        verify = {};
+      }
+      if (verify.errors?.length) {
+        window.alert(`无法导出：\n${verify.errors.join("\n")}`);
+        return;
+      }
+      const hints = [...(verify.warnings || [])];
+      if (verify.exportReady === false) {
+        hints.push("仍有未保存校准或未完全同步，建议先保存后再导出");
+      }
+      if (hints.length) {
+        const preview = hints.slice(0, 6).join("\n");
+        const suffix = hints.length > 6 ? "\n…" : "";
+        const ok = window.confirm(`导出前复查：\n${preview}${suffix}\n\n确认导出？`);
+        if (!ok) return;
+      }
       const exportMode = mode || $("exportMode")?.value || "all";
       const endpoint = exportMode === "diff" ? "/api/export/calibration-differences" : "/api/export/calibrated-excel";
       window.location.href = endpoint;
@@ -10877,6 +12182,8 @@
         review: "reviewImportStatus",
         employee: "employeeRosterImportStatus",
         profiles: "profileImportStatus",
+        cadre360: "cadre360ImportStatus",
+        noGrowth: "noGrowthImportStatus",
         baseline: "baselineImportStatus",
         calibration: "importAdvancedStatus",
         talentPools: "talentPoolStatus",
@@ -10972,7 +12279,6 @@
     $("growthSearchInput")?.addEventListener("input", () => renderGrowthWarningPage());
     $("growthClearFilterBtn")?.addEventListener("click", () => {
       Object.keys(growthFilters).forEach(key => growthFilters[key].clear());
-      growthStatFocus = null;
       if ($("growthSearchInput")) $("growthSearchInput").value = "";
       initGrowthFilters();
       renderGrowthWarningPage();
@@ -10980,6 +12286,7 @@
     $("aiTalentSearchInput")?.addEventListener("input", () => renderAiTalentAnalysis());
     $("aiTalentClearFilterBtn")?.addEventListener("click", () => {
       Object.keys(aiTalentFilters).forEach(key => aiTalentFilters[key].clear());
+      aiTalentCategoryFocus = null;
       if ($("aiTalentSearchInput")) $("aiTalentSearchInput").value = "";
       initAiTalentFilters();
       renderAiTalentAnalysis();
@@ -11081,8 +12388,31 @@
     $("reportExportPptxBtn")?.addEventListener("click", () => exportReportFile("pptx"));
     $("reviewImportForm").addEventListener("submit", importReviewExcel);
     $("baselineImportForm").addEventListener("submit", importBaselineExcel);
+    async function importCadre360Excel(event) {
+      event.preventDefault();
+      try {
+        await uploadFile("/api/import/cadre-360-excel", "cadre360ExcelInput", "cadre360ImportStatus");
+        await loadPeople();
+      } catch (error) {
+        $("cadre360ImportStatus").textContent = `导入失败：${error.message}`;
+      }
+    }
+
+    async function importNoGrowthExcel(event) {
+      event.preventDefault();
+      try {
+        const payload = await uploadFile("/api/import/no-growth-excel", "noGrowthExcelInput", "noGrowthImportStatus");
+        if (payload?.message) $("noGrowthImportStatus").textContent = payload.message;
+        await loadPeople();
+      } catch (error) {
+        $("noGrowthImportStatus").textContent = `导入失败：${error.message}`;
+      }
+    }
+
     $("profileImportForm").addEventListener("submit", importProfilesJson);
     $("employeeRosterImportForm").addEventListener("submit", importEmployeeRosterExcel);
+    $("cadre360ImportForm")?.addEventListener("submit", importCadre360Excel);
+    $("noGrowthImportForm")?.addEventListener("submit", importNoGrowthExcel);
     document.querySelectorAll("[data-clear-module]").forEach(button => {
       button.addEventListener("click", () => {
         clearDataModule(button.dataset.clearModule, button.dataset.clearLabel || button.textContent.trim()).catch(error => {
@@ -11108,6 +12438,7 @@
     initCadreRemarkEditorEvents();
     initAiTalentEditorEvents();
     initSidebarSubtitleEvents();
+    initCadreReasonModal();
     loadPeople().catch(error => {
       $("profile").innerHTML = `<div class="reason-note">加载失败：${error.message}</div>`;
     });

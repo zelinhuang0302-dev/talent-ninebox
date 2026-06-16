@@ -96,6 +96,8 @@ class DataStore:
         self.review_source_dir = self.data_dir / "盘点结果"
         self.profile_source_dir = self.data_dir / "25年度绩效"
         self.employee_source_dir = self.data_dir / "员工关系"
+        self.cadre_360_source_dir = self.data_dir / "干部360评分"
+        self.no_growth_source_dir = self.data_dir / "无成长表"
         self.legacy_review_source_dir = self.data_dir / "鐩樼偣缁撴灉"
         self.legacy_profile_source_dir = self.data_dir / "浜烘墠妗ｆ"
         self.review_path = self.data_dir / "talent_review_2026.json"
@@ -108,6 +110,7 @@ class DataStore:
         self.ai_config_path = self.data_dir / "ai_config.json"
         self.app_settings_path = self.data_dir / "app_settings.json"
         self.talent_pool_path = self.data_dir / "talent_pools.json"
+        self.cadre_360_path = self.data_dir / "cadre_360_ratings.json"
         self.report_skill_dir = self.data_dir / "报告生成" / "skills"
         self.report_material_dir = self.data_dir / "报告生成" / "materials"
         self.generated_report_path = self.data_dir / "报告生成" / "generated_report.json"
@@ -161,6 +164,7 @@ class DataStore:
             clear_files(folder, ["*.xlsx", "*.json"])
         for folder in (self.profile_source_dir, self.legacy_profile_source_dir):
             clear_files(folder, ["*.json"])
+        clear_files(self.no_growth_source_dir, ["*.xlsx", "*.json"])
         clear_files(self.data_dir / "uploads", ["*"])
         clear_files(self.data_dir / "exports", ["*.xlsx"])
         clear_files(self.report_skill_dir, ["*"])
@@ -217,6 +221,8 @@ class DataStore:
             "review": "盘点结果",
             "baseline": "初始基准",
             "profiles": "25年度绩效",
+            "cadre360": "干部360评分",
+            "noGrowth": "无成长表",
             "employee": "员工关系",
             "calibration": "校准调整与历史",
             "talentPools": "人才池",
@@ -234,6 +240,14 @@ class DataStore:
             for folder in (self.profile_source_dir, self.legacy_profile_source_dir):
                 clear_files(folder, ["*.xlsx", "*.json"])
             self.profile_path.write_text("[]", encoding="utf-8")
+        elif module == "cadre360":
+            clear_files(self.cadre_360_source_dir, ["*.xlsx", "*.json"])
+            write_json(
+                self.cadre_360_path,
+                {"updatedAt": "", "rows": 0, "byEmployeeId": {}, "byName": {}},
+            )
+        elif module == "noGrowth":
+            clear_files(self.no_growth_source_dir, ["*.xlsx", "*.json"])
         elif module == "employee":
             clear_files(self.employee_source_dir, ["*.xlsx"])
             write_json(self.employee_map_path, {"sourceFile": "", "generatedAt": "", "byEmployeeId": {}, "byName": {}})
@@ -351,6 +365,8 @@ class DataStore:
             ("title", "title"),
             ("level", "level"),
             ("sequence", "sequence"),
+            ("primarySequence", "primarySequence"),
+            ("secondarySequence", "secondarySequence"),
             ("departmentPath", "departmentPath"),
             ("age", "age"),
             ("tenure", "tenure"),
@@ -853,6 +869,175 @@ class DataStore:
                 old_json.unlink(missing_ok=True)
         return merged, file_stats
 
+    def _integrity_match_rate(self, matched, total):
+        if not total:
+            return None
+        return round(matched * 100 / total, 1)
+
+    def import_integrity_report(self, merged_people=None):
+        review_records = self.review_results()
+        review_count = len(review_records)
+        employee_map = self.employee_map()
+        profiles = self.profiles()
+        profile_by_id = {
+            self._normalize_employee_id(profile.get("employeeId")): profile
+            for profile in profiles
+            if self._normalize_employee_id(profile.get("employeeId"))
+        }
+        cadre_360 = self.cadre_360_lookup()
+        if merged_people is None:
+            merged_people = self.people() if review_count else []
+
+        name_counts = {}
+        for record in review_records:
+            name = str(record.get("name") or "").strip()
+            if name:
+                name_counts[name] = name_counts.get(name, 0) + 1
+        duplicate_names = sorted(name for name, count in name_counts.items() if count > 1)
+
+        with_employee_id = 0
+        roster_matched = 0
+        profile_matched = 0
+        cadre360_matched = 0
+        missing_name = 0
+        cadre_in_review = 0
+
+        for result in review_records:
+            employee_id = self._normalize_employee_id(result.get("employeeId"))
+            if employee_id:
+                with_employee_id += 1
+            if not str(result.get("name") or "").strip():
+                missing_name += 1
+            if self._employee_info_for(result):
+                roster_matched += 1
+            if self._profile_for_result(result, profiles, profile_by_id):
+                profile_matched += 1
+            leadership360 = self._leadership360_for_result(result, cadre_360)
+            if leadership360 and not leadership360.get("demo") and any(
+                leadership360.get(key) for key in ("superior", "subordinate", "colleague")
+            ):
+                cadre360_matched += 1
+            if str(result.get("group") or "").strip() == "干部":
+                cadre_in_review += 1
+
+        review_ids = {
+            self._normalize_employee_id(record.get("employeeId"))
+            for record in review_records
+            if self._normalize_employee_id(record.get("employeeId"))
+        }
+        review_name_set = {str(record.get("name") or "").strip() for record in review_records if record.get("name")}
+
+        orphan_profiles = []
+        for profile in profiles:
+            profile_id = self._normalize_employee_id(profile.get("employeeId"))
+            profile_name = str(profile.get("name") or "").strip()
+            if profile_id and profile_id in review_ids:
+                continue
+            if profile_name in review_name_set:
+                continue
+            orphan_profiles.append(profile_name or profile_id or "未知")
+
+        orphan_360 = []
+        for employee_id, item in cadre_360.get("byEmployeeId", {}).items():
+            if employee_id not in review_ids:
+                orphan_360.append(str(item.get("name") or employee_id))
+        for name in cadre_360.get("byName", {}):
+            if name not in review_name_set:
+                orphan_360.append(name)
+        orphan_360 = list(dict.fromkeys(orphan_360))
+
+        checks = []
+
+        def add_check(label, status, detail, level="ok"):
+            checks.append({"label": label, "status": status, "detail": detail, "level": level})
+
+        if review_count == 0:
+            add_check("盘点台账", "未上传", "请先上传盘点台账 Excel", "warn")
+        else:
+            merged_count = len(merged_people)
+            add_check(
+                "盘点台账",
+                f"{review_count} 人",
+                f"合并后 {merged_count} 人进入系统（九宫格与各分析页数据源）",
+                "ok" if merged_count == review_count else "warn",
+            )
+
+        if review_count:
+            employee_total = len(employee_map.get("byEmployeeId", {}))
+            id_rate = self._integrity_match_rate(with_employee_id, review_count)
+            add_check(
+                "工号覆盖",
+                f"{with_employee_id}/{review_count}",
+                "有工号时与人员表、绩效、360 关联更准确"
+                if id_rate is not None and id_rate < 90
+                else "工号覆盖良好",
+                "ok" if id_rate is not None and id_rate >= 90 else "warn",
+            )
+
+            roster_rate = self._integrity_match_rate(roster_matched, review_count)
+            add_check(
+                "人员表关联",
+                f"{roster_matched}/{review_count}",
+                f"全部人员表共 {employee_total} 条；未匹配 {review_count - roster_matched} 人",
+                "ok" if roster_rate is not None and roster_rate >= 80 else "warn" if employee_total else "info",
+            )
+
+            profile_rate = self._integrity_match_rate(profile_matched, review_count)
+            orphan_profile_text = ""
+            if orphan_profiles:
+                sample = "、".join(orphan_profiles[:3])
+                orphan_profile_text = f"；绩效表未挂到台账 {len(orphan_profiles)} 条（如 {sample}）"
+            add_check(
+                "25年度绩效",
+                f"{profile_matched}/{review_count}",
+                f"绩效表 {len(profiles)} 条{orphan_profile_text}",
+                "ok" if profile_rate is not None and profile_rate >= 70 else "warn" if profiles else "info",
+            )
+
+            if cadre_in_review:
+                cadre360_rate = self._integrity_match_rate(cadre360_matched, cadre_in_review)
+                add_check(
+                    "干部360",
+                    f"{cadre360_matched}/{cadre_in_review} 干部",
+                    "已导入真实 360 评分"
+                    if cadre360_matched
+                    else "干部分析将使用演示 360 分或空白",
+                    "ok" if cadre360_rate is not None and cadre360_rate >= 50 else "warn",
+                )
+
+            if duplicate_names:
+                sample = "、".join(duplicate_names[:5])
+                suffix = "…" if len(duplicate_names) > 5 else ""
+                add_check(
+                    "重名复查",
+                    f"{len(duplicate_names)} 组",
+                    f"{sample}{suffix}（依赖工号/部门区分）",
+                    "warn",
+                )
+            else:
+                add_check("重名复查", "无重复", "姓名在盘点台账中唯一", "ok")
+
+            if missing_name:
+                add_check("姓名字段", f"缺 {missing_name} 条", "部分行缺少姓名，无法进入人员列表", "warn")
+
+            if orphan_360:
+                sample = "、".join(orphan_360[:3])
+                add_check(
+                    "360 未挂台账",
+                    f"{len(orphan_360)} 人",
+                    f"如 {sample}（360 表有、台账无）",
+                    "warn",
+                )
+
+        return {
+            "checks": checks,
+            "duplicateNames": duplicate_names[:20],
+            "orphanProfiles": orphan_profiles[:10],
+            "orphan360": orphan_360[:10],
+            "reviewCount": review_count,
+            "mergedPeopleCount": len(merged_people),
+        }
+
     def import_inventory(self):
         review_records = self.review_results()
         employee_map = self.employee_map()
@@ -860,6 +1045,11 @@ class DataStore:
         review_file_list = self._folder_file_inventory(self.review_source_dir, "*.xlsx")
         employee_file_list = self._folder_file_inventory(self.employee_source_dir, "*.xlsx")
         profile_file_list = self._folder_file_inventory(self.profile_source_dir, "*.xlsx")
+        cadre_360_file_list = self._folder_file_inventory(self.cadre_360_source_dir, "*.xlsx")
+        cadre_360_data = self._read_json(self.cadre_360_path, {})
+        no_growth_file_list = self._folder_file_inventory(self.no_growth_source_dir, "*.xlsx")
+        no_growth_merged = self._read_no_growth_merged()
+        merged_people = self.people()
 
         def module_block(label, files, total_people):
             return {
@@ -871,13 +1061,16 @@ class DataStore:
 
         return {
             "summary": {
-                "peopleCount": len(self.people()),
+                "peopleCount": len(merged_people),
                 "reviewDataSource": self.review_data_source(),
                 "reviewPeople": len(review_records),
             },
+            "integrity": self.import_integrity_report(merged_people=merged_people),
             "review": module_block("盘点台账", review_file_list, len(review_records)),
             "employee": module_block("全部人员", employee_file_list, len(employee_map.get("byEmployeeId", {}))),
             "profiles": module_block("25年度绩效", profile_file_list, len(self.profiles())),
+            "cadre360": module_block("干部360评分", cadre_360_file_list, cadre_360_data.get("rows", 0) if isinstance(cadre_360_data, dict) else 0),
+            "noGrowth": module_block("无成长表", no_growth_file_list, len(no_growth_merged)),
             "baseline": {
                 "label": "初始基准",
                 "totalPeople": len(baseline.get("byEmployeeId", {})),
@@ -1036,6 +1229,401 @@ class DataStore:
             )
         return items
 
+    # ----- 无成长表（无成长预警导入模板）-----
+    def import_no_growth_excels(self, files):
+        timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+        self.no_growth_source_dir.mkdir(parents=True, exist_ok=True)
+        saved_files = []
+        added_rows = 0
+        for index, (source_path, filename) in enumerate(files, start=1):
+            source_path = Path(source_path)
+            safe_name = Path(filename).name or f"no_growth_{timestamp}_{index}.xlsx"
+            target_excel = self.no_growth_source_dir / safe_name
+            target_excel.write_bytes(source_path.read_bytes())
+            added_rows += len(self._no_growth_items(target_excel))
+            saved_files.append(safe_name)
+        merged, file_stats = self.rebuild_no_growth_from_sources()
+        if not merged:
+            raise ValueError("未识别到无成长表中的有效数据，请确认表内包含姓名/工号与各维度『是否预警』、『综合预警』列。")
+        return {
+            "rows": len(merged),
+            "addedRows": added_rows,
+            "files": saved_files,
+            "inventory": file_stats,
+            "message": f"已追加 {len(saved_files)} 个文件，当前合计 {len(merged)} 人。",
+        }
+
+    def rebuild_no_growth_from_sources(self):
+        self.no_growth_source_dir.mkdir(parents=True, exist_ok=True)
+        merged_by_key = {}
+        file_stats = []
+        for excel_path in sorted(
+            [path for path in self.no_growth_source_dir.glob("*.xlsx") if path.is_file()],
+            key=lambda path: (path.stat().st_mtime, path.name),
+        ):
+            rows_in_file = 0
+            for item in self._no_growth_items(excel_path):
+                key = item.get("employeeId") or item.get("name")
+                if key:
+                    merged_by_key[key] = item
+                    rows_in_file += 1
+            file_stats.append(
+                {
+                    "filename": excel_path.name,
+                    "rowsInFile": rows_in_file,
+                    "size": excel_path.stat().st_size,
+                    "updatedAt": datetime.fromtimestamp(excel_path.stat().st_mtime).isoformat(timespec="seconds"),
+                }
+            )
+        merged = list(merged_by_key.values())
+        timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+        target = self.no_growth_source_dir / f"no_growth_merged_{timestamp}.json"
+        target.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+        for old_json in self.no_growth_source_dir.glob("no_growth_merged_*.json"):
+            if old_json != target:
+                old_json.unlink(missing_ok=True)
+        return merged, file_stats
+
+    def _no_growth_items(self, source_path: Path):
+        rows_by_sheet = self._xlsx_rows_from_xml(source_path)
+        if not rows_by_sheet:
+            headers, rows = self._excel_rows(source_path)
+            rows_by_sheet = [[headers] + [[row.get(header, "") for header in headers] for row in rows]]
+        items = []
+        for rows in rows_by_sheet:
+            items.extend(self._no_growth_items_from_rows(rows))
+        return items
+
+    def _no_growth_items_from_rows(self, rows):
+        if not rows:
+            return []
+
+        def clean(value):
+            return re.sub(r"\s+", "", str(value or "").strip())
+
+        sub_row_idx = None
+        for idx in range(min(len(rows), 8)):
+            cells = [clean(cell) for cell in rows[idx]]
+            if "姓名" in cells and any(marker in cells for marker in ("工号", "员工ID", "员工编号")):
+                sub_row_idx = idx
+                break
+        if sub_row_idx is None:
+            return []
+
+        sub_row = rows[sub_row_idx]
+        group_row = rows[sub_row_idx - 1] if sub_row_idx > 0 else []
+        column_count = max(len(group_row), len(sub_row))
+
+        group_labels = [""] * column_count
+        current_label = ""
+        for col in range(column_count):
+            raw = clean(group_row[col]) if col < len(group_row) else ""
+            if raw:
+                current_label = raw
+            group_labels[col] = current_label
+
+        name_col = id_col = None
+        for col in range(len(sub_row)):
+            text = clean(sub_row[col])
+            if text == "姓名" and name_col is None:
+                name_col = col
+            elif text in ("工号", "员工ID", "员工编号") and id_col is None:
+                id_col = col
+        if name_col is None:
+            return []
+
+        overall_col = None
+        for col in range(column_count):
+            if "综合预警" in group_labels[col]:
+                overall_col = col
+                break
+
+        group_columns = {}
+        for col in range(column_count):
+            group_columns.setdefault(group_labels[col], []).append(col)
+
+        dimension_defs = [
+            ("晋升", "晋升"),
+            ("人才盘点", "人才盘点"),
+            ("绩效", "绩效"),
+            ("进取价值观分数", "进取价值观"),
+            ("360", "360评估"),
+            ("价值观品质红线", "价值观品质红线"),
+            ("最新无成长状态", "最新无成长状态"),
+            ("AI人才标签", "AI人才标签"),
+        ]
+
+        start_row = sub_row_idx + 1
+        items = []
+        seen = set()
+        for row in rows[start_row:]:
+            def cell(col):
+                if col is None or col >= len(row):
+                    return ""
+                return self._text(row[col])
+
+            name = cell(name_col)
+            employee_id = (
+                self._normalize_employee_id(row[id_col])
+                if id_col is not None and id_col < len(row)
+                else ""
+            )
+            if not name and not employee_id:
+                continue
+            key = employee_id or name
+            if key in seen:
+                continue
+            seen.add(key)
+
+            overall_raw = clean(cell(overall_col))
+            if overall_raw in ("是", "否"):
+                verdict = overall_raw
+            elif overall_raw:
+                verdict = "是" if overall_raw in ("有", "预警", "y", "Y", "true", "True", "1") else "否"
+            else:
+                verdict = ""
+
+            dimensions = []
+            for group_label, friendly in dimension_defs:
+                cols = group_columns.get(group_label)
+                if not cols:
+                    continue
+                verdict_col = None
+                detail_pairs = []
+                for col in cols:
+                    sub = clean(sub_row[col]) if col < len(sub_row) else ""
+                    value = cell(col)
+                    if sub == "是否预警":
+                        verdict_col = col
+                    elif value and clean(value) not in ("/", "-", "", "否"):
+                        detail_pairs.append({"label": sub, "value": value})
+                dim_flag = clean(cell(verdict_col)) if verdict_col is not None else ""
+                dimensions.append(
+                    {
+                        "name": friendly,
+                        "flag": dim_flag,
+                        "warned": dim_flag == "是",
+                        "details": detail_pairs,
+                    }
+                )
+
+            items.append(
+                {
+                    "employeeId": employee_id,
+                    "name": name,
+                    "verdict": verdict,
+                    "dimensions": dimensions,
+                    "hasData": True,
+                }
+            )
+        return items
+
+    def _read_no_growth_merged(self):
+        latest = self._latest_json_in(self.no_growth_source_dir)
+        if not latest:
+            return []
+        data = self._read_json(latest, [])
+        return data if isinstance(data, list) else []
+
+    def no_growth_lookup(self):
+        by_id = {}
+        by_name = {}
+        for item in self._read_no_growth_merged():
+            if not isinstance(item, dict):
+                continue
+            employee_id = self._normalize_employee_id(item.get("employeeId"))
+            if employee_id:
+                by_id[employee_id] = item
+            name = str(item.get("name") or "").strip()
+            if name:
+                by_name.setdefault(name, item)
+        return {"byEmployeeId": by_id, "byName": by_name}
+
+    def _parse_score(self, value):
+        if value in (None, "", "-"):
+            return None
+        try:
+            return round(float(str(value).strip()), 2)
+        except (TypeError, ValueError):
+            return None
+
+    def _cadre_360_items_from_rows(self, rows):
+        if not rows:
+            return []
+        name_markers = {"员工", "姓名", "员工姓名", "人员姓名"}
+        id_markers = {"工号", "员工ID", "员工编号"}
+        superior_markers = {"上级", "上级评分", "上级评价"}
+        subordinate_markers = {"下级", "下级评分", "下级评价"}
+        colleague_markers = {"同事", "同事评分", "同事评价"}
+        self_markers = {"自评", "自评得分"}
+        other_markers = {"他评", "他评得分", "他人评价"}
+        header_scan_rows = min(len(rows), 12)
+
+        def clean(value):
+            return re.sub(r"\s+", "", str(value or "").strip())
+
+        def find_column(markers):
+            marker_set = {clean(marker) for marker in markers}
+            for row_index in range(header_scan_rows):
+                for col_index, value in enumerate(rows[row_index]):
+                    if clean(value) in marker_set:
+                        return row_index, col_index
+            return None, None
+
+        name_row, name_col = find_column(name_markers)
+        id_row, id_col = find_column(id_markers)
+        superior_row, superior_col = find_column(superior_markers)
+        subordinate_row, subordinate_col = find_column(subordinate_markers)
+        colleague_row, colleague_col = find_column(colleague_markers)
+        self_row, self_col = find_column(self_markers)
+        other_row, other_col = find_column(other_markers)
+        if name_col is None:
+            return []
+        start_row = max(row for row in (name_row, id_row or 0, superior_row or 0, subordinate_row or 0, colleague_row or 0) if row is not None) + 1
+        items = []
+        seen = set()
+        for row in rows[start_row:]:
+            name = self._text(row[name_col] if name_col < len(row) else "")
+            if not name:
+                continue
+            employee_id = self._normalize_employee_id(row[id_col]) if id_col is not None and id_col < len(row) else ""
+            superior = self._parse_score(row[superior_col] if superior_col is not None and superior_col < len(row) else None)
+            subordinate = self._parse_score(row[subordinate_col] if subordinate_col is not None and subordinate_col < len(row) else None)
+            colleague = self._parse_score(row[colleague_col] if colleague_col is not None and colleague_col < len(row) else None)
+            self_score = self._parse_score(row[self_col] if self_col is not None and self_col < len(row) else None)
+            other_score = self._parse_score(row[other_col] if other_col is not None and other_col < len(row) else None)
+            if superior is None and subordinate is None and colleague is None:
+                continue
+            key = employee_id or name
+            if key in seen:
+                continue
+            seen.add(key)
+            items.append(
+                {
+                    "employeeId": employee_id,
+                    "name": name,
+                    "superior": superior,
+                    "subordinate": subordinate,
+                    "colleague": colleague,
+                    "self": self_score,
+                    "other": other_score,
+                }
+            )
+        return items
+
+    def _cadre_360_items(self, source_path: Path):
+        rows_by_sheet = self._xlsx_rows_from_xml(source_path)
+        if not rows_by_sheet:
+            headers, rows = self._excel_rows(source_path)
+            rows_by_sheet = [[headers] + [[row.get(header, "") for header in headers] for row in rows]]
+        items = []
+        for rows in rows_by_sheet:
+            items.extend(self._cadre_360_items_from_rows(rows))
+        return items
+
+    def rebuild_cadre_360_from_sources(self):
+        self.cadre_360_source_dir.mkdir(parents=True, exist_ok=True)
+        merged_by_key = {}
+        file_stats = []
+        for excel_path in sorted(
+            [path for path in self.cadre_360_source_dir.glob("*.xlsx") if path.is_file()],
+            key=lambda path: (path.stat().st_mtime, path.name),
+        ):
+            rows_in_file = 0
+            for item in self._cadre_360_items(excel_path):
+                key = item.get("employeeId") or item.get("name")
+                if key:
+                    merged_by_key[key] = item
+                    rows_in_file += 1
+            file_stats.append(
+                {
+                    "filename": excel_path.name,
+                    "rowsInFile": rows_in_file,
+                    "size": excel_path.stat().st_size,
+                    "updatedAt": datetime.fromtimestamp(excel_path.stat().st_mtime).isoformat(timespec="seconds"),
+                }
+            )
+        merged = list(merged_by_key.values())
+        by_employee_id = {item["employeeId"]: item for item in merged if item.get("employeeId")}
+        name_counts = {}
+        for item in merged:
+            name = item.get("name")
+            if name:
+                name_counts[name] = name_counts.get(name, 0) + 1
+        by_name = {item["name"]: item for item in merged if item.get("name") and name_counts.get(item["name"]) == 1}
+        payload = {
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
+            "rows": len(merged),
+            "byEmployeeId": by_employee_id,
+            "byName": by_name,
+        }
+        self.cadre_360_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        return merged, file_stats
+
+    def cadre_360_lookup(self):
+        data = self._read_json(self.cadre_360_path, {"byEmployeeId": {}, "byName": {}})
+        return {
+            "byEmployeeId": data.get("byEmployeeId", {}) if isinstance(data, dict) else {},
+            "byName": data.get("byName", {}) if isinstance(data, dict) else {},
+        }
+
+    def _demo_leadership360_for(self, result):
+        employee_id = self._normalize_employee_id(result.get("employeeId"))
+        name = str(result.get("name") or "").strip()
+        key = employee_id or name
+        if not key:
+            return {}
+        seed = sum(ord(ch) for ch in key)
+        presets = [
+            {"superior": 4.55, "subordinate": 4.42, "colleague": 4.38, "selfScore": 4.40, "peerScore": 4.45},
+            {"superior": 3.65, "subordinate": 4.28, "colleague": 4.15, "selfScore": 4.10, "peerScore": 4.02},
+            {"superior": 3.48, "subordinate": 3.82, "colleague": 4.12, "selfScore": 3.90, "peerScore": 3.85},
+            {"superior": 4.10, "subordinate": 3.70, "colleague": 3.68, "selfScore": 3.95, "peerScore": 3.88},
+            {"superior": 4.35, "subordinate": 4.51, "colleague": 4.48, "selfScore": 4.40, "peerScore": 4.46},
+            {"superior": 4.20, "subordinate": 3.55, "colleague": 4.05, "selfScore": 3.88, "peerScore": 3.92},
+        ]
+        preset = presets[seed % len(presets)]
+        return {
+            "employeeId": employee_id,
+            "name": name,
+            **preset,
+            "demo": True,
+        }
+
+    def _leadership360_for_result(self, result, lookup):
+        employee_id = self._normalize_employee_id(result.get("employeeId"))
+        if employee_id and employee_id in lookup["byEmployeeId"]:
+            return dict(lookup["byEmployeeId"][employee_id])
+        name = str(result.get("name") or "").strip()
+        if name and name in lookup["byName"]:
+            return dict(lookup["byName"][name])
+        if str(result.get("group") or "").strip() == "干部":
+            return self._demo_leadership360_for(result)
+        return {}
+
+    def import_cadre_360_excels(self, files):
+        timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+        self.cadre_360_source_dir.mkdir(parents=True, exist_ok=True)
+        saved_files = []
+        added_rows = 0
+        for index, (source_path, filename) in enumerate(files, start=1):
+            source_path = Path(source_path)
+            safe_name = Path(filename).name or f"cadre_360_{timestamp}_{index}.xlsx"
+            target_excel = self.cadre_360_source_dir / safe_name
+            target_excel.write_bytes(source_path.read_bytes())
+            added_rows += len(self._cadre_360_items(target_excel))
+            saved_files.append(safe_name)
+        merged, file_stats = self.rebuild_cadre_360_from_sources()
+        if not merged:
+            raise ValueError("未识别到干部360评分 Excel 中的有效数据，请确认表内包含姓名及上级/下级/同事评分列。")
+        return {
+            "rows": len(merged),
+            "addedRows": added_rows,
+            "files": saved_files,
+            "inventory": file_stats,
+            "message": f"已追加 {len(saved_files)} 个文件，当前合计 {len(merged)} 人。",
+        }
+
     def _profiles_from_json(self, data):
         profiles = data.get("profiles") if isinstance(data, dict) and "profiles" in data else data
         if not isinstance(profiles, list):
@@ -1088,6 +1676,8 @@ class DataStore:
                 levels = [value for value in levels if value]
                 title = self._text(self._pick_row_value(row, ["职位", "岗位", "Title", "JobTitle", "岗位名称", "OIdJobPosition_Name"]))
                 job_post = self._text(self._pick_row_value(row, ["职务", "OIdJobPost", "OIdJobPost-ExportName", "岗位", "职位"]))
+                primary_sequence = self._text(self._pick_row_value(row, ["一级序列", "一级业务序列", "一级职类", "PrimarySequence"]))
+                secondary_sequence = self._text(self._pick_row_value(row, ["二级序列", "二级业务序列", "二级职类", "SecondarySequence"]))
                 sheet_items.append(
                     {
                         "employeeId": employee_id,
@@ -1097,6 +1687,8 @@ class DataStore:
                         "title": title,
                         "level": self._text(self._pick_row_value(row, ["职级", "Level", "Rank", "OIdJobLevel_Name"])),
                         "sequence": job_post,
+                        "primarySequence": primary_sequence,
+                        "secondarySequence": secondary_sequence,
                         "departmentPath": self._text(self._pick_row_value(row, ["组织全称", "部门全称", "部门路径", "OrganizationFullName", "DeptFullName", "LookupPrefix_OIdDepartment_POIdOrgAdminNameTreePath", "parent_Name"])) or "/".join(levels),
                         "一级组织": self._text(self._pick_row_value(row, ["一级组织"])),
                         "二级组织": self._text(self._pick_row_value(row, ["二级组织"])),
@@ -1247,6 +1839,8 @@ class DataStore:
     def people(self):
         profiles = self.profiles()
         profile_by_id = {item.get("employeeId"): item for item in profiles}
+        cadre_360_lookup = self.cadre_360_lookup()
+        no_growth_lookup = self.no_growth_lookup()
         change_by_id = {item.get("employeeId"): item for item in self.overrides()["changes"]}
         merged = []
         for result in self.review_results():
@@ -1278,10 +1872,20 @@ class DataStore:
             ai_original = baseline.get("ai", result.get("aiAbilityOriginal", ""))
             ai_calibrated = change.get("aiAbilityCalibrated", result.get("aiAbilityCalibrated", ai_original))
             growth_original = baseline.get("growth", result.get("noGrowthWarningOriginal", ""))
-            no_growth_calibrated = change.get(
-                "noGrowthWarningCalibrated",
-                result.get("noGrowthWarningCalibrated", growth_original),
+            no_growth_import = (
+                no_growth_lookup["byEmployeeId"].get(self._normalize_employee_id(employee_id))
+                or no_growth_lookup["byName"].get(str(result.get("name") or "").strip())
             )
+            if no_growth_import:
+                imported_verdict = no_growth_import.get("verdict") or ""
+                if imported_verdict:
+                    growth_original = imported_verdict
+                no_growth_calibrated = change.get("noGrowthWarningCalibrated", growth_original)
+            else:
+                no_growth_calibrated = change.get(
+                    "noGrowthWarningCalibrated",
+                    result.get("noGrowthWarningCalibrated", growth_original),
+                )
             backbone_calibrated = change.get(
                 "backboneCalibrated",
                 result.get("backboneCalibrated", result.get("backboneOriginal", "")),
@@ -1294,6 +1898,7 @@ class DataStore:
                 result.get("performanceCalibrated", performance_original),
             )
             profile = self._enrich_with_employee_info(self._profile_for_result(result, profiles, profile_by_id))
+            leadership360 = self._leadership360_for_result(result, cadre_360_lookup)
             annual_review = profile.get("annualPerformanceReview") or result.get("annualPerformanceReview", "")
             manager_comment_2025 = profile.get("managerComment2025") or result.get("managerComment2025", "")
             merged.append(
@@ -1307,6 +1912,7 @@ class DataStore:
                     "noGrowthWarningOriginal": growth_original,
                     "noGrowthWarningCalibrated": no_growth_calibrated,
                     "noGrowthWarning": no_growth_calibrated,
+                    "noGrowthImport": no_growth_import,
                     "backboneCalibrated": backbone_calibrated,
                     "backbone": backbone_calibrated,
                     "performanceOriginal": performance_original,
@@ -1317,6 +1923,7 @@ class DataStore:
                     "developmentAdvice": change.get("developmentAdvice", result.get("developmentAdvice", "")),
                     "annualPerformanceReview": annual_review,
                     "managerComment2025": manager_comment_2025,
+                    "leadership360": leadership360,
                     "adjustment": change,
                     "profile": profile,
                 }
@@ -1754,20 +2361,90 @@ class DataStore:
             or bool(notes)
         )
 
-    def export_calibrated_excel(self, differences_only=False):
-        template_path = self.data_dir / "盘点结果导入模板.xlsx"
-        if not template_path.exists():
-            raise FileNotFoundError("缺少盘点结果导入模板.xlsx。")
-        source_excel = self._latest_file_in([self.review_source_dir, self.legacy_review_source_dir], "*.xlsx")
-        workbook = load_workbook(template_path)
-        sheet = workbook[workbook.sheetnames[0]]
-        template_styles = [copy(sheet.cell(row=3, column=column)._style) for column in range(1, sheet.max_column + 1)]
-        template_height = sheet.row_dimensions[3].height
-        if sheet.max_row > 2:
-            sheet.delete_rows(3, sheet.max_row - 2)
+    def _should_export_calibrated_grid(self, person, original_grid, current_grid):
+        if current_grid in (None, ""):
+            return False
+        original = int(original_grid) if original_grid not in (None, "") else None
+        current = int(current_grid) if current_grid not in (None, "") else None
+        if original != current:
+            return True
+        if person.get("hasCalibratedGrid"):
+            return True
+        if (person.get("adjustment") or {}).get("calibratedGrid") not in (None, ""):
+            return True
+        return False
 
-        def raw_value(person, *keys):
-            raw = person.get("raw", {}) or {}
+    def _export_raw_cell_value(self, person, header):
+        raw = person.get("raw", {}) or {}
+        key = str(header or "").strip()
+        for candidate in (key, key.lstrip("*")):
+            value = raw.get(candidate)
+            if value not in (None, ""):
+                return value
+        return ""
+
+    def _export_employee_id(self, person):
+        profile_id = (person.get("profile") or {}).get("employeeId", "")
+        employee_id = person.get("employeeId", "")
+        if profile_id and "|" in str(employee_id):
+            return profile_id
+        return employee_id
+
+    def _export_detail_value(self, details, *names):
+        for name in names:
+            for label, value in details or []:
+                if label == name and value not in (None, ""):
+                    return value
+        return ""
+
+    def _adjustment_text_lines(self, adjustment, key):
+        if not isinstance(adjustment, dict):
+            return []
+        lines = []
+        entry_key = "reasonEntries" if key == "reason" else "noteEntries"
+        entries = adjustment.get(entry_key, [])
+        if isinstance(entries, list):
+            for entry in entries:
+                text = entry.get("text") if isinstance(entry, dict) else entry
+                if text in (None, ""):
+                    continue
+                for line in str(text).splitlines():
+                    clean = line.strip()
+                    if clean:
+                        lines.append(clean)
+        raw_text = adjustment.get(key, "")
+        if raw_text not in (None, ""):
+            for line in str(raw_text).splitlines():
+                clean = line.strip()
+                if clean:
+                    lines.append(clean)
+        return list(dict.fromkeys(lines))
+
+    def _build_export_calibrated_values(self, person):
+        original_grid = person.get("gridOriginal", person.get("meetingBaselineGrid"))
+        current_grid = person.get("gridCurrent", original_grid)
+        original_grid = int(original_grid) if original_grid not in (None, "") else None
+        current_grid = int(current_grid) if current_grid not in (None, "") else None
+        professional = (person.get("professionalAbility") or {}).get("detail", [])
+        growth = (person.get("growthMindset") or {}).get("detail", [])
+        adjustment = person.get("adjustment") or {}
+        raw = person.get("raw", {}) or {}
+        incentives = self._normalize_multi_value(person.get("incentives", ""))
+        development = self._normalize_multi_value(person.get("developmentAdvice", ""))
+        review_note = str(raw.get("综合备注", "") or person.get("reviewNote", "") or "").strip()
+        reason_lines = self._adjustment_text_lines(adjustment, "reason")
+        note_lines = self._adjustment_text_lines(adjustment, "notes")
+        combined_note_lines = []
+        combined_note_lines.extend([f"【校准原因】{line}" for line in reason_lines])
+        combined_note_lines.extend([f"【备注】{line}" for line in note_lines])
+        if review_note:
+            combined_note_lines.extend([line.strip() for line in review_note.splitlines() if line.strip()])
+        combined_note = "\n".join(list(dict.fromkeys(combined_note_lines)))
+        calibrated_grid_label = ""
+        if self._should_export_calibrated_grid(person, original_grid, current_grid):
+            calibrated_grid_label = GRID_LABELS.get(current_grid, str(current_grid))
+
+        def raw_value(*keys):
             for key in keys:
                 value = raw.get(key)
                 if value not in (None, ""):
@@ -1778,55 +2455,193 @@ class DataStore:
                     return value
             return ""
 
-        def detail_value(details, *names):
-            for name in names:
-                for label, value in details or []:
-                    if label == name and value not in (None, ""):
-                        return value
-            return ""
+        performance_calibrated = person.get("performanceCalibrated") or person.get("performanceOriginal", "")
+        ai_calibrated = person.get("aiAbilityCalibrated") or person.get("aiAbilityOriginal", "")
+        growth_calibrated = person.get("noGrowthWarningCalibrated") or person.get("noGrowthWarningOriginal", "")
 
-        def export_employee_id(person):
-            profile_id = (person.get("profile") or {}).get("employeeId", "")
-            employee_id = person.get("employeeId", "")
-            if profile_id and "|" in str(employee_id):
-                return profile_id
-            return employee_id
+        values = {
+            "*工号": self._export_employee_id(person),
+            "*姓名": person.get("name", ""),
+            "*校准后绩效": performance_calibrated,
+            "*知识及技能": self._export_detail_value(professional, "知识及技能") or raw_value("知识及技能"),
+            "*成就欲": self._export_detail_value(growth, "成就欲") or raw_value("成就欲"),
+            "*韧性": self._export_detail_value(growth, "韧性") or raw_value("韧性"),
+            "*谦逊好学": self._export_detail_value(growth, "谦逊好学") or raw_value("谦逊好学"),
+            "*潜能综合得分": person.get("potentialScore", ""),
+            "*潜能等级": person.get("potentialBand", ""),
+            "*绩效等级": person.get("performanceBand", ""),
+            "*九宫格位置": GRID_LABELS.get(original_grid, str(original_grid)) if original_grid else raw_value("九宫格位置"),
+            "*校准后九宫格位置": calibrated_grid_label,
+            "*校准后AI人才标签": ai_calibrated,
+            "*校准后无成长预警": growth_calibrated,
+            "*激励": incentives,
+            "*发展建议": development,
+            "*校准原因": "",
+            "校准后绩效": performance_calibrated,
+            "九宫格位置": GRID_LABELS.get(original_grid, str(original_grid)) if original_grid else raw_value("九宫格位置"),
+            "校准后九宫格位置": calibrated_grid_label,
+            "校准后AI人才标签": ai_calibrated,
+            "校准后无成长预警": growth_calibrated,
+            "激励(可多选)": incentives,
+            "发展建议(可多选)": development,
+            "校准原因": "",
+            "综合备注": combined_note,
+        }
+        return values
+
+    def _override_matches_person(self, override, person):
+        issues = []
+
+        def norm_grid(value):
+            return int(value) if value not in (None, "") else None
+
+        if norm_grid(override.get("calibratedGrid")) != norm_grid(person.get("gridCurrent")):
+            issues.append("九宫格")
+        if str(override.get("performanceCalibrated") or "") != str(person.get("performanceCalibrated") or person.get("performanceOriginal") or ""):
+            issues.append("绩效")
+        if str(override.get("aiAbilityCalibrated") or "") != str(person.get("aiAbilityCalibrated") or person.get("aiAbilityOriginal") or ""):
+            issues.append("AI标签")
+        if str(override.get("noGrowthWarningCalibrated") or "") != str(
+            person.get("noGrowthWarningCalibrated") or person.get("noGrowthWarningOriginal") or ""
+        ):
+            issues.append("无成长预警")
+        if self._normalize_multi_value(override.get("incentives")) != self._normalize_multi_value(person.get("incentives")):
+            issues.append("激励")
+        if self._normalize_multi_value(override.get("developmentAdvice")) != self._normalize_multi_value(person.get("developmentAdvice")):
+            issues.append("发展建议")
+        if str(override.get("reason") or "").strip() != str((person.get("adjustment") or {}).get("reason") or "").strip():
+            issues.append("校准原因")
+        if str(override.get("notes") or "").strip() != str((person.get("adjustment") or {}).get("notes") or "").strip():
+            issues.append("备注")
+        return issues
+
+    def calibration_verify_report(self):
+        people = self.people()
+        people_by_id = {person.get("employeeId"): person for person in people if person.get("employeeId")}
+        review_ids = {item.get("employeeId") for item in self.review_results() if item.get("employeeId")}
+        overrides = self.overrides()
+        changes = overrides.get("changes", [])
+
+        errors = []
+        warnings = []
+        checks = []
+
+        if not people:
+            errors.append("当前无人员数据，请先上传盘点台账。")
+
+        for change in changes:
+            employee_id = change.get("employeeId")
+            name = change.get("name") or employee_id or "未知"
+            if employee_id not in review_ids:
+                errors.append(f"校准记录「{name}」不在盘点台账中")
+                continue
+            person = people_by_id.get(employee_id)
+            if not person:
+                errors.append(f"校准记录「{name}」未能合并到人员列表")
+                continue
+            mismatch = self._override_matches_person(change, person)
+            if mismatch:
+                warnings.append(f"{person.get('name', name)}：存储记录与各入口展示不一致（{', '.join(mismatch)}）")
+
+        diff_count = sum(1 for person in people if self._has_calibration_difference(person))
+        saved_count = len(changes)
+        change_ids = {change.get("employeeId") for change in changes if change.get("employeeId")}
+        unsynced = sum(
+            1 for person in people
+            if self._has_calibration_difference(person) and person.get("employeeId") not in change_ids
+        )
+
+        checks.append(
+            {
+                "label": "校准记录",
+                "status": f"{saved_count} 条已保存",
+                "detail": f"{diff_count} 人在九宫格/干部/成长性预警入口显示有校准差异",
+                "level": "ok" if not errors else "warn",
+            }
+        )
+        if unsynced:
+            checks.append(
+                {
+                    "label": "入口同步",
+                    "status": f"{unsynced} 人待保存",
+                    "detail": "导入自带校准或现场编辑尚未写入保存记录，导出前请先保存调整",
+                    "level": "warn",
+                }
+            )
+        else:
+            checks.append(
+                {
+                    "label": "入口同步",
+                    "status": "已拉通",
+                    "detail": "九宫格、干部情况、成长性预警共用同一套校准数据",
+                    "level": "ok",
+                }
+            )
+
+        history_count = len(self.calibration_history().get("events", []))
+        checks.append(
+            {
+                "label": "校准历史",
+                "status": f"{history_count} 条",
+                "detail": "各入口保存的调整会写入统一历史记录",
+                "level": "ok" if history_count or saved_count == 0 else "info",
+            }
+        )
+
+        integrity = self.import_integrity_report(merged_people=people)
+        export_ready = not errors
+        return {
+            "checks": checks + (integrity.get("checks") or [])[:3],
+            "errors": errors,
+            "warnings": warnings,
+            "savedCount": saved_count,
+            "diffCount": diff_count,
+            "historyCount": history_count,
+            "exportReady": export_ready,
+            "updatedAt": overrides.get("updatedAt", ""),
+        }
+
+    def export_calibrated_excel(self, differences_only=False, skip_verify=False):
+        if not skip_verify:
+            verify = self.calibration_verify_report()
+            if verify.get("errors"):
+                raise ValueError("；".join(verify["errors"]))
+        template_path = self.data_dir / "盘点结果导入模板.xlsx"
+        if not template_path.exists():
+            raise FileNotFoundError("缺少盘点结果导入模板.xlsx。")
+        source_excel = self._latest_file_in([self.review_source_dir, self.legacy_review_source_dir], "*.xlsx")
+        workbook = load_workbook(template_path)
+        sheet = workbook[workbook.sheetnames[0]]
+        remove_columns = []
+        for column in range(1, sheet.max_column + 1):
+            header = str(sheet.cell(row=2, column=column).value or "").strip().lstrip("*")
+            if header == "校准原因":
+                remove_columns.append(column)
+        for column in reversed(remove_columns):
+            sheet.delete_cols(column, 1)
+        template_styles = [copy(sheet.cell(row=3, column=column)._style) for column in range(1, sheet.max_column + 1)]
+        template_height = sheet.row_dimensions[3].height
+        if sheet.max_row > 2:
+            sheet.delete_rows(3, sheet.max_row - 2)
 
         people = self.people()
         if differences_only:
             people = [person for person in people if self._has_calibration_difference(person)]
+        if not people:
+            raise ValueError("没有可导出的人员数据。")
 
         for row_index, person in enumerate(people, start=3):
-            original_grid = person.get("gridOriginal", person.get("meetingBaselineGrid"))
-            current_grid = person.get("gridCurrent", original_grid)
-            original_grid = int(original_grid) if original_grid not in (None, "") else None
-            current_grid = int(current_grid) if current_grid not in (None, "") else None
-            professional = (person.get("professionalAbility") or {}).get("detail", [])
-            growth = (person.get("growthMindset") or {}).get("detail", [])
-            leadership = (person.get("leadership") or {}).get("detail", [])
-            values_by_header = {
-                "*工号": export_employee_id(person),
-                "*姓名": person.get("name", ""),
-                "*校准后绩效": person.get("performanceCalibrated") or person.get("performanceOriginal", ""),
-                "*知识及技能": detail_value(professional, "知识及技能") or raw_value(person, "知识及技能"),
-                "*成就欲": detail_value(growth, "成就欲") or raw_value(person, "成就欲"),
-                "*韧性": detail_value(growth, "韧性") or raw_value(person, "韧性"),
-                "*谦逊好学": detail_value(growth, "谦逊好学") or raw_value(person, "谦逊好学"),
-                "*潜能综合得分": person.get("potentialScore", ""),
-                "*潜能等级": person.get("potentialBand", ""),
-                "*绩效等级": person.get("performanceBand", ""),
-                "*九宫格位置": GRID_LABELS.get(original_grid, str(original_grid)) if original_grid else "",
-                "*校准后九宫格位置": GRID_LABELS.get(current_grid, str(current_grid)) if person.get("hasCalibratedGrid") and current_grid else "",
-                "*校准后AI人才标签": person.get("aiAbilityCalibrated") or person.get("aiAbilityOriginal", ""),
-                "*校准后无成长预警": person.get("noGrowthWarningCalibrated") or person.get("noGrowthWarningOriginal", ""),
-                "*激励": person.get("incentives", ""),
-                "*发展建议": person.get("developmentAdvice", ""),
-                "*校准原因": person.get("adjustment", {}).get("reason", ""),
-            }
+            calibrated_values = self._build_export_calibrated_values(person)
             sheet.row_dimensions[row_index].height = template_height
             for column in range(1, sheet.max_column + 1):
                 header = str(sheet.cell(row=2, column=column).value or "").strip()
-                value = values_by_header.get(header, "") if header.startswith("*") else ""
+                plain_header = header.lstrip("*")
+                if header in calibrated_values:
+                    value = calibrated_values[header]
+                elif plain_header in calibrated_values:
+                    value = calibrated_values[plain_header]
+                else:
+                    value = self._export_raw_cell_value(person, header)
                 cell = sheet.cell(row=row_index, column=column, value=value)
                 if column <= len(template_styles):
                     cell._style = copy(template_styles[column - 1])
@@ -2249,6 +3064,9 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/overrides":
             self._send_json(self.store.overrides())
             return
+        if path == "/api/calibration/verify":
+            self._send_json(self.store.calibration_verify_report())
+            return
         if path == "/api/calibration-history":
             self._send_json(self.store.calibration_history())
             return
@@ -2402,6 +3220,40 @@ class Handler(SimpleHTTPRequestHandler):
                 temp_files.append((temp_path, filename))
             try:
                 self._send_json(self.store.import_annual_performance_excels(temp_files))
+            except Exception as error:
+                self._send_json({"error": str(error)}, status=400)
+            return
+        if path == "/api/import/cadre-360-excel":
+            files = self._read_multipart_files()
+            if not files:
+                self._send_json({"error": "请选择要导入的干部360评分 Excel 文件。"}, status=400)
+                return
+            temp_dir = self.store.data_dir / "uploads"
+            temp_dir.mkdir(parents=True, exist_ok=True)
+            temp_files = []
+            for filename, content in files:
+                temp_path = temp_dir / (Path(filename).name or "cadre_360.xlsx")
+                temp_path.write_bytes(content)
+                temp_files.append((temp_path, filename))
+            try:
+                self._send_json(self.store.import_cadre_360_excels(temp_files))
+            except Exception as error:
+                self._send_json({"error": str(error)}, status=400)
+            return
+        if path == "/api/import/no-growth-excel":
+            files = self._read_multipart_files()
+            if not files:
+                self._send_json({"error": "请选择要导入的无成长表 Excel 文件。"}, status=400)
+                return
+            temp_dir = self.store.data_dir / "uploads"
+            temp_dir.mkdir(parents=True, exist_ok=True)
+            temp_files = []
+            for filename, content in files:
+                temp_path = temp_dir / (Path(filename).name or "no_growth.xlsx")
+                temp_path.write_bytes(content)
+                temp_files.append((temp_path, filename))
+            try:
+                self._send_json(self.store.import_no_growth_excels(temp_files))
             except Exception as error:
                 self._send_json({"error": str(error)}, status=400)
             return

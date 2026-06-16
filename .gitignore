@@ -25,6 +25,9 @@ data/calibration_baseline.json
 data/calibration_overrides.json
 data/calibration_history.json
 data/talent_pools.json
+data/干部360评分/
+data/cadre_360_ratings.json
+data/无成长表/
 data/员工关系/
 data/25年度绩效/
 data/报告生成/generated_report.json
