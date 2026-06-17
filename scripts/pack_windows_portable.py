@@ -112,11 +112,11 @@ if errorlevel 1 (
   echo [step 4] Server OK.
 )
 
-start "" "http://127.0.0.1:%PORT%/index.html?v=20260617b"
+start "" "http://127.0.0.1:%PORT%/index.html?v=20260617d"
 echo.
 echo ========================================
 echo   Open in browser:
-echo   http://127.0.0.1:%PORT%/index.html?v=20260617b
+echo   http://127.0.0.1:%PORT%/index.html?v=20260617d
 echo ========================================
 echo.
 echo Keep THIS window open. Closing stops the app.
