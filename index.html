@@ -1362,6 +1362,56 @@
 
     .cadre-save-status strong { color: var(--orange); }
 
+    button.calibration-saved-pill {
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--caption);
+      font-weight: 800;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      line-height: 1.3;
+      transition: background .15s, border-color .15s, box-shadow .15s;
+    }
+
+    button.calibration-saved-pill:hover {
+      border-color: #f0c080;
+      background: #fffaf3;
+    }
+
+    button.calibration-saved-pill strong {
+      color: var(--orange);
+    }
+
+    button.calibration-saved-pill.calibrated-filter-active {
+      background: var(--orange-soft);
+      border-color: rgba(255, 117, 0, .55);
+      box-shadow: 0 0 0 2px rgba(255, 117, 0, .12);
+    }
+
+    button.calibration-saved-pill .cal-filter-tag {
+      color: #9a4300;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .cadre-title-row,
+    .growth-title-row,
+    .ai-talent-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cadre-title-row h1,
+    .growth-title-row h1,
+    .ai-talent-title-row h1 {
+      margin: 0;
+    }
+
     #cadreSaveBtn.dirty-pulse,
     #growthSaveBtn.dirty-pulse {
       animation: dirtyPulse 1.2s ease-in-out infinite;
@@ -1661,6 +1711,28 @@
 
     .ai-talent-card.danger::before { background: linear-gradient(180deg, #ef4444, #dc2626); }
 
+    .ai-talent-card.info {
+      border-color: rgba(96, 165, 250, .55);
+      background: linear-gradient(180deg, #eff6ff 0%, #fff 100%);
+    }
+
+    .ai-talent-card.info::before { background: linear-gradient(180deg, #3b82f6, #2563eb); }
+
+    .ai-talent-card.info.active { border-color: #2563eb; color: #2563eb; }
+
+    .ai-cat-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ai-cat-badge.warn { color: #92400e; background: rgba(251, 191, 36, .22); }
+    .ai-cat-badge.danger { color: #991b1b; background: rgba(248, 113, 113, .2); }
+    .ai-cat-badge.ok { color: #166534; background: rgba(34, 197, 94, .16); }
+    .ai-cat-badge.info { color: #1e40af; background: rgba(59, 130, 246, .16); }
+
     .ai-talent-card-label {
       font-size: 11px;
       font-weight: 800;
@@ -1679,6 +1751,7 @@
     .ai-talent-card.ok .ai-talent-card-pct { color: #15803d; }
     .ai-talent-card.warn .ai-talent-card-pct { color: #b45309; }
     .ai-talent-card.danger .ai-talent-card-pct { color: #dc2626; }
+    .ai-talent-card.info .ai-talent-card-pct { color: #1d4ed8; }
 
     .ai-talent-card-meta {
       font-size: 11px;
@@ -2038,6 +2111,28 @@
       font-weight: 700;
       line-height: 1.55;
       background: #fffdfb;
+    }
+
+    .growth-import-hint {
+      margin: 4px 0 0;
+    }
+
+    .growth-import-hint-link {
+      border: none;
+      background: none;
+      padding: 0;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #dc2626;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .growth-import-hint-link:hover {
+      color: #b91c1c;
     }
 
     .ai-empty-row td {
@@ -2643,6 +2738,142 @@
       color: var(--muted);
     }
 
+    .import-staged {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .import-staged:empty { display: none; }
+
+    .import-staged-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      padding: 4px 8px;
+      border: 1px solid #d7e3f2;
+      border-radius: 999px;
+      background: #eef5ff;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1e3a5f;
+    }
+
+    .import-staged-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+
+    .import-staged-chip button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .import-staged-chip button:hover { color: #dc2626; }
+
+    .import-action-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      flex-wrap: wrap;
+    }
+
+    .import-merge-btn {
+      font-size: 14px;
+      font-weight: 800;
+      padding: 9px 22px;
+    }
+
+    .import-action-bar .status-line { margin: 0; flex: 1; min-width: 200px; }
+
+    .import-action-meta {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .import-danger-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .import-danger-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1px solid #f0b4b4;
+      background: #fff5f5;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .import-danger-btn:hover { background: #fee2e2; }
+
+    .import-danger-btn.strong {
+      border-color: #dc2626;
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .import-danger-btn.strong:hover { background: #b91c1c; }
+
+    .import-danger-dialog .import-danger-modal-tip {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .import-danger-confirm {
+      background: #dc2626 !important;
+      border-color: #dc2626 !important;
+    }
+
+    .import-staged-summary {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .import-danger-note {
+      margin: 8px 0 0;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .import-inventory-del {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .import-inventory-del:hover { color: #dc2626; background: #fef2f2; }
+
     .import-integrity-shell {
       display: grid;
       gap: 10px;
@@ -2799,6 +3030,212 @@
       margin-bottom: 10px;
     }
 
+    .import-inventory-toolbar-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .import-list-shell {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .import-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+    }
+
+    .import-list-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .import-list-item:first-child {
+      border-top: none;
+    }
+
+    .import-list-num {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: var(--orange-soft);
+      color: #9a4300;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .import-list-main {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .import-list-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+      line-height: 1.35;
+    }
+
+    .import-list-title {
+      font-size: var(--text-sm);
+      color: var(--dark);
+    }
+
+    .import-list-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #f3f4f6;
+      color: var(--muted);
+    }
+
+    .import-list-tag.required {
+      background: #fff1e6;
+      color: #9a4300;
+    }
+
+    .import-list-hint {
+      font-size: var(--caption);
+      color: var(--muted);
+      font-weight: 600;
+      flex: 1 1 100%;
+    }
+
+    @media (min-width: 720px) {
+      .import-list-hint {
+        flex: 1 1 auto;
+      }
+    }
+
+    .import-list-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .import-list-pick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #f0c080;
+      background: #fff8f2;
+      color: #9a4300;
+      font-size: var(--caption);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .import-list-pick:hover,
+    .import-list-pick.dragover {
+      background: var(--orange-soft);
+      border-color: rgba(255, 117, 0, .65);
+    }
+
+    .import-list-pick input[type="file"] {
+      display: none;
+    }
+
+    .import-list-item .import-staged {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1 1 100%;
+    }
+
+    .import-project-shell {
+      display: grid;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+
+    .import-project-shell h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .import-update-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fff5f5, #fff);
+      border: 1px solid #fecaca;
+    }
+
+    .import-update-banner p {
+      margin: 0;
+      font-size: var(--caption);
+      color: #991b1b;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .import-update-data-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      background: #dc2626;
+      color: #fff;
+      font-size: var(--text-sm);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, .28);
+      white-space: nowrap;
+    }
+
+    .import-update-data-btn:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .import-update-data-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .import-inventory-refresh {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: var(--caption);
+      font-weight: 700;
+      color: var(--muted);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .import-inventory-refresh:hover:not(:disabled) {
+      color: #9a4300;
+      border-color: #f0c080;
+      background: #fffaf3;
+    }
+
+    .import-inventory-refresh:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .import-inventory-toolbar h2 {
       margin: 0;
       font-size: 16px;
@@ -2839,6 +3276,18 @@
       min-height: 280px;
       display: grid;
       align-content: start;
+    }
+
+    #importFileInventory {
+      max-height: min(420px, 50vh);
+      overflow: auto;
+    }
+
+    .import-inventory-footnote {
+      margin-top: 8px;
+      font-size: var(--caption);
+      color: var(--muted);
+      font-weight: 700;
     }
 
     .import-inventory-table td:first-child {
@@ -5035,6 +5484,18 @@
       flex-wrap: wrap;
     }
 
+    .calibration-sync-note {
+      margin: 6px 0 0;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: var(--caption);
+      font-weight: 700;
+      line-height: 1.45;
+      color: #9a4300;
+      background: rgba(255, 240, 227, .85);
+      border: 1px solid rgba(255, 117, 0, .22);
+    }
+
     .calibration-page .workbench-header-top .status-pill {
       margin-right: auto;
       margin-left: 4px;
@@ -5093,19 +5554,28 @@
       background: var(--red-soft);
     }
 
-    #saveBtn.primary {
+    #saveBtn.primary,
+    #cadreSaveBtn.primary,
+    #growthSaveBtn.primary,
+    #aiTalentSaveBtn.primary {
       background: var(--red);
       border-color: var(--red);
       color: #fff;
     }
 
-    #saveBtn.primary:hover {
+    #saveBtn.primary:hover,
+    #cadreSaveBtn.primary:hover,
+    #growthSaveBtn.primary:hover,
+    #aiTalentSaveBtn.primary:hover {
       background: #d93a0f;
       border-color: #d93a0f;
       color: #fff;
     }
 
-    #saveBtn.dirty-pulse {
+    #saveBtn.dirty-pulse,
+    #cadreSaveBtn.dirty-pulse,
+    #growthSaveBtn.dirty-pulse,
+    #aiTalentSaveBtn.dirty-pulse {
       box-shadow: 0 0 0 3px rgba(241, 84, 33, .28);
     }
 
@@ -5959,17 +6429,6 @@
       height: 9px;
     }
 
-    .distribution-panel.collapsed .distribution-body { display: none; }
-
-    .distribution-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      user-select: none;
-    }
-
     .calibration-page .axis-y div,
     .calibration-page .axis-x div {
       font-size: var(--heading-3);
@@ -6010,34 +6469,6 @@
     .calibration-page .workspace.profile-open {
       min-height: 0;
     }
-
-    .distribution-head h3 {
-      margin: 0;
-      font-size: var(--heading-3);
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .calibration-page .distribution-panel.collapsed {
-      padding: 4px 8px;
-    }
-
-    .calibration-page .distribution-panel.collapsed .distribution-head {
-      min-height: 0;
-    }
-
-    .distribution-toggle {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--orange);
-    }
-
-    .distribution-body { padding-top: 10px; overflow-x: auto; }
-
-    .distribution-body td.deviation-high { color: var(--move-warn); font-weight: 900; }
-    .distribution-body td.deviation-ok { color: var(--move-good); font-weight: 900; }
 
     .hidden-export-mode { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
@@ -6103,10 +6534,6 @@
 
       .calibration-page .summary-card {
         padding: 4px 6px;
-      }
-
-      .distribution-panel.collapsed {
-        margin-top: 0;
       }
     }
 
@@ -6218,7 +6645,8 @@
         <div class="nav-section">
           <div class="nav-section-label">年度情况</div>
           <div class="nav-section-items">
-            <button class="nav-item" data-page="2"><span class="nav-text">盘点报告</span></button>
+            <button class="nav-item" data-page="2"><span class="nav-text">报告展示</span></button>
+            <button class="nav-item" data-page="5"><span class="nav-text">报告生成</span></button>
           </div>
         </div>
         <div class="nav-section">
@@ -6237,100 +6665,84 @@
           </div>
         </div>
       </nav>
-      <button type="button" class="side-server-pill ok" id="sideServerPill" title="点击查看服务器状态与管理">服务已连接</button>
+      <button type="button" class="side-server-pill" id="sideServerPill" title="点击查看服务器状态与管理">检测服务…</button>
       <div class="side-foot">三七互娱人力资源行政中心</div>
     </aside>
 
     <main class="content">
-      <section class="report-page" id="page-2">
-        <div class="report-studio">
-          <header class="report-studio-head">
-            <div class="analysis-head" style="padding:0">
-              <div class="analysis-title">
-                <div class="mark">R</div>
-                <div>
-                  <h1>盘点报告</h1>
-                  <p>选择主题与模板，预览并生成报告；支持导入参考资料、章节跳转，以及 Word / PPT 导出。</p>
-                </div>
+      <section class="report-page report-display-page" id="page-2">
+        <div class="report-display">
+          <header class="import-head">
+            <div class="mark">R</div>
+            <div>
+              <h1>报告展示</h1>
+              <p>展示报告生成产出的最新报告内容，风格与当前 Web 页面保持一致。</p>
+            </div>
+          </header>
+          <article class="generated-report" id="generatedReport">
+            <div class="empty-report">暂无生成报告。请先到「报告生成」导入 skill 和分析材料后生成报告。</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="report-page analysis-page" id="page-5">
+        <div class="analysis-app">
+          <header class="analysis-head">
+            <div class="analysis-title">
+              <div class="mark">AI</div>
+              <div>
+                <h1>报告生成</h1>
+                <p>导入 skill 框架与其他分析材料，调用已配置的大模型生成报告内容，并同步展示到「报告展示」。</p>
               </div>
             </div>
-            <div class="report-panel report-quick-bar">
-              <strong style="color:var(--muted);font-size:var(--text-sm)">报告主题</strong>
-              <div id="reportThemeChips" class="report-studio-toolbar"></div>
-            </div>
-            <div class="report-panel report-quick-bar">
-              <strong style="color:var(--muted);font-size:var(--text-sm)">输出格式</strong>
-              <label class="report-format-option"><input type="checkbox" id="reportFormatWeb" checked> Web</label>
-              <label class="report-format-option"><input type="checkbox" id="reportFormatDocx"> Word</label>
-              <label class="report-format-option"><input type="checkbox" id="reportFormatPptx"> PPT</label>
-              <input id="reportFocusInput" class="query-input" style="flex:1;min-width:220px" placeholder="本次重点（可选，如：关注123区与无成长预警）">
-              <button type="button" id="reportPreviewBtn">预览结构</button>
-              <button type="button" class="primary" id="reportGenerateBtn">生成报告</button>
-              <button type="button" id="reportExportDocxBtn">导出 Word</button>
-              <button type="button" id="reportExportPptxBtn">导出 PPT</button>
-            </div>
-            <details class="ai-config-collapsible">
-              <summary>AI 模型配置</summary>
-              <form class="ai-config" id="aiConfigForm">
-                <div class="field">
-                  <label for="aiBaseUrl">Base URL</label>
-                  <input id="aiBaseUrl" placeholder="请输入模型服务地址">
-                </div>
-                <div class="field">
-                  <label for="aiApiPath">接口路径</label>
-                  <input id="aiApiPath" placeholder="/v1/chat/completions">
-                </div>
-                <div class="field">
-                  <label for="aiModel">模型</label>
-                  <input id="aiModel" placeholder="请输入模型名称">
-                </div>
-                <div class="field">
-                  <label for="aiApiKey">API Key</label>
-                  <input id="aiApiKey" type="password" placeholder="留空则不覆盖">
-                </div>
-                <button class="primary" type="submit">保存</button>
-              </form>
-            </details>
-            <div class="report-status-line" id="reportGenerateStatus"></div>
+            <form class="ai-config" id="aiConfigForm">
+              <div class="field">
+                <label for="aiBaseUrl">Base URL</label>
+                <input id="aiBaseUrl" placeholder="请输入模型服务地址">
+              </div>
+              <div class="field">
+                <label for="aiApiPath">接口路径</label>
+                <input id="aiApiPath" placeholder="/v1/chat/completions">
+              </div>
+              <div class="field">
+                <label for="aiModel">模型</label>
+                <input id="aiModel" placeholder="请输入模型名称">
+              </div>
+              <div class="field">
+                <label for="aiApiKey">API Key</label>
+                <input id="aiApiKey" type="password" placeholder="留空则不覆盖">
+              </div>
+              <button class="primary" type="submit">保存</button>
+            </form>
           </header>
-          <div class="report-studio-body">
-            <aside class="report-sidebar">
-              <section class="report-panel">
-                <h2>模板与偏好</h2>
-                <p class="report-panel-sub">最近使用会自动置顶</p>
-                <div class="report-template-list" id="reportTemplateList"></div>
-                <button type="button" id="reportSaveTemplateBtn" style="margin-top:10px">另存为我的模板</button>
-              </section>
-              <section class="report-panel">
-                <h2>个性化素材</h2>
-                <p class="report-panel-sub">可一次上传多个文件；生成时勾选本次使用的素材</p>
-                <div class="report-upload-zone">
-                  <input id="reportReferenceInput" type="file" multiple>
-                  <button type="button" id="reportReferenceUploadBtn">上传参考模板/资料</button>
-                  <input id="reportMaterialInput" type="file" multiple>
-                  <button type="button" id="reportMaterialUploadBtn">上传分析资料</button>
-                  <input id="skillFileInput" type="file" multiple>
-                  <button type="button" id="reportSkillUploadBtn">上传分析规则</button>
-                </div>
-                <div class="report-asset-checklist" id="reportAssetChecklist" style="margin-top:10px"></div>
-              </section>
-              <section class="report-panel">
-                <h2>章节目录</h2>
-                <p class="report-panel-sub">生成后可点击跳转</p>
-                <div class="report-toc" id="reportDisplayToc"></div>
-              </section>
+
+          <section class="report-builder">
+            <form class="import-card" id="skillImportForm">
+              <h2>导入 skill 框架</h2>
+              <p>上传用于报告生成的分析框架、输出结构、判断口径或提示词文件，支持文本、Markdown、JSON 等材料。</p>
+              <input id="skillFileInput" type="file" multiple>
+              <button class="primary" type="submit">导入 skill</button>
+              <div class="status-line" id="skillImportStatus"></div>
+            </form>
+            <form class="import-card" id="materialImportForm">
+              <h2>导入其他分析材料</h2>
+              <p>上传业务背景、组织说明、会议纪要、补充分析等材料。AI 会结合人才盘点结果与这些材料生成报告。</p>
+              <input id="materialFileInput" type="file" multiple>
+              <button class="primary" type="submit">导入材料</button>
+              <div class="status-line" id="materialImportStatus"></div>
+            </form>
+            <form class="import-card report-generate-card" id="reportGenerateForm">
+              <h2>生成报告</h2>
+              <p>使用当前已配置的大模型 Key，读取人才盘点结果、人才档案、校准数据、skill 和材料，生成可展示报告。</p>
+              <textarea id="reportInstructionInput" placeholder="可补充本次报告生成要求，例如：重点分析高潜人才分布、关键组织风险、校准后变化和培养建议。"></textarea>
+              <button class="primary" type="submit">生成并更新报告展示</button>
+              <div class="status-line" id="reportGenerateStatus"></div>
+            </form>
+            <aside class="import-card">
+              <h2>已导入内容</h2>
+              <div id="reportAssetList" class="asset-list"></div>
             </aside>
-            <main class="report-main-panel">
-              <section class="report-panel report-preview-shell">
-                <div class="report-preview-toolbar">
-                  <strong>报告预览</strong>
-                </div>
-                <article class="generated-report report-preview-content" id="generatedReport">
-                  <div class="empty-report">选择主题后点击「预览结构」，或直接「生成报告」。</div>
-                </article>
-              </section>
-            </main>
-          </div>
+          </section>
         </div>
       </section>
 
@@ -6342,31 +6754,20 @@
                 <div class="mark logo-mark"><img class="brand-logo" src="assets/brand/logo-cropped.png" alt="三七游戏"></div>
                 <h1>人才九宫格现场校准</h1>
               </div>
-              <span class="status-pill calibration-count" id="statusCalibrationCount">现场校准调整 <strong>0</strong> 项</span>
+              <button type="button" class="status-pill calibration-count calibration-saved-pill" id="statusCalibrationCount" data-cal-filter-page="3" title="点击筛选已校准人员">已保存 <strong>0</strong> 条校准记录</button>
               <div class="workbench-actions">
                 <div class="action-group primary-group">
                   <button class="primary" id="saveBtn">保存调整</button>
+                  <button type="button" class="calibration-undo-btn" id="undoBtn" disabled title="最多可撤回 3 步">撤回</button>
+                  <button type="button" class="danger calibration-reset-btn" id="resetAllBtn">重置全部调整</button>
                 </div>
                 <div class="action-group">
-                  <button id="resetSelectedBtn">撤回当前</button>
-                  <button id="exportBtn">导出校准后Excel</button>
+                  <button type="button" id="exportBtn">导出最终校准结果</button>
+                  <button type="button" id="exportDiffBtn">仅导出已校准结果</button>
                 </div>
-                <div class="more-menu-wrap">
-                  <button id="moreMenuBtn" type="button" aria-haspopup="true" aria-expanded="false">更多 ▾</button>
-                  <div class="more-menu" id="moreMenu" role="menu">
-                    <button type="button" id="reloadBtn" role="menuitem">重新加载</button>
-                    <button type="button" id="exportAllBtn" role="menuitem">导出全部</button>
-                    <button type="button" id="exportDiffBtn" role="menuitem">导出差异</button>
-                    <button type="button" id="exportHistoryBtn" role="menuitem">导出校准历史</button>
-                    <button type="button" class="danger" id="resetAllBtn" role="menuitem">重置全部调整</button>
-                  </div>
-                </div>
-                <select id="exportMode" class="hidden-export-mode" aria-hidden="true" tabindex="-1">
-                  <option value="all">导出全部</option>
-                  <option value="diff">导出差异</option>
-                </select>
               </div>
             </div>
+            <p class="calibration-sync-note">提示：当前页面所做校准均同步至所有入口（九宫格 / 干部分析 / 成长性预警 / AI人才分析），并沉淀到底层数据，无需在各页面重复操作。</p>
           </header>
 
           <section class="filters calibration-filters">
@@ -6478,16 +6879,6 @@
                   <div class="axis-title-x">潜能</div>
                 </div>
               </section>
-
-              <section class="table-card distribution-panel collapsed" id="distributionPanel">
-                <div class="table-head distribution-head" id="distributionToggle">
-                  <h3>分布对照 <span class="distribution-toggle" id="distributionToggleLabel">展开</span></h3>
-                  <span id="statusLine" class="status-line"></span>
-                </div>
-                <div class="distribution-body">
-                  <table id="distributionTable"></table>
-                </div>
-              </section>
             </main>
 
             <aside class="profile-drawer" id="profileDrawer">
@@ -6519,7 +6910,7 @@
             <div class="ai-config compact-config">
               <div class="field">
                 <label>模型来源</label>
-                <input value="使用「盘点报告」页中配置的 Base URL / Model / API Key" disabled>
+                <input value="使用「报告生成」页中配置的 Base URL / Model / API Key" disabled>
               </div>
             </div>
           </header>
@@ -6567,200 +6958,126 @@
           </header>
 
           <div class="import-studio-body">
-            <section class="report-panel import-checklist-shell">
-              <ol class="import-checklist">
-                <li class="import-checklist-item">
-                  <span class="import-checklist-num">1</span>
-                  <form class="import-checklist-body" data-import-panel="review" id="reviewImportForm">
-                    <div class="import-upload-head">
-                      <h2>盘点台账 Excel</h2>
-                      <button class="import-link-clear" type="button" data-clear-module="review" data-clear-label="清空盘点台账">清空本类</button>
+            <section class="report-panel import-list-shell">
+              <ol class="import-list">
+                <li class="import-list-item">
+                  <span class="import-list-num">1</span>
+                  <div class="import-list-main">
+                    <div class="import-list-head">
+                      <strong class="import-list-title">盘点台账 Excel</strong>
+                      <span class="import-list-tag required">必传</span>
+                      <span class="import-list-hint">多文件叠加；同一人以后上传为准</span>
                     </div>
-                    <p class="import-upload-desc">必传。可一次选多个文件；继续上传会在已有数据上叠加，同一人以后上传的为准。</p>
-                    <div class="import-checklist-row">
-                      <label class="import-drop-zone" data-drop-for="reviewExcelInput">
+                    <div class="import-list-actions">
+                      <label class="import-list-pick import-drop-zone" data-drop-for="reviewExcelInput">
                         <input id="reviewExcelInput" type="file" accept=".xlsx" multiple>
-                        <div class="import-drop-title">点击选择 Excel 文件</div>
-                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                        <div class="import-drop-name" id="reviewExcelInputName">尚未选择文件</div>
+                        选择文件
                       </label>
-                      <div class="import-upload-actions">
-                        <button class="primary" type="submit">上传并合并</button>
-                      </div>
+                      <div class="import-staged" id="reviewStaged"></div>
                     </div>
-                    <div class="status-line" id="reviewImportStatus"></div>
-                  </form>
+                  </div>
                 </li>
-
-                <li class="import-checklist-item">
-                  <span class="import-checklist-num">2</span>
-                  <form class="import-checklist-body" data-import-panel="employee" id="employeeRosterImportForm">
-                    <div class="import-upload-head">
-                      <h2>全部人员 Excel</h2>
-                      <button class="import-link-clear" type="button" data-clear-module="employee" data-clear-label="清空人员关系">清空本类</button>
+                <li class="import-list-item">
+                  <span class="import-list-num">2</span>
+                  <div class="import-list-main">
+                    <div class="import-list-head">
+                      <strong class="import-list-title">全部人员 Excel</strong>
+                      <span class="import-list-tag">选传</span>
+                      <span class="import-list-hint">万象人员表，补充工号 / 直线经理 / 职务</span>
                     </div>
-                    <p class="import-upload-desc">选传。万象人员导出表，补充直线经理、职务等；可分批上传合并。</p>
-                    <div class="import-checklist-row">
-                      <label class="import-drop-zone" data-drop-for="employeeRosterExcelInput">
+                    <div class="import-list-actions">
+                      <label class="import-list-pick import-drop-zone" data-drop-for="employeeRosterExcelInput">
                         <input id="employeeRosterExcelInput" type="file" accept=".xlsx" multiple>
-                        <div class="import-drop-title">点击选择 Excel 文件</div>
-                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                        <div class="import-drop-name" id="employeeRosterExcelInputName">尚未选择文件</div>
+                        选择文件
                       </label>
-                      <div class="import-upload-actions">
-                        <button class="primary" type="submit">上传并合并</button>
-                      </div>
+                      <div class="import-staged" id="employeeStaged"></div>
                     </div>
-                    <div class="status-line" id="employeeRosterImportStatus"></div>
-                  </form>
+                  </div>
                 </li>
-
-                <li class="import-checklist-item">
-                  <span class="import-checklist-num">3</span>
-                  <form class="import-checklist-body" data-import-panel="profiles" id="profileImportForm">
-                    <div class="import-upload-head">
-                      <h2>25年度绩效 Excel</h2>
-                      <button class="import-link-clear" type="button" data-clear-module="profiles" data-clear-label="清空25年度绩效">清空本类</button>
+                <li class="import-list-item">
+                  <span class="import-list-num">3</span>
+                  <div class="import-list-main">
+                    <div class="import-list-head">
+                      <strong class="import-list-title">25年度绩效 Excel</strong>
+                      <span class="import-list-tag">选传</span>
+                      <span class="import-list-hint">按姓名关联年度总评语</span>
                     </div>
-                    <p class="import-upload-desc">选传。按姓名关联总评语；后上传的同一人数据会覆盖先前记录。</p>
-                    <div class="import-checklist-row">
-                      <label class="import-drop-zone" data-drop-for="profileJsonInput">
+                    <div class="import-list-actions">
+                      <label class="import-list-pick import-drop-zone" data-drop-for="profileJsonInput">
                         <input id="profileJsonInput" type="file" accept=".xlsx" multiple>
-                        <div class="import-drop-title">点击选择 Excel 文件</div>
-                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                        <div class="import-drop-name" id="profileJsonInputName">尚未选择文件</div>
+                        选择文件
                       </label>
-                      <div class="import-upload-actions">
-                        <button class="primary" type="submit">上传并合并</button>
-                      </div>
+                      <div class="import-staged" id="profilesStaged"></div>
                     </div>
-                    <div class="status-line" id="profileImportStatus"></div>
-                  </form>
+                  </div>
                 </li>
-
-                <li class="import-checklist-item">
-                  <span class="import-checklist-num">4</span>
-                  <form class="import-checklist-body" data-import-panel="cadre360" id="cadre360ImportForm">
-                    <div class="import-upload-head">
-                      <h2>干部360评分 Excel</h2>
-                      <button class="import-link-clear" type="button" data-clear-module="cadre360" data-clear-label="清空干部360评分">清空本类</button>
+                <li class="import-list-item">
+                  <span class="import-list-num">4</span>
+                  <div class="import-list-main">
+                    <div class="import-list-head">
+                      <strong class="import-list-title">干部360评分 Excel</strong>
+                      <span class="import-list-tag">选传</span>
+                      <span class="import-list-hint">含姓名及上级 / 下级 / 同事评分</span>
                     </div>
-                    <p class="import-upload-desc">选传。表内需含姓名及上级/下级/同事评分列；可分批上传合并，按工号或姓名关联干部分析。</p>
-                    <div class="import-checklist-row">
-                      <label class="import-drop-zone" data-drop-for="cadre360ExcelInput">
+                    <div class="import-list-actions">
+                      <label class="import-list-pick import-drop-zone" data-drop-for="cadre360ExcelInput">
                         <input id="cadre360ExcelInput" type="file" accept=".xlsx" multiple>
-                        <div class="import-drop-title">点击选择 Excel 文件</div>
-                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                        <div class="import-drop-name" id="cadre360ExcelInputName">尚未选择文件</div>
+                        选择文件
                       </label>
-                      <div class="import-upload-actions">
-                        <button class="primary" type="submit">上传并合并</button>
-                      </div>
+                      <div class="import-staged" id="cadre360Staged"></div>
                     </div>
-                    <div class="status-line" id="cadre360ImportStatus"></div>
-                  </form>
+                  </div>
                 </li>
-
-                <li class="import-checklist-item">
-                  <span class="import-checklist-num">5</span>
-                  <form class="import-checklist-body" data-import-panel="noGrowth" id="noGrowthImportForm">
-                    <div class="import-upload-head">
-                      <h2>无成长预警表 Excel</h2>
-                      <button class="import-link-clear" type="button" data-clear-module="noGrowth" data-clear-label="清空无成长表">清空本类</button>
+                <li class="import-list-item">
+                  <span class="import-list-num">5</span>
+                  <div class="import-list-main">
+                    <div class="import-list-head">
+                      <strong class="import-list-title">无成长预警表 Excel</strong>
+                      <span class="import-list-tag">选传</span>
+                      <span class="import-list-hint">使用无成长预警导入模板，按姓名+工号匹配</span>
                     </div>
-                    <p class="import-upload-desc">选传。使用「无成长预警导入模板」，含晋升/人才盘点/绩效/进取/360/红线/无成长/AI 各维度『是否预警』与最终『综合预警』。导入后按姓名+工号匹配，成长性预警以本表结论为准。</p>
-                    <div class="import-checklist-row">
-                      <label class="import-drop-zone" data-drop-for="noGrowthExcelInput">
+                    <div class="import-list-actions">
+                      <label class="import-list-pick import-drop-zone" data-drop-for="noGrowthExcelInput">
                         <input id="noGrowthExcelInput" type="file" accept=".xlsx" multiple>
-                        <div class="import-drop-title">点击选择 Excel 文件</div>
-                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                        <div class="import-drop-name" id="noGrowthExcelInputName">尚未选择文件</div>
+                        选择文件
                       </label>
-                      <div class="import-upload-actions">
-                        <button class="primary" type="submit">上传并合并</button>
-                      </div>
+                      <div class="import-staged" id="noGrowthStaged"></div>
                     </div>
-                    <div class="status-line" id="noGrowthImportStatus"></div>
-                  </form>
-                </li>
-              </ol>
-
-              <div class="import-checklist-divider">更多设置（基准补录 / 人才池 / 高级）</div>
-
-              <ol class="import-checklist">
-                <li class="import-checklist-item">
-                  <span class="import-checklist-num">6</span>
-                  <form class="import-checklist-body" id="baselineImportForm">
-                    <div class="import-upload-head">
-                      <h2>补录初始基准</h2>
-                      <button class="import-link-clear" type="button" data-clear-module="baseline" data-clear-label="清空初始基准">清空基准</button>
-                    </div>
-                    <p class="import-upload-desc">校准中途使用：上传最早台账，仅建立对比基准，不覆盖当前盘点。</p>
-                    <div class="import-checklist-row">
-                      <label class="import-drop-zone" data-drop-for="baselineExcelInput">
-                        <input id="baselineExcelInput" type="file" accept=".xlsx" multiple>
-                        <div class="import-drop-title">点击选择 Excel 文件</div>
-                        <div class="import-drop-hint">支持 .xlsx，可多选</div>
-                        <div class="import-drop-name" id="baselineExcelInputName">尚未选择文件</div>
-                      </label>
-                      <div class="import-upload-actions">
-                        <button type="submit">补录基准</button>
-                      </div>
-                    </div>
-                    <div class="status-line" id="baselineImportStatus"></div>
-                  </form>
-                </li>
-
-                <li class="import-checklist-item import-checklist-block">
-                  <span class="import-checklist-num">7</span>
-                  <div class="import-checklist-body talent-pool-card">
-                    <div class="import-upload-head">
-                      <h2>人才池配置</h2>
-                      <button class="import-link-clear" type="button" data-clear-module="talentPools" data-clear-label="清空人才池">清空人才池</button>
-                    </div>
-                    <p class="import-upload-desc">新建人才池，英文分号分隔人名；保存后可在九宫格按人才池筛选。</p>
-                    <div class="pool-builder">
-                      <div class="field">
-                        <label for="talentPoolNameInput">人才池名称</label>
-                        <input id="talentPoolNameInput" placeholder="例如：核心策划">
-                      </div>
-                      <div class="field">
-                        <label for="talentPoolMembersInput">人员名单</label>
-                        <textarea id="talentPoolMembersInput" placeholder="可直接从 Excel 复制粘贴，一人一行；也支持 张三;李四;王五"></textarea>
-                      </div>
-                      <div class="pool-builder-actions">
-                        <button class="primary" id="saveTalentPoolBtn" type="button">保存人才池</button>
-                        <button id="cancelTalentPoolEditBtn" type="button">取消编辑</button>
-                      </div>
-                    </div>
-                    <div class="pool-list" id="talentPoolList"></div>
-                    <div class="status-line" id="talentPoolStatus"></div>
                   </div>
                 </li>
-
-                <li class="import-checklist-item import-checklist-block">
-                  <span class="import-checklist-num">8</span>
-                  <div class="import-checklist-body">
-                    <div class="import-upload-head">
-                      <h2>高级</h2>
+                <li class="import-list-item">
+                  <span class="import-list-num">6</span>
+                  <div class="import-list-main">
+                    <div class="import-list-head">
+                      <strong class="import-list-title">人才池 Excel</strong>
+                      <span class="import-list-tag">选传</span>
+                      <span class="import-list-hint">表内需含列「人才池名称」「姓名」，一行一人；可多文件叠加</span>
                     </div>
-                    <p class="import-upload-desc">清空后将删除本机已保存的校准调整，一般仅在重新开始校准时使用。</p>
-                    <button class="import-link-clear danger" type="button" data-clear-module="calibration" data-clear-label="清空校准调整">清空全部校准调整</button>
-                    <div class="status-line" id="importAdvancedStatus"></div>
+                    <div class="import-list-actions">
+                      <label class="import-list-pick import-drop-zone" data-drop-for="talentPoolExcelInput">
+                        <input id="talentPoolExcelInput" type="file" accept=".xlsx" multiple>
+                        选择文件
+                      </label>
+                      <div class="import-staged" id="talentPoolStaged"></div>
+                    </div>
                   </div>
                 </li>
               </ol>
-            </section>
 
-            <section class="report-panel import-integrity-shell">
-              <h2>数据整合复查</h2>
-              <p class="import-integrity-desc">上传后自动核对盘点人数、人员表/绩效/360 关联及重名情况；映射到九宫格与各分析页前请确认下列项。</p>
-              <div id="importIntegrityBody">
-                <div class="empty-report">加载复查结果…</div>
+              <div class="import-action-bar">
+                <button class="primary import-merge-btn" type="button" id="importMergeBtn" disabled>上传并合并</button>
+                <div class="import-action-meta">
+                  <span class="status-line" id="importActionStatus">为 1–6 项选好附件后点击「上传并合并」；合并后请在下方点红色「更新数据」同步九宫格与各分析入口。</span>
+                  <div class="import-staged-summary" id="importStagedSummary"></div>
+                </div>
               </div>
             </section>
 
             <section class="report-panel import-inventory-shell">
+              <div class="import-update-banner">
+                <p>上传后若文件列表、九宫格或各分析入口数据未同步，请点击右侧按钮重新合并并刷新全系统数据。</p>
+                <button type="button" class="import-update-data-btn" id="importInventoryRefreshBtn">更新数据</button>
+              </div>
               <div class="import-inventory-toolbar">
                 <h2>已上传记录</h2>
                 <div class="import-inventory-filters" id="importInventoryFilters">
@@ -6769,12 +7086,26 @@
                   <button type="button" class="import-inventory-filter" data-filter="employee">全部人员</button>
                   <button type="button" class="import-inventory-filter" data-filter="profiles">25年度绩效</button>
                   <button type="button" class="import-inventory-filter" data-filter="cadre360">干部360评分</button>
+                  <button type="button" class="import-inventory-filter" data-filter="noGrowth">无成长表</button>
+                  <button type="button" class="import-inventory-filter" data-filter="talentPool">人才池</button>
                 </div>
               </div>
               <div class="import-inventory-summary" id="importInventorySummary"></div>
               <div id="importFileInventory">
-                <div class="empty-report">暂无上传记录。在上方对应行上传 Excel 后，这里会显示文件名，避免重复上传。</div>
+                <div class="empty-report">暂无上传记录。上传后点上方红色「更新数据」刷新列表。</div>
               </div>
+            </section>
+
+            <section class="report-panel import-project-shell">
+              <h2>项目操作</h2>
+              <p class="import-upload-desc">谨慎操作。执行前请先在「九宫格校准」保存并导出本地文档，避免丢失重要调整。</p>
+              <div class="import-danger-actions">
+                <button class="import-danger-btn" type="button" id="resetAllCalibrationBtn">重置所有调整</button>
+                <button class="import-danger-btn strong" type="button" id="clearAllDataBtn">清除全部数据</button>
+                <button class="import-link-clear danger" type="button" data-clear-module="talentPools" data-clear-label="清空人才池">清空人才池</button>
+              </div>
+              <p class="import-danger-note">「重置所有调整」仅清空校准记录；「清除全部数据」删除所有导入与校准，用于重新开始。</p>
+              <div class="status-line" id="importAdvancedStatus"></div>
             </section>
           </div>
         </div>
@@ -6830,16 +7161,22 @@
             <div class="cadre-head-main">
               <div class="mark logo-mark"><img class="brand-logo" src="assets/brand/logo-cropped.png" alt="三七游戏"></div>
               <div>
-                <h1>干部分析</h1>
-                <p>干部情况汇总表：支持现场校准九宫格、绩效、AI标签、无成长预警、激励与发展建议，并与九宫格校准双向同步。</p>
+                <div class="cadre-title-row">
+                  <h1>干部分析</h1>
+                  <button type="button" class="cadre-save-status calibration-saved-pill" id="cadreSaveStatus" data-cal-filter-page="7" title="点击筛选已校准人员">已保存 <strong>0</strong> 条校准记录</button>
+                </div>
               </div>
             </div>
-            <div class="cadre-head-actions">
-              <span class="cadre-save-status" id="cadreSaveStatus">未保存调整 0 项</span>
-              <button class="primary" id="cadreSaveBtn" type="button">保存校准</button>
+            <div class="cadre-head-actions workbench-actions">
+              <div class="action-group primary-group">
+                <button class="primary" id="cadreSaveBtn" type="button">保存调整</button>
+                <button type="button" class="calibration-undo-btn" id="cadreUndoBtn" disabled title="最多可撤回 3 步">撤回</button>
+                <button type="button" class="danger calibration-reset-btn" id="cadreResetAllBtn">重置全部调整</button>
+              </div>
               <span class="cadre-locked-tag">群体锁定：干部</span>
             </div>
           </header>
+          <p class="calibration-sync-note">提示：当前页面所做校准均同步至所有入口（九宫格 / 干部分析 / 成长性预警 / AI人才分析），并沉淀到底层数据，无需在各页面重复操作。</p>
 
           <section class="cadre-filters">
             <div class="cadre-filter-layout">
@@ -6924,15 +7261,22 @@
             <div class="growth-head-main">
               <div class="mark logo-mark"><img class="brand-logo" src="assets/brand/logo-cropped.png" alt="三七游戏"></div>
               <div>
-                <h1>成长性预警</h1>
-                <p>无成长预警人员名单：重点关注项可现场校准，与九宫格校准双向同步；预警内容按达成指标解读。</p>
+                <div class="growth-title-row">
+                  <h1>成长性预警</h1>
+                  <button type="button" class="cadre-save-status calibration-saved-pill" id="growthSaveStatus" data-cal-filter-page="8" title="点击筛选已校准人员">已保存 <strong>0</strong> 条校准记录</button>
+                </div>
+                <p class="growth-import-hint"><button type="button" class="growth-import-hint-link" data-jump-page="6">为更细化人员无成长预警情况，请于【数据导入】中上传文档《盘点-人才盘点无成长预警导入模板.xlsx》</button></p>
               </div>
             </div>
-            <div class="growth-head-actions">
-              <span class="cadre-save-status" id="growthSaveStatus">未保存调整 0 项</span>
-              <button class="primary" id="growthSaveBtn" type="button">保存校准</button>
+            <div class="growth-head-actions workbench-actions">
+              <div class="action-group primary-group">
+                <button class="primary" id="growthSaveBtn" type="button">保存调整</button>
+                <button type="button" class="calibration-undo-btn" id="growthUndoBtn" disabled title="最多可撤回 3 步">撤回</button>
+                <button type="button" class="danger calibration-reset-btn" id="growthResetAllBtn">重置全部调整</button>
+              </div>
             </div>
           </header>
+          <p class="calibration-sync-note">提示：当前页面所做校准均同步至所有入口（九宫格 / 干部分析 / 成长性预警 / AI人才分析），并沉淀到底层数据，无需在各页面重复操作。</p>
 
           <section class="growth-filters">
             <div class="growth-filter-layout">
@@ -7052,16 +7396,22 @@
             <div class="ai-talent-head-main">
               <div class="mark logo-mark"><img class="brand-logo" src="assets/brand/logo-cropped.png" alt="三七游戏"></div>
               <div>
-                <h1>AI人才分析</h1>
-                <p>按 AI 人才标签分布查看占比与干预建议；AI无成长者按「AI思维 ≤ L2 或 AI应用 ≤ L2」识别，并列出紧急干预清单。</p>
+                <div class="ai-talent-title-row">
+                  <h1>AI人才分析</h1>
+                  <button type="button" class="ai-talent-save-status calibration-saved-pill" id="aiTalentSaveStatus" data-cal-filter-page="9" title="点击筛选已校准人员">已保存 <strong>0</strong> 条校准记录</button>
+                </div>
               </div>
             </div>
-            <div class="ai-talent-head-actions">
-              <span class="ai-talent-save-status" id="aiTalentSaveStatus">干预建议已同步</span>
-              <button class="primary" id="aiTalentSaveBtn" type="button">保存干预建议</button>
+            <div class="ai-talent-head-actions workbench-actions">
+              <div class="action-group primary-group">
+                <button class="primary" id="aiTalentSaveBtn" type="button">保存调整</button>
+                <button type="button" class="calibration-undo-btn" id="aiTalentUndoBtn" disabled title="最多可撤回 3 步">撤回</button>
+                <button type="button" class="danger calibration-reset-btn" id="aiTalentResetAllBtn">重置全部调整</button>
+              </div>
               <div class="ai-talent-meta" id="aiTalentMeta">已纳入分析 <strong>0</strong> 人</div>
             </div>
           </header>
+          <p class="calibration-sync-note">提示：当前页面所做校准均同步至所有入口（九宫格 / 干部分析 / 成长性预警 / AI人才分析），并沉淀到底层数据，无需在各页面重复操作。</p>
 
           <section class="ai-talent-filters">
             <div class="growth-filter-layout">
@@ -7077,8 +7427,6 @@
 
             <section class="ai-talent-sheet">
               <h2 class="ai-talent-sheet-title" id="aiNoGrowthListTitle">AI无成长者 紧急干预清单</h2>
-              <p class="ai-rule-note">识别规则：AI思维 ≤ L2 或 AI应用 ≤ L2。干预建议与备注列可逐人编辑，点击「保存干预建议」一并保存。</p>
-              <p class="ai-talent-scroll-hint">清单可在此区域内下拉浏览</p>
               <div class="ai-talent-table-wrap ai-talent-table-scroll">
                 <table class="ai-talent-table" id="aiNoGrowthListTable">
                   <thead>
@@ -7088,7 +7436,9 @@
                       <th>九宫格</th>
                       <th>AI思维</th>
                       <th>AI应用</th>
-                      <th>干预建议</th>
+                      <th>原AI人才标签</th>
+                      <th>校准后AI人才标签</th>
+                      <th>校准原因</th>
                       <th>备注</th>
                     </tr>
                   </thead>
@@ -7115,6 +7465,18 @@
       <div class="cadre-reason-actions">
         <button type="button" id="cadreReasonCancel">取消</button>
         <button class="primary" type="button" id="cadreReasonConfirm">确认校准</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cadre-reason-modal hidden" id="importDangerModal" aria-hidden="true">
+    <div class="cadre-reason-dialog import-danger-dialog" role="dialog" aria-labelledby="importDangerModalTitle">
+      <h3 id="importDangerModalTitle">确认操作</h3>
+      <p id="importDangerModalDesc"></p>
+      <div class="import-danger-modal-tip">重要提示：如有重要校准调整，请先到「九宫格校准」点击<strong>保存校准</strong>，并通过<strong>导出</strong>保存为本地文档后再继续。</div>
+      <div class="cadre-reason-actions">
+        <button type="button" id="importDangerCancel">取消</button>
+        <button class="primary import-danger-confirm" type="button" id="importDangerConfirm">确认</button>
       </div>
     </div>
   </div>
@@ -7150,6 +7512,8 @@
     const DEFAULT_SIDEBAR_SUBTITLE = "";
     let appSettingsCache = {};
     let aiTalentSettings = { categorySuggestions: {}, personSuggestions: {}, personNotes: {} };
+    let undoStack = [];
+    let undoApplying = false;
     let aiTalentDirty = false;
     let aiTalentCategoryFocus = null;
     let aiTalentFilterShellReady = false;
@@ -7164,15 +7528,9 @@
     let dirty = false;
     let currentPage = "3";
     let aiChatHistory = [];
-    let reportConfig = { themes: [], templates: [], preferences: {}, assets: {} };
-    let reportSelectedTheme = "overview";
-    let reportSelectedTemplateId = "standard-v1";
-    let reportSelectedAssets = new Set();
-    let reportLatestPayload = null;
     let querySelectedId = null;
     let talentPools = [];
     let editingTalentPoolName = "";
-    let distributionExpanded = false;
     let lastSavedAt = "";
     const filters = {
       group: new Set(),
@@ -7228,6 +7586,7 @@
       aiAbility: new Set(),
       growthFlag: new Set()
     };
+    const calibratedOnlyFilter = { "3": false, "7": false, "8": false, "9": false };
     const cadreLeadershipLowThreshold = 3.5;
     const cadreQualityLowThreshold = 3.5;
 
@@ -7353,8 +7712,9 @@
         content.scrollLeft = 0;
       }
       currentPage = String(page);
-      if (String(page) === "2") loadReportStudio().catch(() => {});
-      if (String(page) === "6") loadImportInventory().catch(() => {});
+      if (String(page) === "2") loadGeneratedReport().catch(() => {});
+      if (String(page) === "5") loadReportAssets().catch(() => {});
+      if (String(page) === "6") refreshImportData(false).catch(() => loadImportInventory().catch(() => {}));
     }
 
     function plainEditableText(id) {
@@ -7397,14 +7757,126 @@
     function updateAiTalentSaveStatus(message) {
       const status = $("aiTalentSaveStatus");
       if (!status) return;
-      status.textContent = message || (aiTalentDirty ? "干预建议未保存" : "干预建议已同步");
-      status.classList.toggle("dirty", aiTalentDirty);
-      $("aiTalentSaveBtn")?.classList.toggle("dirty-pulse", aiTalentDirty);
+      const unsaved = pendingChangeCount();
+      const saved = calibrationSyncData?.savedCount ?? 0;
+      const pending = hasUnsavedCalibrationWork();
+      status.innerHTML = message || (pending
+        ? `未保存 <strong>${unsaved}</strong> 项（与各入口共用校准数据）`
+        : `已保存 <strong>${saved}</strong> 条校准记录`);
+      status.classList.toggle("dirty", pending);
+      $("aiTalentSaveBtn")?.classList.toggle("dirty-pulse", pending);
+      syncCalibrationSavedPillStates();
     }
 
     function markAiTalentDirty() {
+      pushUndoSnapshot();
       aiTalentDirty = true;
-      updateAiTalentSaveStatus();
+      updateAllCalibrationSaveStatus();
+    }
+
+    function clonePersonCalibrationFields(person) {
+      return {
+        employeeId: person.employeeId,
+        gridCurrent: person.gridCurrent,
+        hasCalibratedGrid: person.hasCalibratedGrid,
+        aiAbilityCalibrated: person.aiAbilityCalibrated,
+        performanceCalibrated: person.performanceCalibrated,
+        incentives: person.incentives,
+        developmentAdvice: person.developmentAdvice,
+        growthWarningManuallyCalibrated: person.growthWarningManuallyCalibrated,
+        noGrowthWarningCalibrated: person.noGrowthWarningCalibrated,
+        noGrowthWarning: person.noGrowthWarning,
+        adjustment: JSON.parse(JSON.stringify(person.adjustment || {})),
+      };
+    }
+
+    function cloneCalibrationUndoState() {
+      return {
+        people: people.map(clonePersonCalibrationFields),
+        aiTalentSettings: JSON.parse(JSON.stringify(aiTalentSettings)),
+      };
+    }
+
+    function pushUndoSnapshot() {
+      if (undoApplying) return;
+      undoStack.push(cloneCalibrationUndoState());
+      if (undoStack.length > 3) undoStack.shift();
+      updateUndoButton();
+    }
+
+    function applyCalibrationUndoState(snapshot) {
+      undoApplying = true;
+      const byId = new Map(snapshot.people.map(item => [item.employeeId, item]));
+      people.forEach(person => {
+        const saved = byId.get(person.employeeId);
+        if (!saved) return;
+        Object.assign(person, saved);
+        syncPersonGrowthWarningState(person);
+        if (person.adjustment) syncCadreReasonField(person);
+      });
+      aiTalentSettings = JSON.parse(JSON.stringify(snapshot.aiTalentSettings || {}));
+      aiTalentDirty = true;
+      dirty = true;
+      undoApplying = false;
+      syncAllCalibrationViews();
+    }
+
+    function undoLastCalibrationStep() {
+      if (!undoStack.length) return;
+      applyCalibrationUndoState(undoStack.pop());
+      updateUndoButton();
+    }
+
+    function clearUndoStack() {
+      undoStack = [];
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      const count = undoStack.length;
+      document.querySelectorAll(".calibration-undo-btn").forEach(btn => {
+        btn.disabled = count === 0;
+        btn.textContent = count ? `撤回 (${count})` : "撤回";
+        btn.title = count ? `撤回上一步（还可撤回 ${count} 步，最多 3 步）` : "暂无可撤回操作";
+      });
+    }
+
+    function hasUnsavedCalibrationWork() {
+      return dirty || aiTalentDirty;
+    }
+
+    function pendingChangeCount() {
+      if (!hasUnsavedCalibrationWork()) return 0;
+      return Math.max(1, undoStack.length);
+    }
+
+    async function saveAllCalibrationWork() {
+      if (!hasUnsavedCalibrationWork()) return;
+      if (aiTalentDirty) await saveAiTalentSettings();
+      if (dirty) await saveOverrides();
+    }
+
+    async function ensureCalibrationPersistedBeforeLeave() {
+      if (!hasUnsavedCalibrationWork()) return true;
+      const count = pendingChangeCount();
+      const proceed = window.confirm(
+        `当前有未保存的校准调整（约 ${count} 项）。\n九宫格、干部分析、成长性预警、AI人才分析数据互通，离开后将自动保存。\n\n确定：离开并自动保存\n取消：留在当前页继续编辑`
+      );
+      if (!proceed) return false;
+      try {
+        await saveAllCalibrationWork();
+        return true;
+      } catch (error) {
+        const msg = `自动保存失败：${error.message}`;
+        updateWorkbenchStatus(msg);
+        updateCadreSaveStatus(msg);
+        updateAiTalentSaveStatus(msg);
+        return false;
+      }
+    }
+
+    async function saveAiTalentAll() {
+      await saveAllCalibrationWork();
     }
 
     async function saveAiTalentSettings() {
@@ -7448,44 +7920,16 @@
       applyAppSettings(payload);
     }
 
-    async function requestLeaveCalibrationPage(targetPage) {
-      const onCalibrationPage = currentPage === "3" || currentPage === "7" || currentPage === "8";
-      const toCalibrationPage = String(targetPage) === "3" || String(targetPage) === "7" || String(targetPage) === "8";
-      if (!dirty || !onCalibrationPage || (onCalibrationPage && toCalibrationPage)) {
-        return true;
-      }
-      const shouldSave = window.confirm("当前校准有未保存编辑。是否保存后再离开？\n\n确定：保存当前编辑\n取消：放弃未保存编辑，恢复到上次保存内容");
-      if (shouldSave) {
-        await saveOverrides();
-        return true;
-      }
-      await loadPeople();
-      dirty = false;
-      return true;
-    }
-
-    async function requestLeaveAiTalentPage(targetPage) {
-      if (currentPage !== "9" || String(targetPage) === "9" || !aiTalentDirty) return true;
-      const shouldSave = window.confirm("AI人才分析的干预建议尚未保存。是否保存后再离开？\n\n确定：保存干预建议\n取消：放弃未保存编辑");
-      if (shouldSave) {
-        await saveAiTalentSettings();
-        return true;
-      }
-      await loadAppSettings();
-      if (currentPage === "9") renderAiTalentAnalysis();
-      return true;
-    }
-
     async function goToPage(page) {
+      if (String(page) === currentPage) return;
       try {
-        if (await requestLeaveCalibrationPage(page) && await requestLeaveAiTalentPage(page)) {
-          switchPage(page);
-          if (String(page) === "7") renderCadreAnalysis();
-          else if (String(page) === "8") renderGrowthWarningPage();
-          else if (String(page) === "9") renderAiTalentAnalysis();
-          else if (String(page) === "10") checkServerStatus(true).catch(() => {});
-          else if (String(page) === "3") render();
-        }
+        if (!(await ensureCalibrationPersistedBeforeLeave())) return;
+        switchPage(page);
+        if (String(page) === "7") renderCadreAnalysis();
+        else if (String(page) === "8") renderGrowthWarningPage();
+        else if (String(page) === "9") renderAiTalentAnalysis();
+        else if (String(page) === "10") checkServerStatus(true).catch(() => {});
+        else if (String(page) === "3") render();
       } catch (error) {
         updateStatus(`离开页面失败：${error.message}`);
       }
@@ -7632,6 +8076,7 @@
       const keyword = ($("cadreSearchInput")?.value || "").trim().toLowerCase();
       const matches = (key, value) => !cadreFilters[key].size || cadreFilters[key].has(value);
       return cadreBasePeople().filter(person => {
+        if (calibratedOnlyFilter["7"] && !hasCalibrationDifference(person)) return false;
         if (keyword && !personSearchText(person).includes(keyword)) return false;
         if (cadreFilters.department.size) {
           const paths = personDepartmentPaths(person);
@@ -8350,8 +8795,7 @@
 
     function markRemarkDirty(person, kind) {
       dirty = true;
-      updateCadreSaveStatus();
-      updateWorkbenchStatus();
+      updateAllCalibrationSaveStatus();
     }
 
     function initCadreRemarkEditorEvents() {
@@ -8621,6 +9065,7 @@
     }
 
     function markCalibrationDirty() {
+      pushUndoSnapshot();
       dirty = true;
       syncAllCalibrationViews();
     }
@@ -8641,27 +9086,38 @@
         syncCadreTableLayout();
       } else if (currentPage === "8") {
         renderGrowthWarningPage();
+      } else if (currentPage === "9") {
+        renderAiTalentAnalysis();
       }
-      updateWorkbenchStatus(message);
-      updateCadreSaveStatus(message);
+      updateAllCalibrationSaveStatus(message);
     }
 
     function syncActiveCalibrationPage() {
       syncAllCalibrationViews();
     }
 
+    function updateAllCalibrationSaveStatus(message) {
+      updateWorkbenchStatus(message);
+      updateCadreSaveStatus(message);
+      updateAiTalentSaveStatus(message);
+    }
+
     function updateCadreSaveStatus(message) {
-      const unsaved = unsavedChangeCount();
+      const unsaved = pendingChangeCount();
       const saved = calibrationSyncData?.savedCount ?? 0;
-      const statusText = message || (dirty
-        ? `未保存调整 <strong>${unsaved}</strong> 项（九宫格/干部/成长性预警共用）`
+      const pending = hasUnsavedCalibrationWork();
+      const statusText = message || (pending
+        ? `未保存调整 <strong>${unsaved}</strong> 项（九宫格/干部/成长性预警/AI人才分析共用）`
         : `已保存 <strong>${saved}</strong> 条校准记录`);
       ["cadreSaveStatus", "growthSaveStatus"].forEach(id => {
         const status = $(id);
         if (status) status.innerHTML = statusText;
       });
-      $("cadreSaveBtn")?.classList.toggle("dirty-pulse", unsaved > 0);
-      $("growthSaveBtn")?.classList.toggle("dirty-pulse", unsaved > 0);
+      $("saveBtn")?.classList.toggle("dirty-pulse", pending);
+      $("cadreSaveBtn")?.classList.toggle("dirty-pulse", pending);
+      $("growthSaveBtn")?.classList.toggle("dirty-pulse", pending);
+      $("aiTalentSaveBtn")?.classList.toggle("dirty-pulse", pending);
+      syncCalibrationSavedPillStates();
     }
 
     function applyCadreFieldChange(person, field, value) {
@@ -8881,8 +9337,8 @@
 
     function bindCadreTableScroll() {}
 
-    function renderCadreAnalysis() {
-      if (currentPage !== "7") return;
+    function renderCadreAnalysis(options = {}) {
+      if (!options.force && currentPage !== "7") return;
       if (!cadrePageReady) {
         initCadreFilters();
         bindCadreCalibrationEvents();
@@ -8965,6 +9421,7 @@
       const keyword = ($("aiTalentSearchInput")?.value || "").trim().toLowerCase();
       const matches = (key, value) => !aiTalentFilters[key].size || aiTalentFilters[key].has(value);
       return aiTalentAnalysisPeople().filter(person => {
+        if (calibratedOnlyFilter["9"] && !hasCalibrationDifference(person)) return false;
         if (keyword && !personSearchText(person).includes(keyword)) return false;
         if (aiTalentFilters.department.size) {
           const paths = personDepartmentPaths(person);
@@ -9338,6 +9795,18 @@
       return `<div class="ai-suggest-editor" contenteditable="true" spellcheck="false" ${attr} data-placeholder="${escapeHtml(placeholder)}">${escapeHtml(text)}</div>`;
     }
 
+    const aiTalentCategoryColorMap = {
+      "AI KOL": "warn",
+      "AI潜力股": "info",
+      "AI待提升者": "ok",
+      "AI无成长者": "danger"
+    };
+
+    const aiTalentCategoryBadgeMap = {
+      "AI KOL": "关注",
+      "AI无成长者": "预警"
+    };
+
     function renderAiTalentOverview(base, total) {
       const target = $("aiTalentOverview");
       if (!target) return;
@@ -9349,34 +9818,44 @@
         const members = base.filter(person => aiTalentCategory(person) === label);
         const count = members.length;
         const pct = total ? (count / total) * 100 : 0;
-        const health = evaluateAiCategoryHealth(label, pct, members);
-        const suggestion = getAiCategorySuggestion(label, members);
+        const colorClass = aiTalentCategoryColorMap[label] || "info";
+        const badge = aiTalentCategoryBadgeMap[label];
         const active = aiTalentCategoryFocus === label ? " active" : "";
         return `
-          <article class="ai-talent-card ${health.level}${active}" data-ai-talent-category="${escapeHtml(label)}" role="button" tabindex="0" title="点击筛选下方清单">
+          <article class="ai-talent-card ${colorClass}${active}" data-ai-talent-category="${escapeHtml(label)}" role="button" tabindex="0" title="点击按该类型筛选下方明细">
             <div class="ai-talent-card-top">
               <div class="ai-talent-card-label">${escapeHtml(label)}</div>
-              <div class="ai-talent-card-badge"><span class="ai-health ai-health-sm ${health.level}">${health.label}</span></div>
+              ${badge ? `<div class="ai-talent-card-badge"><span class="ai-cat-badge ${colorClass}">${badge}</span></div>` : ""}
             </div>
             <div class="ai-talent-card-stats">
               <span class="ai-talent-card-pct">${pct.toFixed(1)}%</span>
               <span class="ai-talent-card-meta">${count} 人</span>
             </div>
-            <div class="ai-talent-card-health">${escapeHtml(health.reason)}</div>
-            <div class="ai-talent-card-suggest">${aiSuggestEditorHtml("category", label, suggestion, "干预建议…")}</div>
           </article>
         `;
       }).join("");
     }
 
+    function aiTalentEffectiveCategory() {
+      if (aiTalentCategoryFocus) return aiTalentCategoryFocus;
+      if (aiTalentFilters.aiAbility.size === 1) {
+        const only = [...aiTalentFilters.aiAbility][0];
+        if (aiAbilityOptions.includes(only)) return only;
+      }
+      return null;
+    }
+
     function aiTalentTablePeople(base) {
-      if (!aiTalentCategoryFocus) return base.filter(isAiNoGrowthByLevel);
-      return base.filter(person => aiTalentCategory(person) === aiTalentCategoryFocus);
+      if (aiTalentCategoryFocus) {
+        return base.filter(person => aiTalentCategory(person) === aiTalentCategoryFocus);
+      }
+      return base;
     }
 
     function aiTalentListTitle(count) {
-      if (!aiTalentCategoryFocus) return `AI无成长者 紧急干预清单（${count}人）`;
-      return `${aiTalentCategoryFocus} 人才清单（${count}人）`;
+      const cat = aiTalentEffectiveCategory();
+      if (cat) return `AI人才分析明细 · ${cat}（${count}人）`;
+      return `AI人才分析明细（${count}人）`;
     }
 
     function bindAiTalentOverviewEvents() {
@@ -9413,10 +9892,11 @@
       if (title) title.textContent = aiTalentListTitle(items.length);
       if (!body) return;
       if (!items.length) {
-        const emptyText = aiTalentCategoryFocus
-          ? `暂无「${aiTalentCategoryFocus}」人员`
-          : "暂无 AI思维/AI应用 ≤ L2 人员";
-        body.innerHTML = `<tr class="ai-empty-row"><td colspan="7">${escapeHtml(emptyText)}</td></tr>`;
+        const focusCat = aiTalentEffectiveCategory();
+        const emptyText = focusCat
+          ? `暂无「${focusCat}」人员`
+          : "暂无 AI 人才数据";
+        body.innerHTML = `<tr class="ai-empty-row"><td colspan="9">${escapeHtml(emptyText)}</td></tr>`;
         return;
       }
       const sorted = [...items].sort((a, b) => {
@@ -9431,7 +9911,6 @@
         const application = personAiApplication(person) || "-";
         const isLowThinking = aiLevelNumber(thinking) !== null && aiLevelNumber(thinking) <= 2;
         const isLowApplication = aiLevelNumber(application) !== null && aiLevelNumber(application) <= 2;
-        const suggestion = getAiPersonSuggestion(person);
         const note = getAiPersonNote(person);
         const rowClass = grid && grid <= 3 ? "ai-row-risk" : "";
         return `
@@ -9441,11 +9920,26 @@
             <td${grid && grid <= 3 ? ' class="ai-detail-grid-risk"' : ""}>${escapeHtml(aiDetailGridLabel(person))}</td>
             <td class="ai-detail-ai-level${isLowThinking ? " low" : ""}">${escapeHtml(thinking)}</td>
             <td class="ai-detail-ai-level${isLowApplication ? " low" : ""}">${escapeHtml(application)}</td>
-            <td class="ai-suggest-cell">${aiSuggestEditorHtml("person", person.employeeId, suggestion, "输入该人员干预建议…")}</td>
+            <td class="ai-detail-ai-tag-origin">${escapeHtml(person.aiAbilityOriginal || "-")}</td>
+            <td class="ai-cal-cell">${aiTalentAiCalSelectHtml(person)}</td>
+            <td class="ai-reason-cell">${cadreReasonCell(person)}</td>
             <td class="ai-suggest-cell">${aiSuggestEditorHtml("note", person.employeeId, note, "输入备注…")}</td>
           </tr>
         `;
       }).join("");
+      bindCalibrationTableBody(body);
+    }
+
+    function aiTalentAiCalSelectHtml(person) {
+      const diff = hasAiCalibrationDifference(person);
+      const current = currentAiAbility(person) || "-";
+      return `
+        <div class="cadre-cal-wrap">
+          <select class="cadre-cal-select${diff ? " calibrated" : ""}${cadreFocusSelectRiskClass(person, "ai")}" data-cadre-field="ai" data-id="${escapeHtml(person.employeeId)}">
+            ${[...aiAbilityOptions, "-"].map(value => `<option value="${value}" ${current === value ? "selected" : ""}>${value}</option>`).join("")}
+          </select>
+        </div>
+      `;
     }
 
     function initAiTalentEditorEvents() {
@@ -9478,8 +9972,10 @@
       }, true);
     }
 
-    function renderAiTalentAnalysis() {
-      if (currentPage !== "9") return;
+    function renderAiTalentAnalysis(options = {}) {
+      if (!options.force && currentPage !== "9") return;
+      initCadreReasonModal();
+      initCadreRemarkEditorEvents();
       initAiTalentFilters();
       bindAiTalentOverviewEvents();
       const base = aiTalentFilterBasePeople();
@@ -9531,6 +10027,7 @@
       const keyword = ($("growthSearchInput")?.value || "").trim().toLowerCase();
       const matches = (key, value) => !growthFilters[key].size || growthFilters[key].has(value);
       return growthBasePeople().filter(person => {
+        if (calibratedOnlyFilter["8"] && !hasCalibrationDifference(person)) return false;
         if (keyword && !personSearchText(person).includes(keyword)) return false;
         if (growthFilters.department.size) {
           const paths = personDepartmentPaths(person);
@@ -9979,8 +10476,8 @@
       body.innerHTML = items.map(person => growthWarningRowHtml(person)).join("");
     }
 
-    function renderGrowthWarningPage() {
-      if (currentPage !== "8") return;
+    function renderGrowthWarningPage(options = {}) {
+      if (!options.force && currentPage !== "8") return;
       if (!growthPageReady) {
         initGrowthFilters();
         bindGrowthSummaryEvents();
@@ -10034,10 +10531,10 @@
 
     function setTalentPoolForm(pool = null) {
       editingTalentPoolName = pool?.name || "";
-      $("talentPoolNameInput").value = pool?.name || "";
-      $("talentPoolMembersInput").value = (pool?.members || []).join(";");
-      $("saveTalentPoolBtn").textContent = pool ? "更新人才池" : "保存人才池";
-      $("cancelTalentPoolEditBtn").style.display = pool ? "inline-flex" : "none";
+      if ($("talentPoolNameInput")) $("talentPoolNameInput").value = pool?.name || "";
+      if ($("talentPoolMembersInput")) $("talentPoolMembersInput").value = (pool?.members || []).join(";");
+      if ($("saveTalentPoolBtn")) $("saveTalentPoolBtn").textContent = pool ? "更新人才池" : "保存人才池";
+      if ($("cancelTalentPoolEditBtn")) $("cancelTalentPoolEditBtn").style.display = pool ? "inline-flex" : "none";
     }
 
     function personTalentPools(person) {
@@ -10141,6 +10638,41 @@
 
     function calibrationDiffLabel(person) {
       return hasCalibrationDifference(person) ? "有差异" : "无差异";
+    }
+
+    function syncCalibrationSavedPillStates() {
+      document.querySelectorAll(".calibration-saved-pill[data-cal-filter-page]").forEach(pill => {
+        const page = pill.dataset.calFilterPage;
+        const active = Boolean(calibratedOnlyFilter[page]);
+        pill.classList.toggle("calibrated-filter-active", active);
+        pill.querySelector(".cal-filter-tag")?.remove();
+        if (active) {
+          pill.insertAdjacentHTML("beforeend", '<span class="cal-filter-tag"> · 仅已校准</span>');
+        }
+      });
+    }
+
+    function setCalibratedOnlyFilter(page, active) {
+      const key = String(page);
+      calibratedOnlyFilter[key] = active;
+      if (key === "3") {
+        filters.calibrationDiff.clear();
+        if (active) filters.calibrationDiff.add("有差异");
+        $("calibrationDiffFilterPanel")?.querySelectorAll("input[type='checkbox']").forEach(input => {
+          input.checked = active && input.value === "有差异";
+        });
+        updateFilterLabels();
+      }
+      syncCalibrationSavedPillStates();
+    }
+
+    function toggleCalibratedOnlyFilter(page) {
+      setCalibratedOnlyFilter(page, !calibratedOnlyFilter[String(page)]);
+      const key = String(page);
+      if (key === "3") render();
+      else if (key === "7") renderCadreAnalysis();
+      else if (key === "8") renderGrowthWarningPage();
+      else if (key === "9") renderAiTalentAnalysis();
     }
 
     function supervisorAdjustmentItems(person) {
@@ -10509,206 +11041,26 @@
       return html.join("");
     }
 
-    function renderStructuredReport(report, target, tocTarget) {
-      if (!target) return;
-      if (!report || (!report.sections?.length && !report.content)) {
-        target.innerHTML = `<div class="empty-report">选择主题后点击「预览结构」，或直接「生成报告」。</div>`;
-        if (tocTarget) tocTarget.innerHTML = "";
-        return;
-      }
-      if (report.legacy && report.content) {
-        target.innerHTML = `
-          <div class="report-meta">更新时间：${escapeHtml(report.updatedAt || "-")}</div>
-          ${reportMarkdownToHtml(report.content)}
-        `;
-        if (tocTarget) tocTarget.innerHTML = "";
-        return;
-      }
-      const meta = report.meta || {};
-      const parts = [];
-      if (report.cover?.contentHtml) parts.push(report.cover.contentHtml);
-      (report.sections || []).forEach(section => {
-        parts.push(`<section id="report-section-${escapeHtml(section.id || "")}">${section.contentHtml || reportMarkdownToHtml(section.contentMarkdown || "")}</section>`);
-      });
-      target.innerHTML = `
-        <div class="report-meta">主题：${escapeHtml(meta.themeName || "-")} · 模板：${escapeHtml(meta.templateName || "-")} · 更新时间：${escapeHtml(meta.generatedAt || report.updatedAt || "-")}</div>
-        ${parts.join("")}
-      `;
-      if (tocTarget) {
-        tocTarget.innerHTML = (report.sections || []).map(section => `
-          <button type="button" data-report-jump="${escapeHtml(section.id || "")}">${escapeHtml(section.title || "章节")}</button>
-        `).join("") || `<div class="empty-report">暂无章节</div>`;
-        tocTarget.querySelectorAll("[data-report-jump]").forEach(button => {
-          button.onclick = () => {
-            const node = target.querySelector(`#report-section-${CSS.escape(button.dataset.reportJump || "")}`);
-            node?.scrollIntoView({ behavior: "smooth", block: "start" });
-          };
-        });
-      }
-    }
-
     async function loadGeneratedReport() {
       const response = await fetch("/api/report/latest");
-      reportLatestPayload = await response.json();
-      renderStructuredReport(reportLatestPayload, $("generatedReport"), $("reportDisplayToc"));
-      const status = $("reportGenerateStatus");
-      if (status && reportLatestPayload?.sections?.length) {
-        status.textContent = `当前报告：${reportLatestPayload.meta?.themeName || "未命名"} · ${reportLatestPayload.meta?.templateName || ""} · ${reportLatestPayload.meta?.generatedAt || ""}`;
-      }
-    }
-
-    function reportSelectedFormats() {
-      const formats = [];
-      if ($("reportFormatWeb")?.checked) formats.push("web");
-      if ($("reportFormatDocx")?.checked) formats.push("docx");
-      if ($("reportFormatPptx")?.checked) formats.push("pptx");
-      return formats.length ? formats : ["web"];
-    }
-
-    function applyReportPreferences() {
-      const prefs = reportConfig.preferences || {};
-      reportSelectedTheme = prefs.lastTheme || reportSelectedTheme;
-      reportSelectedTemplateId = prefs.lastTemplateId || reportSelectedTemplateId;
-      (prefs.selectedAssetFiles || []).forEach(name => reportSelectedAssets.add(name));
-      $("reportFormatWeb").checked = (prefs.lastFormats || ["web"]).includes("web");
-      $("reportFormatDocx").checked = (prefs.lastFormats || []).includes("docx");
-      $("reportFormatPptx").checked = (prefs.lastFormats || []).includes("pptx");
-    }
-
-    function renderReportThemeChips() {
-      const host = $("reportThemeChips");
-      if (!host) return;
-      host.innerHTML = (reportConfig.themes || []).map(theme => `
-        <button type="button" class="report-theme-chip ${theme.id === reportSelectedTheme ? "active" : ""}" data-report-theme="${escapeHtml(theme.id)}">${escapeHtml(theme.name)}</button>
-      `).join("");
-      host.querySelectorAll("[data-report-theme]").forEach(button => {
-        button.onclick = () => {
-          reportSelectedTheme = button.dataset.reportTheme;
-          const theme = reportConfig.themes.find(item => item.id === reportSelectedTheme);
-          if (theme?.templateId) reportSelectedTemplateId = theme.templateId;
-          renderReportThemeChips();
-          renderReportTemplateList();
-        };
-      });
-    }
-
-    function renderReportTemplateList() {
-      const list = $("reportTemplateList");
-      if (!list) return;
-      const recent = reportConfig.preferences?.recentTemplates || [];
-      const templates = reportConfig.templates || [];
-      const ordered = [];
-      recent.forEach(item => {
-        const matched = templates.find(template => template.id === item.id);
-        if (matched) ordered.push({ ...matched, recent: true, usedAt: item.usedAt });
-      });
-      templates.forEach(template => {
-        if (!ordered.some(item => item.id === template.id)) ordered.push(template);
-      });
-      list.innerHTML = ordered.map(template => `
-        <button type="button" class="report-template-item ${template.id === reportSelectedTemplateId ? "active" : ""}" data-report-template="${escapeHtml(template.id)}">
-          <strong>${escapeHtml(template.name || template.id)}</strong>
-          <span>${template.builtin ? "内置模板" : "我的模板"}${template.recent ? ` · 最近 ${escapeHtml(template.usedAt || "")}` : ""}</span>
-        </button>
-      `).join("") || `<div class="empty-report">暂无模板</div>`;
-      list.querySelectorAll("[data-report-template]").forEach(button => {
-        button.onclick = () => {
-          reportSelectedTemplateId = button.dataset.reportTemplate;
-          renderReportTemplateList();
-        };
-      });
-    }
-
-    function renderReportAssetChecklist() {
-      const list = $("reportAssetChecklist");
-      if (!list) return;
-      const groups = [
-        ["reference", "参考模板", reportConfig.assets?.references || []],
-        ["material", "分析资料", reportConfig.assets?.materials || []],
-        ["skill", "分析规则", reportConfig.assets?.skills || []],
-      ];
-      const items = groups.flatMap(([kind, label, files]) => files.map(file => ({ ...file, kind, label })));
-      list.innerHTML = items.map(item => `
-        <label class="report-asset-item">
-          <strong>${escapeHtml(item.filename)}</strong>
-          <span>${escapeHtml(item.label)}</span>
-          <label class="report-format-option"><input type="checkbox" value="${escapeHtml(item.filename)}" ${reportSelectedAssets.has(item.filename) ? "checked" : ""}> 本次使用</label>
-        </label>
-      `).join("") || `<div class="empty-report">暂无素材，可上传参考模板/资料。</div>`;
-      list.querySelectorAll("input[type='checkbox']").forEach(input => {
-        input.onchange = () => {
-          if (input.checked) reportSelectedAssets.add(input.value);
-          else reportSelectedAssets.delete(input.value);
-        };
-      });
-    }
-
-    async function loadReportStudio() {
-      const response = await fetch("/api/report/config");
-      reportConfig = await response.json();
-      applyReportPreferences();
-      renderReportThemeChips();
-      renderReportTemplateList();
-      renderReportAssetChecklist();
-      await loadGeneratedReport().catch(() => {});
-    }
-
-    function reportGeneratePayload(extra = {}) {
-      return {
-        theme: reportSelectedTheme,
-        templateId: reportSelectedTemplateId,
-        instruction: ($("reportFocusInput")?.value || "").trim(),
-        formats: reportSelectedFormats(),
-        selectedAssets: [...reportSelectedAssets],
-        ...extra,
-      };
-    }
-
-    async function previewReportStructure() {
-      const status = $("reportGenerateStatus");
-      status.textContent = "正在预览报告结构...";
-      const response = await fetch("/api/report/preview", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(reportGeneratePayload()),
-      });
-      const payload = await response.json();
-      if (!response.ok || payload.error) {
-        status.textContent = `预览失败：${payload.error || "未知错误"}`;
+      const report = await response.json();
+      const target = $("generatedReport");
+      if (!target) return;
+      if (!report.content) {
+        target.innerHTML = `<div class="empty-report">暂无生成报告。请先到「报告生成」导入 skill 和分析材料后生成报告。</div>`;
         return;
       }
-      renderStructuredReport(
-        { cover: payload.cover, sections: payload.sections, meta: { themeName: payload.theme?.name, templateName: payload.template?.name } },
-        $("generatedReport"),
-        $("reportDisplayToc"),
-      );
-      status.textContent = `已预览结构：${payload.template?.name || ""} · ${payload.sections?.length || 0} 个章节`;
+      target.innerHTML = `
+        <div class="report-meta">更新时间：${escapeHtml(report.updatedAt || "-")}</div>
+        ${reportMarkdownToHtml(report.content)}
+      `;
     }
 
-    async function generateStructuredReport() {
-      const status = $("reportGenerateStatus");
-      status.textContent = "正在生成报告（统计章节即时完成，AI 章节需调用模型）...";
-      const response = await fetch("/api/report/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(reportGeneratePayload()),
-      });
-      const payload = await response.json();
-      if (!response.ok || payload.error) {
-        status.textContent = `生成失败：${payload.error || "未知错误"}`;
-        return;
-      }
-      reportLatestPayload = payload.report;
-      renderStructuredReport(reportLatestPayload, $("generatedReport"), $("reportDisplayToc"));
-      status.textContent = "报告已生成，可在右侧预览并导出 Word / PPT。";
-      await loadReportStudio();
-    }
-
-    async function uploadReportFiles(endpoint, inputId) {
+    async function uploadReportImport(endpoint, inputId, statusId) {
       const input = $(inputId);
       const files = [...(input?.files || [])];
       if (!files.length) {
-        $("reportGenerateStatus").textContent = "请先选择文件。";
+        $(statusId).textContent = "请先选择文件。";
         return;
       }
       const form = new FormData();
@@ -10716,36 +11068,67 @@
       const response = await fetch(endpoint, { method: "POST", body: form });
       const payload = await response.json();
       if (!response.ok || payload.error) throw new Error(payload.error || "上传失败");
-      files.forEach(file => reportSelectedAssets.add(file.name));
       input.value = "";
-      $("reportGenerateStatus").textContent = `已上传 ${payload.files?.length || files.length} 个文件。`;
-      await loadReportStudio();
+      $(statusId).textContent = `已导入 ${payload.files?.length || files.length} 个文件。`;
     }
 
-    async function saveCurrentReportTemplate() {
-      const name = prompt("请输入模板名称", "我的报告模板");
-      if (!name) return;
-      const template = (reportConfig.templates || []).find(item => item.id === reportSelectedTemplateId);
-      const response = await fetch("/api/report/templates", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          cover: template?.cover,
-          sections: template?.sections,
-        }),
-      });
+    async function loadReportAssets() {
+      const list = $("reportAssetList");
+      if (!list) return;
+      const response = await fetch("/api/report/assets");
       const payload = await response.json();
-      if (payload.template?.id) {
-        reportSelectedTemplateId = payload.template.id;
-        $("reportGenerateStatus").textContent = `已保存模板：${payload.template.name}`;
-        await loadReportStudio();
+      const renderItems = (title, items) => `
+        <div class="asset-item">
+          <strong>${title}</strong>
+          <span>${items.length ? items.map(item => item.filename).join("；") : "暂无"}</span>
+        </div>
+      `;
+      list.innerHTML = renderItems("skill 框架", payload.skills || []) + renderItems("其他分析材料", payload.materials || []);
+    }
+
+    async function importReportSkill(event) {
+      event.preventDefault();
+      try {
+        await uploadReportImport("/api/report/upload-skill", "skillFileInput", "skillImportStatus");
+        await loadReportAssets();
+      } catch (error) {
+        $("skillImportStatus").textContent = `导入失败：${error.message}`;
       }
     }
 
-    function exportReportFile(format) {
-      window.location.href = `/api/report/export/${format}`;
+    async function importReportMaterial(event) {
+      event.preventDefault();
+      try {
+        await uploadReportImport("/api/report/upload-material", "materialFileInput", "materialImportStatus");
+        await loadReportAssets();
+      } catch (error) {
+        $("materialImportStatus").textContent = `导入失败：${error.message}`;
+      }
     }
+
+    async function generateReport(event) {
+      event.preventDefault();
+      const status = $("reportGenerateStatus");
+      status.textContent = "正在读取人才盘点、档案、skill 和分析材料，并调用模型生成报告...";
+      const response = await fetch("/api/report/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ instruction: $("reportInstructionInput").value.trim() })
+      });
+      const payload = await response.json();
+      if (!response.ok || payload.error) {
+        status.textContent = `生成失败：${payload.error || "模型未返回内容"}`;
+        return;
+      }
+      if (!payload.message) {
+        status.textContent = payload.configured === false ? payload.message : "生成失败：模型未返回内容";
+        return;
+      }
+      status.textContent = "报告已生成，并已同步到「报告展示」。";
+      await loadGeneratedReport();
+      switchPage(2);
+    }
+
 
     function personSearchText(person) {
       return [
@@ -10967,7 +11350,7 @@
       }
     }
 
-    async function checkServerStatus(manual = false) {
+    async function checkServerStatus(manual = false, quiet = false) {
       if (serverRestarting) return null;
       try {
         let response = await fetchWithTimeout("/api/server/status");
@@ -10995,12 +11378,12 @@
         const offlineMessage = manual
           ? `无法连接本地服务：${error.message || "网络中断"}。请双击「启动人才九宫格.bat」重新启动，连接恢复后可在「服务器状态」页点击「重启服务器」。`
           : "本地服务已断开，可能因关机或网络中断。请双击「启动人才九宫格.bat」重新启动；若启动窗口仍在，可稍等自动恢复或点击「重试连接」。";
-        if (serverFailCount >= 2 || manual) {
+        if (!quiet && (serverFailCount >= 2 || manual)) {
           setServerUiState("danger", offlineMessage);
           if ($("serverLastCheckLabel")) {
             $("serverLastCheckLabel").textContent = `最后检查：${formatServerTime(new Date().toISOString())}（失败）`;
           }
-        } else {
+        } else if (!quiet) {
           setServerUiState("warn");
         }
         return null;
@@ -11062,9 +11445,43 @@
       goToPage("10");
     }
 
+    async function retryServerConnection() {
+      const btn = $("serverOfflineRetryBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "连接中…";
+      }
+      setServerUiState("warn", "正在重试连接本地服务…若尚未启动，请先双击「启动人才九宫格.bat」并保持窗口打开。");
+      for (let attempt = 0; attempt < 8; attempt += 1) {
+        const payload = await checkServerStatus(true, attempt < 7);
+        if (payload) {
+          try {
+            await loadPeople();
+          } catch (error) {
+            setServerUiState("ok", `服务已恢复，但数据加载失败：${error.message}。请点击「重新加载」或刷新页面。`);
+          }
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "重试连接";
+          }
+          return true;
+        }
+        if (attempt < 7) await sleep(1500);
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "重试连接";
+      }
+      setServerUiState(
+        "danger",
+        "仍无法连接本地服务。请先双击项目目录中的「启动人才九宫格.bat」，看到「服务已运行」后再点「重试连接」。"
+      );
+      return false;
+    }
+
     function initServerMonitor() {
       $("serverStatusRefreshBtn")?.addEventListener("click", () => {
-        checkServerStatus(true).catch(() => {});
+        retryServerConnection().catch(() => {});
       });
       $("serverRestartBtn")?.addEventListener("click", () => {
         restartServer().catch(error => {
@@ -11072,34 +11489,276 @@
         });
       });
       $("serverOfflineRetryBtn")?.addEventListener("click", () => {
-        checkServerStatus(true).catch(() => {});
+        retryServerConnection().catch(() => {});
       });
       $("sideServerPill")?.addEventListener("click", openServerStatusPanel);
       checkServerStatus().catch(() => {});
       if (serverMonitorTimer) window.clearInterval(serverMonitorTimer);
-      serverMonitorTimer = window.setInterval(() => {
-        checkServerStatus().catch(() => {});
+      serverMonitorTimer = window.setInterval(async () => {
+        const payload = await checkServerStatus().catch(() => null);
+        if (payload && document.body.classList.contains("server-offline")) {
+          try { await loadPeople(); } catch { /* next poll or manual retry */ }
+        }
       }, SERVER_CHECK_INTERVAL_MS);
     }
 
     let importInventoryData = null;
     let importInventoryFilter = "all";
 
-    function updateImportFileLabel(inputId) {
-      const input = $(inputId);
-      const nameNode = $(`${inputId}Name`);
-      if (!input || !nameNode) return;
-      const files = [...input.files];
-      nameNode.textContent = files.length
-        ? files.map(file => file.name).join("、")
-        : "尚未选择文件";
+    const importModuleConfig = {
+      review: { endpoint: "/api/import/review-excel", stagedId: "reviewStaged", inputId: "reviewExcelInput", label: "盘点台账" },
+      employee: { endpoint: "/api/import/employee-roster-excel", stagedId: "employeeStaged", inputId: "employeeRosterExcelInput", label: "全部人员" },
+      profiles: { endpoint: "/api/import/annual-performance-excel", stagedId: "profilesStaged", inputId: "profileJsonInput", label: "25年度绩效" },
+      cadre360: { endpoint: "/api/import/cadre-360-excel", stagedId: "cadre360Staged", inputId: "cadre360ExcelInput", label: "干部360评分" },
+      noGrowth: { endpoint: "/api/import/no-growth-excel", stagedId: "noGrowthStaged", inputId: "noGrowthExcelInput", label: "无成长表" },
+      talentPool: { endpoint: "/api/import/talent-pool-excel", stagedId: "talentPoolStaged", inputId: "talentPoolExcelInput", label: "人才池" },
+    };
+
+    const importStaged = { review: [], employee: [], profiles: [], cadre360: [], noGrowth: [], talentPool: [] };
+
+    function moduleForInput(inputId) {
+      return Object.keys(importModuleConfig).find(key => importModuleConfig[key].inputId === inputId);
     }
 
-    function resetImportFileLabel(inputId) {
-      const input = $(inputId);
-      const nameNode = $(`${inputId}Name`);
-      if (input) input.value = "";
-      if (nameNode) nameNode.textContent = "尚未选择文件";
+    function stageImportFiles(module, fileList) {
+      const list = importStaged[module];
+      if (!list) return;
+      [...fileList].forEach(file => {
+        if (!list.some(item => item.name === file.name && item.size === file.size)) {
+          list.push(file);
+        }
+      });
+      renderStagedFiles(module);
+    }
+
+    function removeStagedFile(module, index) {
+      if (!importStaged[module]) return;
+      importStaged[module].splice(index, 1);
+      renderStagedFiles(module);
+    }
+
+    function renderStagedFiles(module) {
+      const config = importModuleConfig[module];
+      const host = config && $(config.stagedId);
+      if (!host) return;
+      const list = importStaged[module];
+      host.innerHTML = list.map((file, index) => `
+        <span class="import-staged-chip">
+          <span title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</span>
+          <button type="button" data-staged-module="${module}" data-staged-index="${index}" aria-label="移除">×</button>
+        </span>
+      `).join("");
+      updateStagedSummary();
+    }
+
+    function updateStagedSummary() {
+      const summary = $("importStagedSummary");
+      const btn = $("importMergeBtn");
+      const total = totalStagedCount();
+      if (btn) btn.disabled = total === 0;
+      if (!summary) return;
+      if (!total) {
+        summary.textContent = "";
+        return;
+      }
+      const parts = Object.keys(importModuleConfig)
+        .filter(key => importStaged[key].length)
+        .map(key => `${importModuleConfig[key].label} ${importStaged[key].length}`);
+      summary.textContent = `已选 ${total} 个文件：${parts.join(" · ")}`;
+    }
+
+    function integritySummaryText(data) {
+      const count = data?.summary?.peopleCount;
+      return count ? "" : "";
+    }
+
+    function applyImportSourceLabel(summary) {
+      if ($("importPeopleCount")) {
+        $("importPeopleCount").textContent = String(summary.peopleCount || 0);
+      }
+      if ($("importSourceLabel")) {
+        $("importSourceLabel").textContent = summary.reviewDataSource === "demo"
+          ? "当前为内置演示数据；上传盘点台账后自动切换为正式数据"
+          : summary.reviewDataSource === "imported"
+            ? `已导入盘点台账，共 ${summary.reviewPeople || summary.peopleCount || 0} 人`
+            : "尚未上传盘点台账，请先在上方第 1 行上传";
+      }
+    }
+
+    let importDangerResolver = null;
+
+    function promptImportDanger(title, message, confirmLabel = "确认") {
+      return new Promise((resolve, reject) => {
+        const modal = $("importDangerModal");
+        if (!modal) {
+          resolve(window.confirm(`${title}\n\n${message}`));
+          return;
+        }
+        $("importDangerModalTitle").textContent = title;
+        $("importDangerModalDesc").textContent = message;
+        $("importDangerConfirm").textContent = confirmLabel;
+        modal.classList.remove("hidden");
+        modal.setAttribute("aria-hidden", "false");
+        importDangerResolver = { resolve, reject };
+      });
+    }
+
+    function closeImportDangerModal() {
+      const modal = $("importDangerModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.setAttribute("aria-hidden", "true");
+      }
+      importDangerResolver = null;
+    }
+
+    function initImportDangerModal() {
+      if ($("importDangerModal")?.dataset.bound) return;
+      $("importDangerModal").dataset.bound = "1";
+      $("importDangerConfirm")?.addEventListener("click", () => {
+        importDangerResolver?.resolve(true);
+        closeImportDangerModal();
+      });
+      $("importDangerCancel")?.addEventListener("click", () => {
+        importDangerResolver?.resolve(false);
+        closeImportDangerModal();
+      });
+      $("importDangerModal")?.addEventListener("click", event => {
+        if (event.target === $("importDangerModal")) {
+          importDangerResolver?.resolve(false);
+          closeImportDangerModal();
+        }
+      });
+    }
+
+    function clearStagedModule(module) {
+      if (importStaged[module]) importStaged[module] = [];
+      renderStagedFiles(module);
+    }
+
+    function totalStagedCount() {
+      return Object.values(importStaged).reduce((sum, list) => sum + list.length, 0);
+    }
+
+    async function uploadAllStaged() {
+      const status = $("importActionStatus");
+      const modules = Object.keys(importModuleConfig).filter(key => importStaged[key].length);
+      if (!modules.length) {
+        if (status) status.textContent = "请先为至少一个项目选择文件。";
+        return;
+      }
+      const btn = $("importMergeBtn");
+      if (btn) btn.disabled = true;
+      try {
+        let totalFiles = 0;
+        for (const module of modules) {
+          const config = importModuleConfig[module];
+          if (status) status.textContent = `正在上传并合并：${config.label}…`;
+          const form = new FormData();
+          importStaged[module].forEach(file => form.append("file", file));
+          totalFiles += importStaged[module].length;
+          const response = await fetch(config.endpoint, { method: "POST", body: form });
+          const payload = await response.json();
+          if (!response.ok || payload.error) {
+            throw new Error(`${config.label}：${payload.error || "导入失败"}`);
+          }
+          clearStagedModule(module);
+        }
+        const inventoryResponse = await fetch("/api/import/inventory", { cache: "no-store" });
+        const inventoryData = await inventoryResponse.json();
+        renderImportFileInventory(inventoryData);
+        if ($("importPeopleCount")) {
+          $("importPeopleCount").textContent = String(inventoryData.summary?.peopleCount || 0);
+        }
+        applyImportSourceLabel(inventoryData.summary || {});
+        await loadPeople({ skipInventoryRefresh: true });
+        await loadTalentPools().catch(() => {});
+        if (status) {
+          status.textContent = `已上传并合并 ${totalFiles} 个文件，当前合计 ${inventoryData.summary?.peopleCount || 0} 人。请点下方红色「更新数据」确认列表。`;
+        }
+      } catch (error) {
+        if (status) status.textContent = `上传失败：${error.message}`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function deleteImportFile(module, filename) {
+      const status = $("importActionStatus");
+      if (!window.confirm(`确认删除文件「${filename}」？删除后系统会自动重新合并该类数据。`)) return;
+      if (status) status.textContent = `正在删除 ${filename}…`;
+      try {
+        const response = await fetch("/api/admin/delete-import-file", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ module, filename })
+        });
+        const payload = await response.json();
+        if (!response.ok || payload.error) throw new Error(payload.error || "删除失败");
+        await loadImportInventory().catch(() => {});
+        await loadPeople();
+        if (status) status.textContent = `已删除 ${filename} 并重新合并。`;
+      } catch (error) {
+        if (status) status.textContent = `删除失败：${error.message}`;
+      }
+    }
+
+    async function resetAllCalibration() {
+      const ok = await promptImportDanger(
+        "重置所有调整",
+        "将清空全部校准调整与历史，恢复到校准前的初始状态（已导入的数据保留）。此操作不可撤销。"
+      );
+      if (!ok) return;
+      const status = $("importAdvancedStatus");
+      if (status) status.textContent = "正在重置所有调整…";
+      try {
+        const response = await fetch("/api/admin/clear-data-module", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ module: "calibration" })
+        });
+        const payload = await response.json();
+        if (!response.ok || payload.error) throw new Error(payload.error || "重置失败");
+        selectedId = null;
+        profileExpanded = false;
+        dirty = false;
+        await loadPeople();
+        await loadImportInventory().catch(() => {});
+        clearUndoStack();
+        if (status) status.textContent = "已重置所有调整，恢复到校准前的初始状态。";
+      } catch (error) {
+        if (status) status.textContent = `重置失败：${error.message}`;
+      }
+    }
+
+    async function clearAllData() {
+      const ok = await promptImportDanger(
+        "清除全部数据",
+        "将删除所有已导入的数据与校准记录，用于重新开始新项目。此操作不可恢复。"
+      );
+      if (!ok) return;
+      const okAgain = await promptImportDanger(
+        "再次确认清除",
+        "清除后所有人员、绩效、360、无成长表与校准记录都将被删除，且无法恢复。是否继续？",
+        "确认清除"
+      );
+      if (!okAgain) return;
+      const status = $("importAdvancedStatus");
+      if (status) status.textContent = "正在清除全部数据…";
+      try {
+        const response = await fetch("/api/admin/clear-imported-data", { method: "POST" });
+        const payload = await response.json();
+        if (!response.ok || payload.error) throw new Error(payload.error || "清除失败");
+        selectedId = null;
+        profileExpanded = false;
+        dirty = false;
+        Object.keys(importStaged).forEach(clearStagedModule);
+        await loadPeople();
+        await loadImportInventory().catch(() => {});
+        if (status) status.textContent = "已清除全部数据，可重新开始新项目导入。";
+      } catch (error) {
+        if (status) status.textContent = `清除失败：${error.message}`;
+      }
     }
 
     function initImportStudio() {
@@ -11112,7 +11771,11 @@
         });
       });
       document.querySelectorAll(".import-drop-zone input[type='file']").forEach(input => {
-        input.addEventListener("change", () => updateImportFileLabel(input.id));
+        input.addEventListener("change", () => {
+          const module = moduleForInput(input.id);
+          if (module) stageImportFiles(module, input.files);
+          input.value = "";
+        });
       });
       document.querySelectorAll(".import-drop-zone").forEach(zone => {
         zone.addEventListener("dragover", event => {
@@ -11124,10 +11787,33 @@
           event.preventDefault();
           zone.classList.remove("dragover");
           const input = zone.querySelector("input[type='file']");
-          if (!input || !event.dataTransfer?.files?.length) return;
-          input.files = event.dataTransfer.files;
-          updateImportFileLabel(input.id);
+          const module = input && moduleForInput(input.id);
+          if (!module || !event.dataTransfer?.files?.length) return;
+          stageImportFiles(module, event.dataTransfer.files);
         });
+      });
+      document.querySelectorAll(".import-staged").forEach(host => {
+        host.addEventListener("click", event => {
+          const btn = event.target.closest("[data-staged-module]");
+          if (!btn) return;
+          removeStagedFile(btn.dataset.stagedModule, Number(btn.dataset.stagedIndex));
+        });
+      });
+      $("importMergeBtn")?.addEventListener("click", uploadAllStaged);
+      $("resetAllCalibrationBtn")?.addEventListener("click", resetAllCalibration);
+      $("clearAllDataBtn")?.addEventListener("click", clearAllData);
+      $("importInventoryRefreshBtn")?.addEventListener("click", () => {
+        refreshImportData(true).catch(error => {
+          const status = $("importActionStatus");
+          if (status) status.textContent = `刷新失败：${error.message}`;
+        });
+      });
+      initImportDangerModal();
+      updateStagedSummary();
+      $("importFileInventory")?.addEventListener("click", event => {
+        const btn = event.target.closest("[data-del-module]");
+        if (!btn) return;
+        deleteImportFile(btn.dataset.delModule, btn.dataset.delFilename);
       });
     }
 
@@ -11142,6 +11828,8 @@
         { key: "employee", block: data.employee },
         { key: "profiles", block: data.profiles },
         { key: "cadre360", block: data.cadre360 },
+        { key: "noGrowth", block: data.noGrowth },
+        { key: "talentPool", block: data.talentPool },
       ];
       const totalFiles = blocks.reduce((sum, item) => sum + (item.block?.fileCount || 0), 0);
       if ($("importFileCount")) $("importFileCount").textContent = String(totalFiles);
@@ -11161,6 +11849,7 @@
         if (importInventoryFilter !== "all" && importInventoryFilter !== key) return;
         block.files.forEach(file => {
           rows.push({
+            module: key,
             typeLabel: block.label,
             filename: file.filename,
             amount: file.rowsInFile ? `${file.rowsInFile} 行` : formatFileSize(file.size),
@@ -11188,6 +11877,7 @@
               <th>文件名</th>
               <th>数据量</th>
               <th>上传时间</th>
+              <th>操作</th>
             </tr>
           </thead>
           <tbody>
@@ -11197,55 +11887,48 @@
                 <td title="${escapeHtml(row.filename)}">${escapeHtml(row.filename)}</td>
                 <td>${escapeHtml(row.amount)}</td>
                 <td>${escapeHtml(row.updatedAt)}</td>
+                <td><button type="button" class="import-inventory-del" data-del-module="${escapeHtml(row.module)}" data-del-filename="${escapeHtml(row.filename)}" title="删除此文件">删除</button></td>
               </tr>
             `).join("")}
           </tbody>
         </table>
-      `;
-    }
-
-    function renderImportIntegrity(data) {
-      const host = $("importIntegrityBody");
-      if (!host) return;
-      const integrity = data?.integrity || {};
-      const checks = integrity.checks || [];
-      if (!checks.length) {
-        host.innerHTML = `<div class="empty-report">上传数据后将自动复查人员与各类 Excel 的对应关系。</div>`;
-        return;
-      }
-      host.innerHTML = `
-        <div class="import-integrity-grid">
-          ${checks.map(check => `
-            <div class="import-integrity-check import-integrity-${escapeHtml(check.level || "ok")}">
-              <strong>${escapeHtml(check.label || "")}</strong>
-              <span class="import-integrity-status">${escapeHtml(check.status || "")}</span>
-              <span class="import-integrity-detail">${escapeHtml(check.detail || "")}</span>
-            </div>
-          `).join("")}
-        </div>
+        <div class="import-inventory-footnote">共 ${rows.length} 条记录${importInventoryFilter !== "all" ? `（当前筛选，全部 ${totalFiles} 个文件）` : ""} · 数据不同步请点上方红色「更新数据」</div>
       `;
     }
 
     async function loadImportInventory() {
-      const response = await fetch("/api/import/inventory");
+      const response = await fetch("/api/import/inventory", { cache: "no-store" });
+      if (!response.ok) throw new Error("无法获取导入记录");
       const data = await response.json();
-      const summary = data.summary || {};
-      if ($("importPeopleCount")) {
-        $("importPeopleCount").textContent = String(summary.peopleCount || 0);
-      }
-      if ($("importSourceLabel")) {
-        $("importSourceLabel").textContent = summary.reviewDataSource === "demo"
-          ? "当前为内置演示数据；上传盘点台账后自动切换为正式数据"
-          : summary.reviewDataSource === "imported"
-            ? `已导入盘点台账，共 ${summary.reviewPeople || 0} 人`
-            : "尚未上传盘点台账，请先在上方第 1 行上传";
-      }
-      renderImportIntegrity(data);
+      applyImportSourceLabel(data.summary || {});
       renderImportFileInventory(data);
+      return data;
     }
 
-    function updateReviewDataSourceStatus() {
-      loadImportInventory().catch(() => {});
+    async function refreshImportData(showStatus = true) {
+      const status = $("importActionStatus");
+      const btn = $("importInventoryRefreshBtn");
+      if (btn) btn.disabled = true;
+      if (showStatus && status) status.textContent = "正在更新数据（重新合并导入文件 + 同步九宫格与各分析入口）…";
+      try {
+        const refreshResponse = await fetch("/api/import/refresh", { method: "POST", cache: "no-store" });
+        const data = await refreshResponse.json();
+        if (!refreshResponse.ok || data.error) throw new Error(data.error || "服务器合并失败");
+        importInventoryData = data;
+        applyImportSourceLabel(data.summary || {});
+        renderImportFileInventory(data);
+        await loadPeople();
+        const totalFiles = ["review", "employee", "profiles", "cadre360", "noGrowth", "talentPool"]
+          .reduce((sum, key) => sum + (data[key]?.fileCount || 0), 0);
+        const poolCount = data.talentPool?.totalPeople || 0;
+        if (showStatus && status) {
+          status.textContent = `已同步：${data.summary?.peopleCount || 0} 人 · ${totalFiles} 个文件${poolCount ? ` · ${poolCount} 个人才池` : ""} · 九宫格/干部/成长性/AI 入口已刷新。`;
+        }
+      } catch (error) {
+        if (showStatus && status) status.textContent = `更新失败：${error.message}`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     async function loadCalibrationSyncStatus() {
@@ -11258,16 +11941,20 @@
       }
     }
 
-    async function loadPeople() {
+    async function loadPeople(options = {}) {
       const [peopleResponse, overridesResponse] = await Promise.all([
-        fetch("/api/people"),
-        fetch("/api/overrides")
+        fetch("/api/people", { cache: "no-store" }),
+        fetch("/api/overrides", { cache: "no-store" })
       ]);
       const payload = await peopleResponse.json();
       const overridesPayload = await overridesResponse.json().catch(() => ({}));
       lastSavedAt = overridesPayload.updatedAt || "";
       people = payload.people;
-      updateReviewDataSourceStatus();
+      applyImportSourceLabel({
+        peopleCount: people.length,
+        reviewPeople: people.length,
+        reviewDataSource: payload.reviewDataSource,
+      });
       people.forEach(person => {
         person.incentives = normalizeMultiValue(person.incentives);
         person.developmentAdvice = normalizeMultiValue(person.developmentAdvice);
@@ -11285,12 +11972,27 @@
         profileExpanded = false;
       }
       dirty = false;
+      clearUndoStack();
+      syncAllModuleViews();
+    }
+
+    function syncAllModuleViews() {
       initFilters();
       render();
       renderTalentSearch();
-      if (currentPage === "7") renderCadreAnalysis();
-      if (currentPage === "8") renderGrowthWarningPage();
-      if (currentPage === "9") renderAiTalentAnalysis();
+      if (cadrePageReady) {
+        refreshCadreFilterOptions();
+        updateCadreFilterLabels();
+      }
+      if (growthPageReady) {
+        refreshGrowthFilterOptions();
+        updateGrowthFilterLabels();
+      }
+      renderCadreAnalysis({ force: true });
+      renderGrowthWarningPage({ force: true });
+      renderAiTalentAnalysis({ force: true });
+      updateAllCalibrationSaveStatus();
+      syncCalibrationSavedPillStates();
     }
 
     function initFilters() {
@@ -11345,27 +12047,23 @@
     function updateWorkbenchStatus(message) {
       const items = filteredPeople();
       const gridAdjustments = gridAdjustmentCount();
-      const unsaved = unsavedChangeCount();
+      const unsaved = pendingChangeCount();
       const saved = calibrationSyncData?.savedCount ?? 0;
+      const pending = hasUnsavedCalibrationWork();
       const filterEl = $("statusFilterCount");
       const calibrationEl = $("statusCalibrationCount");
       const saveBtn = $("saveBtn");
       if (filterEl) filterEl.innerHTML = `当前筛选 <strong>${items.length}</strong> 人`;
       if ($("filterBarCount")) $("filterBarCount").innerHTML = `当前筛选 <strong>${items.length}</strong> 人`;
       if (calibrationEl) {
-        calibrationEl.innerHTML = dirty
+        calibrationEl.innerHTML = pending
           ? `未保存 <strong>${unsaved}</strong> 项`
           : `已保存 <strong>${saved}</strong> 条校准记录`;
-        calibrationEl.classList.toggle("active", saved > 0 || unsaved > 0);
+        calibrationEl.classList.toggle("active", saved > 0 || pending);
       }
-      if (saveBtn) saveBtn.classList.toggle("dirty-pulse", unsaved > 0);
-      if ($("statusLine")) {
-        $("statusLine").textContent = message || (dirty
-          ? `有 ${unsaved} 项未保存（与干部/成长性预警共用），落格调整 ${gridAdjustments} 项`
-          : `已拉通各入口 · 已保存 ${saved} 条校准记录 · 落格调整 ${gridAdjustments} 项`);
-      }
-      if (currentPage === "7" || currentPage === "8") updateCadreSaveStatus(message);
+      if (saveBtn) saveBtn.classList.toggle("dirty-pulse", pending);
       updateFilterLabels();
+      syncCalibrationSavedPillStates();
     }
 
     function bindFilterPanels() {
@@ -11402,7 +12100,9 @@
           const panel = $(`${key}FilterPanel`);
           panel?.querySelectorAll("input[type='checkbox']").forEach(input => { input.checked = false; });
           document.querySelector(`.filter-field[data-filter="${key}"]`)?.classList.remove("open");
+          if (key === "calibrationDiff") calibratedOnlyFilter["3"] = false;
           updateFilterLabels();
+          syncCalibrationSavedPillStates();
           render();
         };
       });
@@ -11457,7 +12157,9 @@
           const key = button.dataset.filterClear;
           filters[key].clear();
           button.closest(".filter-panel").querySelectorAll("input[type='checkbox']").forEach(input => input.checked = false);
+          if (key === "calibrationDiff") calibratedOnlyFilter["3"] = false;
           updateFilterLabels();
+          syncCalibrationSavedPillStates();
           render();
         };
       });
@@ -11466,7 +12168,11 @@
         button.onclick = () => {
           const key = button.dataset.filterApply;
           filters[key] = new Set([...button.closest(".filter-panel").querySelectorAll("input[type='checkbox']:checked")].map(input => input.value));
+          if (key === "calibrationDiff") {
+            calibratedOnlyFilter["3"] = filters.calibrationDiff.size === 1 && filters.calibrationDiff.has("有差异");
+          }
           updateFilterLabels();
+          syncCalibrationSavedPillStates();
           button.closest(".filter-field").classList.remove("open");
           render();
         };
@@ -11607,32 +12313,6 @@
       labels.forEach((label, index) => {
         label.style.height = `${rowHeights[index]}px`;
       });
-    }
-
-    function renderDistribution(items) {
-      const count = id => items.filter(person => Number(person.gridCurrent) === id).length;
-      const total = items.length || 1;
-      const grids = gridDefs.slice().sort((a, b) => a.id - b.id);
-      const deviationCell = grid => {
-        const actual = Math.round(count(grid.id) / total * 100);
-        const diff = actual - grid.ratio;
-        const cls = Math.abs(diff) >= 5 ? "deviation-high" : "deviation-ok";
-        const sign = diff > 0 ? "+" : "";
-        return `<td class="${cls}">${sign}${diff}%</td>`;
-      };
-      $("distributionTable").innerHTML = `
-        <thead><tr><th>项目</th>${grids.map(grid => `<th>${grid.id} ${grid.name}</th>`).join("")}</tr></thead>
-        <tbody>
-          <tr><td>建议比例</td>${grids.map(grid => `<td>${grid.ratio}%</td>`).join("")}</tr>
-          <tr><td>实际比例</td>${grids.map(grid => `<td>${Math.round(count(grid.id) / total * 100)}%</td>`).join("")}</tr>
-          <tr><td>偏差</td>${grids.map(grid => deviationCell(grid)).join("")}</tr>
-          <tr><td>人数</td>${grids.map(grid => `<td>${count(grid.id)}</td>`).join("")}</tr>
-        </tbody>
-      `;
-      const panel = $("distributionPanel");
-      const toggleLabel = $("distributionToggleLabel");
-      if (panel) panel.classList.toggle("collapsed", !distributionExpanded);
-      if (toggleLabel) toggleLabel.textContent = distributionExpanded ? "收起" : "展开";
     }
 
     function scoreModule(title, score, details, open = false) {
@@ -12050,7 +12730,6 @@
       }
       renderStats(items);
       renderMatrix(items);
-      renderDistribution(items);
       renderProfile();
       updateWorkbenchStatus();
       syncSideHeight();
@@ -12070,6 +12749,7 @@
         syncCadreReasonField(person);
       });
       dirty = false;
+      clearUndoStack();
       lastSavedAt = payload.updatedAt || lastSavedAt;
       await loadCalibrationSyncStatus();
       const historyText = payload.historyAdded ? `，新增 ${payload.historyAdded} 条历史` : "，本次无新增历史";
@@ -12078,7 +12758,7 @@
     }
 
     async function exportChanges(mode) {
-      if (dirty) await saveOverrides();
+      if (hasUnsavedCalibrationWork()) await saveAllCalibrationWork();
       let verify = {};
       try {
         const verifyRes = await fetch("/api/calibration/verify");
@@ -12100,79 +12780,9 @@
         const ok = window.confirm(`导出前复查：\n${preview}${suffix}\n\n确认导出？`);
         if (!ok) return;
       }
-      const exportMode = mode || $("exportMode")?.value || "all";
+      const exportMode = mode === "diff" ? "diff" : "all";
       const endpoint = exportMode === "diff" ? "/api/export/calibration-differences" : "/api/export/calibrated-excel";
       window.location.href = endpoint;
-    }
-
-    async function exportCalibrationHistory() {
-      if (dirty) await saveOverrides();
-      window.location.href = "/api/export/calibration-history";
-    }
-
-    async function uploadFile(endpoint, fileInputId, statusId) {
-      const input = $(fileInputId);
-      const status = $(statusId);
-      const files = [...input.files];
-      if (!files.length) {
-        status.textContent = "请先选择文件。";
-        return null;
-      }
-      status.textContent = files.length > 1 ? `正在导入 ${files.length} 个文件...` : "正在导入...";
-      const form = new FormData();
-      files.forEach(file => form.append("file", file));
-      const response = await fetch(endpoint, { method: "POST", body: form });
-      const payload = await response.json();
-      if (!response.ok || payload.error) {
-        throw new Error(payload.error || "导入失败");
-      }
-      const fileCount = payload.files?.length || files.length;
-      status.textContent = payload.message || `导入成功：${fileCount} 个文件，当前合计 ${payload.rows ?? 0} 条`;
-      resetImportFileLabel(fileInputId);
-      await loadImportInventory().catch(() => {});
-      return payload;
-    }
-
-    async function importReviewExcel(event) {
-      event.preventDefault();
-      try {
-        await uploadFile("/api/import/review-excel", "reviewExcelInput", "reviewImportStatus");
-        await loadPeople();
-      } catch (error) {
-        $("reviewImportStatus").textContent = `导入失败：${error.message}`;
-      }
-    }
-
-    async function importBaselineExcel(event) {
-      event.preventDefault();
-      try {
-        const payload = await uploadFile("/api/import/baseline-excel", "baselineExcelInput", "baselineImportStatus");
-        $("baselineImportStatus").textContent = `${payload.message || "初始基准已补录。"} 当前基准人数：${payload.baselineRows ?? 0}`;
-        await loadPeople();
-      } catch (error) {
-        $("baselineImportStatus").textContent = `补录失败：${error.message}`;
-      }
-    }
-
-    async function importProfilesJson(event) {
-      event.preventDefault();
-      try {
-        const payload = await uploadFile("/api/import/annual-performance-excel", "profileJsonInput", "profileImportStatus");
-        if (payload?.message) $("profileImportStatus").textContent = payload.message;
-        await loadPeople();
-      } catch (error) {
-        $("profileImportStatus").textContent = `导入失败：${error.message}`;
-      }
-    }
-
-    async function importEmployeeRosterExcel(event) {
-      event.preventDefault();
-      try {
-        await uploadFile("/api/import/employee-roster-excel", "employeeRosterExcelInput", "employeeRosterImportStatus");
-        await loadPeople();
-      } catch (error) {
-        $("employeeRosterImportStatus").textContent = `导入失败：${error.message}`;
-      }
     }
 
     async function clearDataModule(module, label) {
@@ -12184,7 +12794,6 @@
         profiles: "profileImportStatus",
         cadre360: "cadre360ImportStatus",
         noGrowth: "noGrowthImportStatus",
-        baseline: "baselineImportStatus",
         calibration: "importAdvancedStatus",
         talentPools: "talentPoolStatus",
       };
@@ -12214,23 +12823,17 @@
         render();
       }
       if (module === "report") {
-        await loadReportStudio().catch(() => {});
+        await loadReportAssets().catch(() => {});
+        await loadGeneratedReport().catch(() => {});
       }
       await loadImportInventory().catch(() => {});
       status.textContent = `已完成：${payload.label || label}`;
     }
 
-    async function uploadReportAssetBatch(endpoint, inputId) {
-      try {
-        await uploadReportFiles(endpoint, inputId);
-      } catch (error) {
-        $("reportGenerateStatus").textContent = `上传失败：${error.message}`;
-      }
-    }
-
     function resetSelected() {
       const person = selectedPerson();
       if (!person) return;
+      pushUndoSnapshot();
       person.gridCurrent = validGridId(person.gridOriginal) ? Number(person.gridOriginal) : null;
       person.hasCalibratedGrid = Boolean(person.gridCurrentLabel);
       person.aiAbilityCalibrated = person.aiAbilityOriginal;
@@ -12244,22 +12847,9 @@
     }
 
     function resetAll() {
-      const first = window.confirm("确认重置全部人员的现场校准调整？此操作不可自动撤销。");
-      if (!first) return;
-      const second = window.confirm("请再次确认：将清空所有未保存和已编辑的校准内容（需保存后才写入文件）。");
-      if (!second) return;
-      people.forEach(person => {
-        person.gridCurrent = validGridId(person.gridOriginal) ? Number(person.gridOriginal) : null;
-        person.hasCalibratedGrid = Boolean(person.gridCurrentLabel);
-        person.aiAbilityCalibrated = person.aiAbilityOriginal;
-        person.incentives = person.incentivesOriginal || "";
-        person.developmentAdvice = person.developmentAdviceOriginal || "";
-        person.growthWarningManuallyCalibrated = false;
-        person.adjustment = {};
-        syncPersonGrowthWarningState(person);
+      resetAllCalibration().catch(error => {
+        updateWorkbenchStatus(`重置失败：${error.message}`);
       });
-      dirty = true;
-      render();
     }
 
     document.querySelectorAll(".nav-item").forEach(item => {
@@ -12268,40 +12858,53 @@
         goToPage(item.dataset.page);
       });
     });
+    document.addEventListener("click", event => {
+      const jump = event.target.closest("[data-jump-page]");
+      if (!jump) return;
+      event.preventDefault();
+      goToPage(jump.dataset.jumpPage);
+    });
+    document.querySelectorAll(".calibration-saved-pill[data-cal-filter-page]").forEach(pill => {
+      pill.addEventListener("click", () => toggleCalibratedOnlyFilter(pill.dataset.calFilterPage));
+    });
     $("cadreSearchInput")?.addEventListener("input", () => renderCadreAnalysis());
     $("cadreClearFilterBtn")?.addEventListener("click", () => {
       Object.keys(cadreFilters).forEach(key => cadreFilters[key].clear());
       cadreStatFocus = null;
+      calibratedOnlyFilter["7"] = false;
       if ($("cadreSearchInput")) $("cadreSearchInput").value = "";
       initCadreFilters();
+      syncCalibrationSavedPillStates();
       renderCadreAnalysis();
     });
     $("growthSearchInput")?.addEventListener("input", () => renderGrowthWarningPage());
     $("growthClearFilterBtn")?.addEventListener("click", () => {
       Object.keys(growthFilters).forEach(key => growthFilters[key].clear());
+      calibratedOnlyFilter["8"] = false;
       if ($("growthSearchInput")) $("growthSearchInput").value = "";
       initGrowthFilters();
+      syncCalibrationSavedPillStates();
       renderGrowthWarningPage();
     });
     $("aiTalentSearchInput")?.addEventListener("input", () => renderAiTalentAnalysis());
     $("aiTalentClearFilterBtn")?.addEventListener("click", () => {
       Object.keys(aiTalentFilters).forEach(key => aiTalentFilters[key].clear());
       aiTalentCategoryFocus = null;
+      calibratedOnlyFilter["9"] = false;
       if ($("aiTalentSearchInput")) $("aiTalentSearchInput").value = "";
       initAiTalentFilters();
+      syncCalibrationSavedPillStates();
       renderAiTalentAnalysis();
     });
     window.addEventListener("beforeunload", event => {
-      if (!dirty && !aiTalentDirty) return;
+      if (!hasUnsavedCalibrationWork()) return;
       event.preventDefault();
-      event.returnValue = "";
+      event.returnValue = "有未保存的校准调整，离开前请先保存或确认自动保存。";
     });
     $("sidebarToggle").addEventListener("click", toggleSidebar);
     document.addEventListener("click", () => {
       document.querySelectorAll(".filter-field.open").forEach(field => field.classList.remove("open"));
       document.querySelectorAll(".multi-dropdown.open").forEach(field => field.classList.remove("open"));
-      $("moreMenu")?.classList.remove("open");
-      $("moreMenuBtn")?.setAttribute("aria-expanded", "false");
     });
     window.addEventListener("resize", () => {
       syncAxisRows();
@@ -12316,103 +12919,44 @@
     });
     $("clearFilterBtn").addEventListener("click", () => {
       Object.values(filters).forEach(set => set.clear());
+      calibratedOnlyFilter["3"] = false;
       if ($("calibrationSearchInput")) $("calibrationSearchInput").value = "";
       bindFilterPanels();
       document.querySelectorAll(".filter-panel input[type='checkbox']").forEach(input => input.checked = false);
       updateFilterLabels();
+      syncCalibrationSavedPillStates();
       render();
     });
     $("calibrationSearchInput")?.addEventListener("input", () => render());
-    $("distributionToggle")?.addEventListener("click", () => {
-      distributionExpanded = !distributionExpanded;
-      renderDistribution(filteredPeople());
-    });
     $("closeProfileBtn")?.addEventListener("click", () => {
       profileExpanded = false;
       render();
     });
-    $("moreMenuBtn")?.addEventListener("click", event => {
-      event.stopPropagation();
-      const menu = $("moreMenu");
-      const open = menu.classList.toggle("open");
-      $("moreMenuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+    $("saveBtn").addEventListener("click", () => {
+      saveAllCalibrationWork().catch(error => updateAllCalibrationSaveStatus(`保存失败：${error.message}`));
     });
-    $("moreMenu")?.addEventListener("click", event => event.stopPropagation());
-    $("reloadBtn").addEventListener("click", () => {
-      $("moreMenu")?.classList.remove("open");
-      loadPeople();
+    document.querySelectorAll(".calibration-undo-btn").forEach(btn => {
+      btn.addEventListener("click", () => undoLastCalibrationStep());
     });
-    $("saveBtn").addEventListener("click", saveOverrides);
-    $("cadreSaveBtn")?.addEventListener("click", saveOverrides);
-    $("growthSaveBtn")?.addEventListener("click", saveOverrides);
+    $("cadreSaveBtn")?.addEventListener("click", () => {
+      saveAllCalibrationWork().catch(error => updateAllCalibrationSaveStatus(`保存失败：${error.message}`));
+    });
+    $("growthSaveBtn")?.addEventListener("click", () => {
+      saveAllCalibrationWork().catch(error => updateAllCalibrationSaveStatus(`保存失败：${error.message}`));
+    });
     $("aiTalentSaveBtn")?.addEventListener("click", () => {
-      saveAiTalentSettings().catch(error => {
-        updateAiTalentSaveStatus(`保存失败：${error.message}`);
-      });
+      saveAllCalibrationWork().catch(error => updateAllCalibrationSaveStatus(`保存失败：${error.message}`));
     });
     $("exportBtn").addEventListener("click", () => exportChanges("all"));
-    $("exportAllBtn")?.addEventListener("click", () => {
-      $("moreMenu")?.classList.remove("open");
-      if ($("exportMode")) $("exportMode").value = "all";
-      exportChanges("all");
-    });
-    $("exportDiffBtn")?.addEventListener("click", () => {
-      $("moreMenu")?.classList.remove("open");
-      if ($("exportMode")) $("exportMode").value = "diff";
-      exportChanges("diff");
-    });
-    $("exportHistoryBtn").addEventListener("click", () => {
-      $("moreMenu")?.classList.remove("open");
-      exportCalibrationHistory();
-    });
-    $("resetSelectedBtn").addEventListener("click", resetSelected);
-    $("resetAllBtn").addEventListener("click", () => {
-      $("moreMenu")?.classList.remove("open");
-      resetAll();
+    $("exportDiffBtn")?.addEventListener("click", () => exportChanges("diff"));
+    document.querySelectorAll(".calibration-reset-btn").forEach(btn => {
+      btn.addEventListener("click", () => resetAll());
     });
     $("aiConfigForm").addEventListener("submit", saveAiConfig);
     $("aiChatForm").addEventListener("submit", sendAiMessage);
-    $("reportPreviewBtn")?.addEventListener("click", () => previewReportStructure().catch(error => {
-      $("reportGenerateStatus").textContent = `预览失败：${error.message}`;
-    }));
-    $("reportGenerateBtn")?.addEventListener("click", () => generateStructuredReport().catch(error => {
-      $("reportGenerateStatus").textContent = `生成失败：${error.message}`;
-    }));
-    $("reportReferenceUploadBtn")?.addEventListener("click", () => uploadReportAssetBatch("/api/report/upload-reference", "reportReferenceInput"));
-    $("reportMaterialUploadBtn")?.addEventListener("click", () => uploadReportAssetBatch("/api/report/upload-material", "reportMaterialInput"));
-    $("reportSkillUploadBtn")?.addEventListener("click", () => uploadReportAssetBatch("/api/report/upload-skill", "skillFileInput"));
-    $("reportSaveTemplateBtn")?.addEventListener("click", () => saveCurrentReportTemplate().catch(error => {
-      $("reportGenerateStatus").textContent = `保存模板失败：${error.message}`;
-    }));
-    $("reportExportDocxBtn")?.addEventListener("click", () => exportReportFile("docx"));
-    $("reportExportPptxBtn")?.addEventListener("click", () => exportReportFile("pptx"));
-    $("reviewImportForm").addEventListener("submit", importReviewExcel);
-    $("baselineImportForm").addEventListener("submit", importBaselineExcel);
-    async function importCadre360Excel(event) {
-      event.preventDefault();
-      try {
-        await uploadFile("/api/import/cadre-360-excel", "cadre360ExcelInput", "cadre360ImportStatus");
-        await loadPeople();
-      } catch (error) {
-        $("cadre360ImportStatus").textContent = `导入失败：${error.message}`;
-      }
-    }
-
-    async function importNoGrowthExcel(event) {
-      event.preventDefault();
-      try {
-        const payload = await uploadFile("/api/import/no-growth-excel", "noGrowthExcelInput", "noGrowthImportStatus");
-        if (payload?.message) $("noGrowthImportStatus").textContent = payload.message;
-        await loadPeople();
-      } catch (error) {
-        $("noGrowthImportStatus").textContent = `导入失败：${error.message}`;
-      }
-    }
-
-    $("profileImportForm").addEventListener("submit", importProfilesJson);
-    $("employeeRosterImportForm").addEventListener("submit", importEmployeeRosterExcel);
-    $("cadre360ImportForm")?.addEventListener("submit", importCadre360Excel);
-    $("noGrowthImportForm")?.addEventListener("submit", importNoGrowthExcel);
+    $("skillImportForm").addEventListener("submit", importReportSkill);
+    $("materialImportForm").addEventListener("submit", importReportMaterial);
+    $("reportGenerateForm").addEventListener("submit", generateReport);
     document.querySelectorAll("[data-clear-module]").forEach(button => {
       button.addEventListener("click", () => {
         clearDataModule(button.dataset.clearModule, button.dataset.clearLabel || button.textContent.trim()).catch(error => {
@@ -12421,15 +12965,8 @@
         });
       });
     });
-    $("saveTalentPoolBtn").addEventListener("click", () => {
-      upsertTalentPool().catch(error => {
-        $("talentPoolStatus").textContent = `保存失败：${error.message}`;
-      });
-    });
-    $("cancelTalentPoolEditBtn").addEventListener("click", () => {
-      setTalentPoolForm();
-      $("talentPoolStatus").textContent = "已取消编辑。";
-    });
+    loadReportAssets().catch(() => {});
+    loadGeneratedReport().catch(() => {});
     loadAppSettings().catch(() => {});
     loadAiConfig().catch(error => appendAiMessage("assistant", `AI 配置加载失败：${error.message}`));
     initImportStudio();

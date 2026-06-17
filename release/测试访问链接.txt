@@ -1,11 +1,11 @@
 三七互娱集团人才盘点 · 测试访问地址
 ================================
-更新时间：2026-06-15 21:01（家里 WiFi）
+更新时间：2026-06-17 12:22
 
 【方式一：公网链接（推荐，同事不在同一 WiFi 也能用）】
 
 当前有效链接（请发给同事）：
-https://written-sets-vernon-relaxation.trycloudflare.com/index.html
+https://acknowledge-raising-necklace-navigate.trycloudflare.com/index.html
 
 ⚠ 链接会过期：关闭分享程序、关机、断网后失效，需重新运行「启动公网分享.bat」生成新链接。
 ⚠ 需保持本机运行公网隧道（cloudflared），且本地服务端口 8770 正常。

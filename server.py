@@ -98,6 +98,7 @@ class DataStore:
         self.employee_source_dir = self.data_dir / "员工关系"
         self.cadre_360_source_dir = self.data_dir / "干部360评分"
         self.no_growth_source_dir = self.data_dir / "无成长表"
+        self.talent_pool_source_dir = self.data_dir / "人才池"
         self.legacy_review_source_dir = self.data_dir / "鐩樼偣缁撴灉"
         self.legacy_profile_source_dir = self.data_dir / "浜烘墠妗ｆ"
         self.review_path = self.data_dir / "talent_review_2026.json"
@@ -255,12 +256,12 @@ class DataStore:
             write_json(self.overrides_path, {"version": "2026-talent-calibration-v1", "updatedAt": "", "changes": []})
             write_json(self.history_path, {"version": "2026-talent-calibration-history-v1", "updatedAt": "", "events": []})
         elif module == "talentPools":
+            clear_files(self.talent_pool_source_dir, ["*.xlsx"])
             write_json(self.talent_pool_path, {"pools": []})
         elif module == "report":
-            clear_files(self.report_engine.skill_dir, ["*"])
-            clear_files(self.report_engine.material_dir, ["*"])
-            clear_files(self.report_engine.reference_dir, ["*"])
-            write_json(self.report_engine.latest_path, {"content": "", "updatedAt": "", "source": "none", "sections": []})
+            clear_files(self.report_skill_dir, ["*"])
+            clear_files(self.report_material_dir, ["*"])
+            write_json(self.generated_report_path, {"content": "", "updatedAt": "", "source": "none"})
         elif module == "uploads":
             clear_files(self.data_dir / "uploads", ["*"])
         elif module == "exports":
@@ -274,6 +275,29 @@ class DataStore:
             "clearedFiles": len(cleared_files),
             "clearedAt": datetime.now().isoformat(timespec="seconds"),
         }
+
+    def delete_import_file(self, module: str, filename: str):
+        module = str(module or "").strip()
+        safe_name = Path(filename or "").name
+        if not safe_name:
+            raise ValueError("缺少要删除的文件名。")
+        dispatch = {
+            "review": (self.review_source_dir, self.rebuild_review_from_sources),
+            "employee": (self.employee_source_dir, self.rebuild_employee_map_from_sources),
+            "profiles": (self.profile_source_dir, self.rebuild_annual_performance_from_sources),
+            "cadre360": (self.cadre_360_source_dir, self.rebuild_cadre_360_from_sources),
+            "noGrowth": (self.no_growth_source_dir, self.rebuild_no_growth_from_sources),
+            "talentPool": (self.talent_pool_source_dir, self.rebuild_talent_pools_from_sources),
+        }
+        if module not in dispatch:
+            raise ValueError("未知数据模块。")
+        folder, rebuild = dispatch[module]
+        target = folder / safe_name
+        if not target.exists() or not target.is_file():
+            raise ValueError("文件不存在或已删除。")
+        target.unlink()
+        rebuild()
+        return {"ok": True, "module": module, "filename": safe_name}
 
     def _imported_review_path(self):
         return self._latest_file_in([self.review_source_dir, self.legacy_review_source_dir], "*.json")
@@ -1049,6 +1073,8 @@ class DataStore:
         cadre_360_data = self._read_json(self.cadre_360_path, {})
         no_growth_file_list = self._folder_file_inventory(self.no_growth_source_dir, "*.xlsx")
         no_growth_merged = self._read_no_growth_merged()
+        talent_pool_file_list = self._folder_file_inventory(self.talent_pool_source_dir, "*.xlsx")
+        talent_pool_data = self.talent_pools()
         merged_people = self.people()
 
         def module_block(label, files, total_people):
@@ -1071,12 +1097,22 @@ class DataStore:
             "profiles": module_block("25年度绩效", profile_file_list, len(self.profiles())),
             "cadre360": module_block("干部360评分", cadre_360_file_list, cadre_360_data.get("rows", 0) if isinstance(cadre_360_data, dict) else 0),
             "noGrowth": module_block("无成长表", no_growth_file_list, len(no_growth_merged)),
+            "talentPool": module_block("人才池", talent_pool_file_list, len(talent_pool_data.get("pools", []))),
             "baseline": {
                 "label": "初始基准",
                 "totalPeople": len(baseline.get("byEmployeeId", {})),
                 "updatedAt": baseline.get("updatedAt", ""),
             },
         }
+
+    def refresh_all_imports(self):
+        self.rebuild_review_from_sources()
+        self.rebuild_employee_map_from_sources()
+        self.rebuild_annual_performance_from_sources()
+        self.rebuild_cadre_360_from_sources()
+        self.rebuild_no_growth_from_sources()
+        self.rebuild_talent_pools_from_sources()
+        return self.import_inventory()
 
     def import_baseline_excels(self, files):
         timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
@@ -2166,6 +2202,85 @@ class DataStore:
         self.talent_pool_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
         return payload
 
+    def _talent_pool_records_from_excel(self, source_path: Path):
+        headers, rows = self._excel_rows(source_path)
+        if not headers:
+            return []
+        header_map = {}
+        for index, header in enumerate(headers):
+            key = str(header or "").strip()
+            if key:
+                header_map[key] = index
+        def col(*names):
+            for name in names:
+                if name in header_map:
+                    return header_map[name]
+            return None
+        pool_col = col("人才池名称", "人才池", "池名称")
+        member_col = col("姓名", "人员", "成员", "人员名单")
+        if pool_col is None or member_col is None:
+            raise ValueError("未识别到人才池 Excel：需含「人才池名称」与「姓名」列。")
+        records = []
+        for row in rows:
+            pool_name = self._text(row[pool_col] if pool_col < len(row) else "")
+            member_raw = self._text(row[member_col] if member_col < len(row) else "")
+            if not pool_name or not member_raw:
+                continue
+            for part in re.split(r"[;；\n\r]+", member_raw):
+                member = part.strip()
+                if member:
+                    records.append({"name": pool_name, "member": member})
+        return records
+
+    def rebuild_talent_pools_from_sources(self):
+        self.talent_pool_source_dir.mkdir(parents=True, exist_ok=True)
+        merged = {}
+        file_stats = []
+        excel_files = sorted(
+            [path for path in self.talent_pool_source_dir.glob("*.xlsx") if path.is_file()],
+            key=lambda path: (path.stat().st_mtime, path.name),
+        )
+        for excel_path in excel_files:
+            rows_in_file = 0
+            for record in self._talent_pool_records_from_excel(excel_path):
+                pool_name = record["name"]
+                member = record["member"]
+                members = merged.setdefault(pool_name, [])
+                if member not in members:
+                    members.append(member)
+                rows_in_file += 1
+            file_stats.append(
+                {
+                    "filename": excel_path.name,
+                    "rowsInFile": rows_in_file,
+                    "size": excel_path.stat().st_size,
+                    "updatedAt": datetime.fromtimestamp(excel_path.stat().st_mtime).isoformat(timespec="seconds"),
+                }
+            )
+        pools = [{"name": name, "members": members} for name, members in merged.items()]
+        self.save_talent_pools(pools)
+        return {"pools": pools}, file_stats
+
+    def import_talent_pool_excels(self, files):
+        timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+        self.talent_pool_source_dir.mkdir(parents=True, exist_ok=True)
+        saved_files = []
+        added_rows = 0
+        for index, (source_path, filename) in enumerate(files, start=1):
+            safe_name = Path(filename).name or f"talent_pool_{timestamp}_{index}.xlsx"
+            target = self.talent_pool_source_dir / safe_name
+            target.write_bytes(Path(source_path).read_bytes())
+            added_rows += len(self._talent_pool_records_from_excel(target))
+            saved_files.append(safe_name)
+        payload, file_stats = self.rebuild_talent_pools_from_sources()
+        return {
+            "rows": len(payload.get("pools", [])),
+            "addedRows": added_rows,
+            "files": saved_files,
+            "inventory": file_stats,
+            "message": f"已导入 {len(saved_files)} 个人才池文件，当前 {len(payload.get('pools', []))} 个人才池。",
+        }
+
     def _history_source_values(self, source):
         baseline = self._baseline_for_record(source)
         original_grid = baseline.get("gridImportedOriginal", baseline.get("grid"))
@@ -2383,12 +2498,89 @@ class DataStore:
                 return value
         return ""
 
-    def _export_employee_id(self, person):
-        profile_id = (person.get("profile") or {}).get("employeeId", "")
-        employee_id = person.get("employeeId", "")
-        if profile_id and "|" in str(employee_id):
+    def _looks_like_department_path(self, value):
+        text = str(value or "").strip()
+        if not text:
+            return False
+        if "|" in text:
+            return True
+        if "/" in text and any(token in text for token in ("中心", "事业", "技术", "部", "组", "公司")):
+            return True
+        return False
+
+    def _invalid_as_employee_id(self, value, person=None):
+        text = self._normalize_employee_id(value)
+        if not text:
+            return True
+        if self._looks_like_department_path(text):
+            return True
+        raw = (person or {}).get("raw", {}) or {}
+        dept_candidates = {
+            str(raw.get("组织全称") or "").strip(),
+            str(raw.get("部门") or "").strip(),
+            str((person or {}).get("departmentPath") or "").strip(),
+        }
+        for dept in dept_candidates:
+            if not dept:
+                continue
+            if text == dept:
+                return True
+            for part in dept.replace(">", "/").split("/"):
+                part = part.strip()
+                if part and text == part:
+                    return True
+        return False
+
+    def _resolve_export_employee_id(self, person):
+        raw = person.get("raw", {}) or {}
+        name = str(person.get("name") or "").strip()
+        employee_map = self.employee_map()
+
+        for key in ("工号", "员工ID", "员工编号"):
+            value = self._normalize_employee_id(raw.get(key, ""))
+            if value and not self._invalid_as_employee_id(value, person):
+                return value
+
+        if name and name in employee_map.get("byName", {}):
+            mapped = self._normalize_employee_id(employee_map["byName"][name].get("employeeId", ""))
+            if mapped and not self._invalid_as_employee_id(mapped, person):
+                return mapped
+
+        profile_id = self._normalize_employee_id((person.get("profile") or {}).get("employeeId", ""))
+        if profile_id and not self._invalid_as_employee_id(profile_id, person):
             return profile_id
-        return employee_id
+
+        return ""
+
+    def _export_employee_id(self, person):
+        return self._resolve_export_employee_id(person)
+
+    def _export_combined_notes(self, person):
+        adjustment = person.get("adjustment") or {}
+        raw = person.get("raw", {}) or {}
+        note_lines = self._adjustment_text_lines(adjustment, "notes")
+        review_note = str(raw.get("综合备注", "") or person.get("reviewNote", "") or "").strip()
+        ai_notes = self.app_settings().get("aiTalentAnalysis", {}).get("personNotes", {})
+        lines = []
+        for line in note_lines:
+            lines.append(line)
+        ai_note = ai_notes.get(person.get("employeeId", ""))
+        if ai_note not in (None, ""):
+            for line in str(ai_note).splitlines():
+                clean = line.strip()
+                if clean:
+                    lines.append(clean)
+        if review_note:
+            for line in review_note.splitlines():
+                clean = line.strip()
+                if clean:
+                    lines.append(clean)
+        return "\n".join(list(dict.fromkeys(lines)))
+
+    def _export_calibration_reasons(self, person):
+        adjustment = person.get("adjustment") or {}
+        reason_lines = self._adjustment_text_lines(adjustment, "reason")
+        return "\n".join(list(dict.fromkeys(reason_lines)))
 
     def _export_detail_value(self, details, *names):
         for name in names:
@@ -2431,15 +2623,8 @@ class DataStore:
         raw = person.get("raw", {}) or {}
         incentives = self._normalize_multi_value(person.get("incentives", ""))
         development = self._normalize_multi_value(person.get("developmentAdvice", ""))
-        review_note = str(raw.get("综合备注", "") or person.get("reviewNote", "") or "").strip()
-        reason_lines = self._adjustment_text_lines(adjustment, "reason")
-        note_lines = self._adjustment_text_lines(adjustment, "notes")
-        combined_note_lines = []
-        combined_note_lines.extend([f"【校准原因】{line}" for line in reason_lines])
-        combined_note_lines.extend([f"【备注】{line}" for line in note_lines])
-        if review_note:
-            combined_note_lines.extend([line.strip() for line in review_note.splitlines() if line.strip()])
-        combined_note = "\n".join(list(dict.fromkeys(combined_note_lines)))
+        combined_note = self._export_combined_notes(person)
+        calibration_reason = self._export_calibration_reasons(person)
         calibrated_grid_label = ""
         if self._should_export_calibrated_grid(person, original_grid, current_grid):
             calibrated_grid_label = GRID_LABELS.get(current_grid, str(current_grid))
@@ -2476,7 +2661,7 @@ class DataStore:
             "*校准后无成长预警": growth_calibrated,
             "*激励": incentives,
             "*发展建议": development,
-            "*校准原因": "",
+            "*校准原因": calibration_reason,
             "校准后绩效": performance_calibrated,
             "九宫格位置": GRID_LABELS.get(original_grid, str(original_grid)) if original_grid else raw_value("九宫格位置"),
             "校准后九宫格位置": calibrated_grid_label,
@@ -2484,7 +2669,7 @@ class DataStore:
             "校准后无成长预警": growth_calibrated,
             "激励(可多选)": incentives,
             "发展建议(可多选)": development,
-            "校准原因": "",
+            "校准原因": calibration_reason,
             "综合备注": combined_note,
         }
         return values
@@ -2612,13 +2797,6 @@ class DataStore:
         source_excel = self._latest_file_in([self.review_source_dir, self.legacy_review_source_dir], "*.xlsx")
         workbook = load_workbook(template_path)
         sheet = workbook[workbook.sheetnames[0]]
-        remove_columns = []
-        for column in range(1, sheet.max_column + 1):
-            header = str(sheet.cell(row=2, column=column).value or "").strip().lstrip("*")
-            if header == "校准原因":
-                remove_columns.append(column)
-        for column in reversed(remove_columns):
-            sheet.delete_cols(column, 1)
         template_styles = [copy(sheet.cell(row=3, column=column)._style) for column in range(1, sheet.max_column + 1)]
         template_height = sheet.row_dimensions[3].height
         if sheet.max_row > 2:
@@ -3089,7 +3267,7 @@ class Handler(SimpleHTTPRequestHandler):
             self._send_json(self.store.talent_pools())
             return
         if path == "/api/report/assets":
-            self._send_json(self.store.report_engine.list_assets())
+            self._send_json(self.store.report_assets())
             return
         if path == "/api/report/config":
             engine = self.store.report_engine
@@ -3106,7 +3284,7 @@ class Handler(SimpleHTTPRequestHandler):
             self._send_json({"items": self.store.report_engine.list_history()})
             return
         if path == "/api/report/latest":
-            self._send_json(self.store.report_engine.latest_report())
+            self._send_json(self.store.generated_report())
             return
         if path.startswith("/api/report/export/"):
             export_format = path.rsplit("/", 1)[-1]
@@ -3257,19 +3435,37 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as error:
                 self._send_json({"error": str(error)}, status=400)
             return
-        if path in {"/api/report/upload-skill", "/api/report/upload-material", "/api/report/upload-reference"}:
+        if path == "/api/import/talent-pool-excel":
+            files = self._read_multipart_files()
+            if not files:
+                self._send_json({"error": "请选要导入的人才池 Excel 文件。"}, status=400)
+                return
+            temp_dir = self.store.data_dir / "uploads"
+            temp_dir.mkdir(parents=True, exist_ok=True)
+            temp_files = []
+            for filename, content in files:
+                temp_path = temp_dir / (Path(filename).name or "talent_pool.xlsx")
+                temp_path.write_bytes(content)
+                temp_files.append((temp_path, filename))
+            try:
+                self._send_json(self.store.import_talent_pool_excels(temp_files))
+            except Exception as error:
+                self._send_json({"error": str(error)}, status=400)
+            return
+        if path == "/api/import/refresh":
+            try:
+                self._send_json(self.store.refresh_all_imports())
+            except Exception as error:
+                self._send_json({"error": str(error)}, status=400)
+            return
+        if path in {"/api/report/upload-skill", "/api/report/upload-material"}:
             files = self._read_multipart_files()
             if not files:
                 self._send_json({"error": "请选择要导入的文件。"}, status=400)
                 return
-            kind_map = {
-                "/api/report/upload-skill": "skill",
-                "/api/report/upload-material": "material",
-                "/api/report/upload-reference": "reference",
-            }
-            kind = kind_map[path]
+            kind = "skill" if path == "/api/report/upload-skill" else "material"
             try:
-                uploaded = [self.store.report_engine.import_asset(kind, filename, content) for filename, content in files]
+                uploaded = [self.store.import_report_asset(kind, filename, content) for filename, content in files]
                 self._send_json({"rows": len(uploaded), "files": uploaded})
             except Exception as error:
                 self._send_json({"error": str(error)}, status=400)
@@ -3287,6 +3483,12 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/admin/clear-data-module":
             try:
                 self._send_json(self.store.clear_data_module(payload.get("module", "")))
+            except Exception as error:
+                self._send_json({"error": str(error)}, status=400)
+            return
+        if path == "/api/admin/delete-import-file":
+            try:
+                self._send_json(self.store.delete_import_file(payload.get("module", ""), payload.get("filename", "")))
             except Exception as error:
                 self._send_json({"error": str(error)}, status=400)
             return
@@ -3316,10 +3518,10 @@ class Handler(SimpleHTTPRequestHandler):
             self._send_json(self._call_ai_model(messages))
             return
         if path == "/api/report/generate":
-            result = self._generate_structured_report(payload or {})
-            if result.get("error"):
-                self._send_json(result, status=400 if not result.get("configured") else 200)
-                return
+            instruction = (payload.get("instruction") or "").strip()
+            result = self._call_ai_model(self._build_report_messages(instruction))
+            if result.get("message"):
+                result["report"] = self.store.save_generated_report(result["message"], instruction)
             self._send_json(result)
             return
         if path == "/api/report/preview":
