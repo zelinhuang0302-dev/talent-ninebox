@@ -25,7 +25,11 @@ from report_engine import ReportEngine
 
 def app_root():
     if getattr(sys, "frozen", False):
-        return Path(sys.executable).resolve().parent
+        exe_dir = Path(sys.executable).resolve().parent
+        parent = exe_dir.parent
+        if (parent / "index.html").exists():
+            return parent
+        return exe_dir
     return Path(__file__).resolve().parent
 
 
@@ -586,6 +590,7 @@ class DataStore:
                 "年度绩效评价",
             ],
         )
+        original_no_growth_warning = row.get("无成长预警", "")
         calibrated_no_growth_warning = row.get("校准后无成长预警", "") or row.get("无成长预警", "")
         record = {
             "employeeId": self._row_employee_id(row),
@@ -623,7 +628,7 @@ class DataStore:
             "aiTalentTagCalibrated": row.get("校准后AI人才标签", ""),
             "aiAbilityOriginal": row.get("校准后AI人才标签") or row.get("AI人才标签", ""),
             "aiAbilityCalibrated": row.get("校准后AI人才标签") or row.get("AI人才标签", ""),
-            "noGrowthWarningOriginal": calibrated_no_growth_warning,
+            "noGrowthWarningOriginal": original_no_growth_warning,
             "noGrowthWarningCalibrated": calibrated_no_growth_warning,
             "noGrowthWarning": calibrated_no_growth_warning,
             "backboneOriginal": row.get("是否脊梁骨", ""),
@@ -1810,7 +1815,7 @@ class DataStore:
             "gridImportedOriginal": record.get("importedOriginalGrid", record.get("gridOriginal")),
             "performance": record.get("performanceOriginal", ""),
             "ai": record.get("aiAbilityCalibrated", record.get("aiAbilityOriginal", "")),
-            "growth": record.get("noGrowthWarningCalibrated", record.get("noGrowthWarningOriginal", "")),
+            "growth": record.get("noGrowthWarningOriginal", record.get("noGrowthWarningCalibrated", "")),
             "incentives": self._normalize_multi_value(record.get("incentives", "")),
             "development": self._normalize_multi_value(record.get("developmentAdvice", "")),
         }
@@ -1907,21 +1912,24 @@ class DataStore:
             has_calibrated_grid = bool(result.get("hasCalibratedGrid") or change.get("calibratedGrid"))
             ai_original = baseline.get("ai", result.get("aiAbilityOriginal", ""))
             ai_calibrated = change.get("aiAbilityCalibrated", result.get("aiAbilityCalibrated", ai_original))
-            growth_original = baseline.get("growth", result.get("noGrowthWarningOriginal", ""))
+            ledger_growth_original = str(
+                raw.get("无成长预警", "") or result.get("noGrowthWarningOriginal", "") or ""
+            ).strip()
+            ledger_growth_calibrated = str(
+                raw.get("校准后无成长预警", "")
+                or raw.get("无成长预警", "")
+                or result.get("noGrowthWarningCalibrated", "")
+                or ""
+            ).strip()
+            growth_original = ledger_growth_original or baseline.get("growth", "") or ledger_growth_calibrated
             no_growth_import = (
                 no_growth_lookup["byEmployeeId"].get(self._normalize_employee_id(employee_id))
                 or no_growth_lookup["byName"].get(str(result.get("name") or "").strip())
             )
-            if no_growth_import:
-                imported_verdict = no_growth_import.get("verdict") or ""
-                if imported_verdict:
-                    growth_original = imported_verdict
-                no_growth_calibrated = change.get("noGrowthWarningCalibrated", growth_original)
-            else:
-                no_growth_calibrated = change.get(
-                    "noGrowthWarningCalibrated",
-                    result.get("noGrowthWarningCalibrated", growth_original),
-                )
+            no_growth_calibrated = change.get(
+                "noGrowthWarningCalibrated",
+                ledger_growth_calibrated or result.get("noGrowthWarningCalibrated", growth_original),
+            )
             backbone_calibrated = change.get(
                 "backboneCalibrated",
                 result.get("backboneCalibrated", result.get("backboneOriginal", "")),
@@ -2235,6 +2243,15 @@ class DataStore:
     def rebuild_talent_pools_from_sources(self):
         self.talent_pool_source_dir.mkdir(parents=True, exist_ok=True)
         merged = {}
+        for pool in self.talent_pools().get("pools", []):
+            name = str(pool.get("name", "")).strip()
+            if not name:
+                continue
+            members = merged.setdefault(name, [])
+            for member in pool.get("members", []):
+                member_name = str(member).strip()
+                if member_name and member_name not in members:
+                    members.append(member_name)
         file_stats = []
         excel_files = sorted(
             [path for path in self.talent_pool_source_dir.glob("*.xlsx") if path.is_file()],

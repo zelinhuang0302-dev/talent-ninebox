@@ -2782,26 +2782,44 @@
 
     .import-action-bar {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 12px 16px;
-      flex-wrap: wrap;
+      text-align: center;
     }
 
     .import-merge-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 128px;
+      min-height: 38px;
+      height: auto;
+      padding: 9px 28px;
+      line-height: 1;
+      text-align: center;
       font-size: 14px;
       font-weight: 800;
-      padding: 9px 22px;
     }
 
-    .import-action-bar .status-line { margin: 0; flex: 1; min-width: 200px; }
+    .import-action-bar .status-line { margin: 0; flex: none; min-width: 0; width: auto; }
 
     .import-action-meta {
-      flex: 1;
-      min-width: 200px;
+      width: 100%;
+      max-width: none;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 2px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .import-action-bar #importActionStatus {
+      white-space: nowrap;
+      display: inline-block;
+      max-width: none;
     }
 
     .import-danger-actions {
@@ -3761,6 +3779,69 @@
     .pool-builder-actions {
       display: flex;
       gap: 8px;
+    }
+
+    .import-pool-builder {
+      margin-top: 4px;
+    }
+
+    .pool-entry-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .pool-entry-field {
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .pool-entry-field input {
+      min-height: 36px;
+      padding: 8px 10px;
+      border: 1px solid var(--soft-line);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+      background: #fff;
+    }
+
+    .pool-entry-note {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    #addTalentPoolMemberBtn {
+      min-height: 36px;
+      white-space: nowrap;
+    }
+
+    .import-list-item-pool .pool-list {
+      margin-top: 12px;
+    }
+
+    .import-list-item-pool .pool-list .empty-report {
+      min-height: 72px;
+      padding: 10px 14px;
+      font-size: 12px;
+    }
+
+    .import-list-item-pool .pool-list .pool-item {
+      padding: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .pool-entry-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     #cancelTalentPoolEditBtn {
@@ -6938,6 +7019,7 @@
                 <div>
                   <h1>数据导入</h1>
                   <p>从集团下载分表后分批上传；系统记录文件名并自动合并叠加，同名文件再次上传将覆盖旧版。</p>
+                  <p class="import-page-version" style="margin:4px 0 0;font-size:11px;color:#888;font-weight:700">界面版本 2026-06-17d</p>
                 </div>
               </div>
             </div>
@@ -6966,7 +7048,7 @@
                     <div class="import-list-head">
                       <strong class="import-list-title">盘点台账 Excel</strong>
                       <span class="import-list-tag required">必传</span>
-                      <span class="import-list-hint">多文件叠加；同一人以后上传为准</span>
+                      <span class="import-list-hint">请上传星河-盘点系统后台导出的《盘点-人才台账导出》</span>
                     </div>
                     <div class="import-list-actions">
                       <label class="import-list-pick import-drop-zone" data-drop-for="reviewExcelInput">
@@ -6983,7 +7065,7 @@
                     <div class="import-list-head">
                       <strong class="import-list-title">全部人员 Excel</strong>
                       <span class="import-list-tag">选传</span>
-                      <span class="import-list-hint">万象人员表，补充工号 / 直线经理 / 职务</span>
+                      <span class="import-list-hint">请上传《万象-员工花名册》，需保留工号、姓名、职务、职位、直线经理等字段</span>
                     </div>
                     <div class="import-list-actions">
                       <label class="import-list-pick import-drop-zone" data-drop-for="employeeRosterExcelInput">
@@ -7017,7 +7099,7 @@
                     <div class="import-list-head">
                       <strong class="import-list-title">干部360评分 Excel</strong>
                       <span class="import-list-tag">选传</span>
-                      <span class="import-list-hint">含姓名及上级 / 下级 / 同事评分</span>
+                      <span class="import-list-hint">请上传《360结果-总分》表</span>
                     </div>
                     <div class="import-list-actions">
                       <label class="import-list-pick import-drop-zone" data-drop-for="cadre360ExcelInput">
@@ -7034,7 +7116,7 @@
                     <div class="import-list-head">
                       <strong class="import-list-title">无成长预警表 Excel</strong>
                       <span class="import-list-tag">选传</span>
-                      <span class="import-list-hint">使用无成长预警导入模板，按姓名+工号匹配</span>
+                      <span class="import-list-hint">请上传所属事业群/中心全员《2026年盘点及无成长预警名单》</span>
                     </div>
                     <div class="import-list-actions">
                       <label class="import-list-pick import-drop-zone" data-drop-for="noGrowthExcelInput">
@@ -7045,20 +7127,29 @@
                     </div>
                   </div>
                 </li>
-                <li class="import-list-item">
+                <li class="import-list-item import-list-item-pool">
                   <span class="import-list-num">6</span>
                   <div class="import-list-main">
                     <div class="import-list-head">
-                      <strong class="import-list-title">人才池 Excel</strong>
-                      <span class="import-list-tag">选传</span>
-                      <span class="import-list-hint">表内需含列「人才池名称」「姓名」，一行一人；可多文件叠加</span>
+                      <strong class="import-list-title">人才池录入</strong>
+                      <span class="import-list-tag">选填</span>
+                      <span class="import-list-hint">按类别逐人录入；姓名请与系统盘点台账一致，如有重名请标记数字（如 张三2）</span>
                     </div>
-                    <div class="import-list-actions">
-                      <label class="import-list-pick import-drop-zone" data-drop-for="talentPoolExcelInput">
-                        <input id="talentPoolExcelInput" type="file" accept=".xlsx" multiple>
-                        选择文件
-                      </label>
-                      <div class="import-staged" id="talentPoolStaged"></div>
+                    <div class="pool-builder import-pool-builder">
+                      <div class="pool-entry-row">
+                        <label class="pool-entry-field">
+                          <span>人才池类别</span>
+                          <input id="talentPoolNameInput" type="text" placeholder="如：核心策划" autocomplete="off">
+                        </label>
+                        <label class="pool-entry-field">
+                          <span>姓名</span>
+                          <input id="talentPoolMemberInput" type="text" placeholder="与盘点台账姓名一致" autocomplete="off">
+                        </label>
+                        <button type="button" class="primary" id="addTalentPoolMemberBtn">添加人员</button>
+                      </div>
+                      <p class="pool-entry-note">填写「人才池类别」和「姓名」后点「添加人员」，可连续录入多人；与 1–5 项一并点击「上传并合并」保存，并在九宫格【人才池】筛选中生效。</p>
+                      <div class="status-line" id="talentPoolStatus"></div>
+                      <div class="pool-list" id="talentPoolList"></div>
                     </div>
                   </div>
                 </li>
@@ -7067,7 +7158,7 @@
               <div class="import-action-bar">
                 <button class="primary import-merge-btn" type="button" id="importMergeBtn" disabled>上传并合并</button>
                 <div class="import-action-meta">
-                  <span class="status-line" id="importActionStatus">为 1–6 项选好附件后点击「上传并合并」；合并后请在下方点红色「更新数据」同步九宫格与各分析入口。</span>
+                  <span class="status-line" id="importActionStatus">为 1–6 项选好附件并录入人才池后，点击「上传并合并」；合并后请在下方点红色「更新数据」同步九宫格与各分析入口（含【人才池】筛选）。</span>
                   <div class="import-staged-summary" id="importStagedSummary"></div>
                 </div>
               </div>
@@ -7769,7 +7860,6 @@
     }
 
     function markAiTalentDirty() {
-      pushUndoSnapshot();
       aiTalentDirty = true;
       updateAllCalibrationSaveStatus();
     }
@@ -8598,18 +8688,36 @@
         || person.adjustment?.noGrowthWarningCalibrated !== undefined;
     }
 
+    function ledgerGrowthWarningOriginal(person) {
+      const raw = person.raw || {};
+      return String(raw["无成长预警"] || person.noGrowthWarningOriginal || "").trim();
+    }
+
+    function ledgerGrowthWarningCalibrated(person) {
+      const raw = person.raw || {};
+      return String(
+        raw["校准后无成长预警"] || raw["无成长预警"] || person.noGrowthWarningCalibrated || person.noGrowthWarning || ""
+      ).trim();
+    }
+
     function syncPersonGrowthWarningState(person) {
       ensureSystemGrowthWarning(person);
       if (hasGrowthManualCalibration(person)) return;
-      person.noGrowthWarningCalibrated = person.noGrowthWarningSystem;
-      person.noGrowthWarning = person.noGrowthWarningSystem;
+      const calibrated = ledgerGrowthWarningCalibrated(person) || person.noGrowthWarningCalibrated || person.noGrowthWarningOriginal || "";
+      if (calibrated) {
+        person.noGrowthWarningCalibrated = calibrated;
+        person.noGrowthWarning = calibrated;
+      }
     }
 
     function refreshSystemGrowthWarning(person) {
       ensureSystemGrowthWarning(person);
       if (!hasGrowthManualCalibration(person)) {
-        person.noGrowthWarningCalibrated = person.noGrowthWarningSystem;
-        person.noGrowthWarning = person.noGrowthWarningSystem;
+        const calibrated = ledgerGrowthWarningCalibrated(person) || person.noGrowthWarningCalibrated || person.noGrowthWarningOriginal || "";
+        if (calibrated) {
+          person.noGrowthWarningCalibrated = calibrated;
+          person.noGrowthWarning = calibrated;
+        }
       }
     }
 
@@ -8759,6 +8867,9 @@
       const person = personByEmployeeId(personId);
       if (!person) return;
       const trimmed = String(text || "").trim();
+      const previous = cadreRemarkText(person, kind).trim();
+      if (trimmed === previous) return;
+      pushUndoSnapshot();
       if (kind === "note") {
         setCadreNoteEntries(person, trimmed ? [{ field: null, text: trimmed }] : []);
       } else {
@@ -8819,7 +8930,7 @@
         case "ai":
           return person.aiAbilityOriginal || "";
         case "growth":
-          return person.noGrowthWarningSystem ?? systemGrowthWarningValue(person);
+          return ledgerGrowthWarningOriginal(person) || person.noGrowthWarningOriginal || "";
         case "incentives":
           return normalizeMultiValue(person.incentivesOriginal ?? person.incentives);
         case "developmentAdvice":
@@ -8841,7 +8952,7 @@
           if (hasGrowthManualCalibration(person)) {
             return person.noGrowthWarningCalibrated || person.noGrowthWarning || "";
           }
-          return person.noGrowthWarningSystem ?? systemGrowthWarningValue(person);
+          return ledgerGrowthWarningCalibrated(person) || person.noGrowthWarningCalibrated || person.noGrowthWarning || "";
         case "incentives":
           return normalizeMultiValue(person.incentives);
         case "developmentAdvice":
@@ -8917,6 +9028,7 @@
       const desc = description || `${person.name}：调整${cadreFieldLabels[field] || field}（${formatCadreFieldDisplay(field, previous)} → ${formatCadreFieldDisplay(field, value)}）`;
 
       if (String(value) === String(original)) {
+        pushUndoSnapshot();
         setCadreFieldValue(person, field, value);
         removeCadreFieldReasons(person, field);
         if (field === "growth") {
@@ -8932,6 +9044,7 @@
 
       try {
         const reason = await promptCadreCalibrationReason(person, desc);
+        pushUndoSnapshot();
         setCadreFieldValue(person, field, value);
         if (reason) appendCadreCalibrationReason(person, field, `${desc}：${reason}`);
         if (field !== "growth") refreshSystemGrowthWarning(person);
@@ -9037,7 +9150,7 @@
     function cadreGrowthSelectHtml(person) {
       syncPersonGrowthWarningState(person);
       const diff = hasGrowthCalibrationDifference(person);
-      const originalVal = person.noGrowthWarningOriginal || person.noGrowthWarningSystem || systemGrowthWarningValue(person) || "-";
+      const originalVal = ledgerGrowthWarningOriginal(person) || person.noGrowthWarningOriginal || "-";
       const current = currentGrowthWarning(person) || "-";
       return `
         <div class="cadre-cal-wrap">
@@ -9065,7 +9178,6 @@
     }
 
     function markCalibrationDirty() {
-      pushUndoSnapshot();
       dirty = true;
       syncAllCalibrationViews();
     }
@@ -9121,6 +9233,7 @@
     }
 
     function applyCadreFieldChange(person, field, value) {
+      pushUndoSnapshot();
       setCadreFieldValue(person, field, value);
       markCalibrationDirty();
     }
@@ -9953,18 +10066,27 @@
         const personKey = editor.dataset.aiPersonSuggest;
         const noteKey = editor.dataset.aiPersonNote;
         if (categoryKey) {
+          const previous = aiTalentSettings.categorySuggestions[categoryKey] || "";
+          if (text === previous) return;
+          pushUndoSnapshot();
           if (text) aiTalentSettings.categorySuggestions[categoryKey] = text;
           else delete aiTalentSettings.categorySuggestions[categoryKey];
           markAiTalentDirty();
           return;
         }
         if (personKey) {
+          const previous = aiTalentSettings.personSuggestions[personKey] || "";
+          if (text === previous) return;
+          pushUndoSnapshot();
           if (text) aiTalentSettings.personSuggestions[personKey] = text;
           else delete aiTalentSettings.personSuggestions[personKey];
           markAiTalentDirty();
           return;
         }
         if (noteKey) {
+          const previous = aiTalentSettings.personNotes[noteKey] || "";
+          if (text === previous) return;
+          pushUndoSnapshot();
           if (text) aiTalentSettings.personNotes[noteKey] = text;
           else delete aiTalentSettings.personNotes[noteKey];
           markAiTalentDirty();
@@ -9996,9 +10118,9 @@
     function currentGrowthWarning(person) {
       syncPersonGrowthWarningState(person);
       if (hasGrowthManualCalibration(person)) {
-        return person.noGrowthWarningCalibrated || person.noGrowthWarning || person.noGrowthWarningSystem || "否";
+        return person.noGrowthWarningCalibrated || person.noGrowthWarning || ledgerGrowthWarningCalibrated(person) || "否";
       }
-      return person.noGrowthWarningSystem || systemGrowthWarningValue(person);
+      return ledgerGrowthWarningCalibrated(person) || person.noGrowthWarningCalibrated || person.noGrowthWarning || person.noGrowthWarningOriginal || "否";
     }
 
     function isGrowthWarningPerson(person) {
@@ -10083,7 +10205,7 @@
         sequence: "职务",
         grid: "九宫格",
         aiAbility: "AI人才标签",
-        growthFlag: "是否无成长"
+        growthFlag: "无成长预警"
       };
       const selected = [...growthFilters[key]];
       if (!selected.length) return labels[key] || key;
@@ -10171,7 +10293,7 @@
             <div class="filter-panel" id="growthAiAbilityFilterPanel"></div>
           </div>
           <div class="filter-field" data-growth-filter="growthFlag">
-            <button class="sf-chip" type="button" data-growth-filter-trigger="growthFlag"><span class="sf-chip-text" id="growthGrowthFlagFilterLabel">是否无成长</span><span class="sf-chip-x" data-growth-filter-chip-clear="growthFlag" role="button">×</span></button>
+            <button class="sf-chip" type="button" data-growth-filter-trigger="growthFlag"><span class="sf-chip-text" id="growthGrowthFlagFilterLabel">无成长预警</span><span class="sf-chip-x" data-growth-filter-chip-clear="growthFlag" role="button">×</span></button>
             <div class="filter-panel" id="growthGrowthFlagFilterPanel"></div>
           </div>
         </div>
@@ -10435,7 +10557,7 @@
       syncPersonGrowthWarningState(person);
       const diff = hasGrowthCalibrationDifference(person);
       const current = currentGrowthWarning(person) || "-";
-      const originalVal = person.noGrowthWarningOriginal || person.noGrowthWarningSystem || systemGrowthWarningValue(person) || "-";
+      const originalVal = ledgerGrowthWarningOriginal(person) || person.noGrowthWarningOriginal || "-";
       return `
         <div class="cadre-cal-wrap">
           <select class="cadre-cal-select${diff ? " calibrated" : ""}" data-cadre-field="growth" data-id="${escapeHtml(person.employeeId)}">
@@ -10532,9 +10654,7 @@
     function setTalentPoolForm(pool = null) {
       editingTalentPoolName = pool?.name || "";
       if ($("talentPoolNameInput")) $("talentPoolNameInput").value = pool?.name || "";
-      if ($("talentPoolMembersInput")) $("talentPoolMembersInput").value = (pool?.members || []).join(";");
-      if ($("saveTalentPoolBtn")) $("saveTalentPoolBtn").textContent = pool ? "更新人才池" : "保存人才池";
-      if ($("cancelTalentPoolEditBtn")) $("cancelTalentPoolEditBtn").style.display = pool ? "inline-flex" : "none";
+      if ($("talentPoolMemberInput")) $("talentPoolMemberInput").value = "";
     }
 
     function personTalentPools(person) {
@@ -10697,8 +10817,10 @@
 
     function hasGrowthCalibrationDifference(person) {
       syncPersonGrowthWarningState(person);
-      if (!hasGrowthManualCalibration(person)) return false;
-      return String(person.noGrowthWarningCalibrated || person.noGrowthWarning || "") !== String(person.noGrowthWarningSystem || "否");
+      const original = ledgerGrowthWarningOriginal(person) || person.noGrowthWarningOriginal || "";
+      const calibrated = ledgerGrowthWarningCalibrated(person) || person.noGrowthWarningCalibrated || person.noGrowthWarning || "";
+      if (supervisorAdjustmentItems(person).some(item => item.label === "无成长预警")) return true;
+      return String(calibrated || "") !== String(original || "");
     }
 
     function hasPerformanceDifference(person) {
@@ -11183,14 +11305,16 @@
       const response = await fetch("/api/talent-pools");
       const payload = await response.json();
       talentPools = payload.pools || [];
+      talentPoolDirty = false;
       renderTalentPoolList();
+      updateStagedSummary();
     }
 
     function renderTalentPoolList() {
       const list = $("talentPoolList");
       if (!list) return;
       if (!talentPools.length) {
-        list.innerHTML = `<div class="empty-report">暂无人才池。输入名称和人员名单后保存。</div>`;
+        list.innerHTML = `<div class="empty-report">暂无人才池。请在上方填写类别与姓名后添加。</div>`;
         setTalentPoolForm();
         return;
       }
@@ -11221,21 +11345,22 @@
         });
       });
       list.querySelectorAll("[data-pool-member-delete]").forEach(button => {
-        button.addEventListener("click", async () => {
+        button.addEventListener("click", () => {
           const pool = talentPools.find(item => item.name === button.dataset.poolMemberDelete);
           if (!pool) return;
           pool.members = (pool.members || []).filter(member => member !== button.dataset.memberName);
-          if (editingTalentPoolName === pool.name) {
-            $("talentPoolMembersInput").value = pool.members.join(";");
-          }
-          await saveTalentPools();
+          markTalentPoolDirty();
+          renderTalentPoolList();
+          if ($("talentPoolStatus")) $("talentPoolStatus").textContent = "已移除，请点击「上传并合并」保存。";
         });
       });
       list.querySelectorAll("[data-pool-delete]").forEach(button => {
-        button.addEventListener("click", async () => {
+        button.addEventListener("click", () => {
           talentPools = talentPools.filter(pool => pool.name !== button.dataset.poolDelete);
           if (editingTalentPoolName === button.dataset.poolDelete) setTalentPoolForm();
-          await saveTalentPools();
+          markTalentPoolDirty();
+          renderTalentPoolList();
+          if ($("talentPoolStatus")) $("talentPoolStatus").textContent = "已删除，请点击「上传并合并」保存。";
         });
       });
     }
@@ -11249,38 +11374,63 @@
       const payload = await response.json();
       if (!response.ok || payload.error) throw new Error(payload.error || "保存失败");
       talentPools = payload.pools || [];
+      talentPoolDirty = false;
       renderTalentPoolList();
       fillMultiFilter("talentPool", unique(talentPools.map(pool => pool.name)).sort());
       bindFilterPanels();
       updateFilterLabels();
       render();
-      $("talentPoolStatus").textContent = "人才池已保存。";
+      updateStagedSummary();
+      if ($("talentPoolStatus")) $("talentPoolStatus").textContent = "人才池已保存。";
     }
 
-    async function upsertTalentPool() {
-      const name = $("talentPoolNameInput").value.trim();
-      const members = parseTalentPoolMembers($("talentPoolMembersInput").value);
-      if (!name) {
-        $("talentPoolStatus").textContent = "请填写人才池名称。";
+    async function addTalentPoolMember() {
+      const category = $("talentPoolNameInput")?.value.trim();
+      const member = $("talentPoolMemberInput")?.value.trim();
+      const status = $("talentPoolStatus");
+      if (!category) {
+        if (status) status.textContent = "请填写人才池类别。";
+        $("talentPoolNameInput")?.focus();
         return;
       }
-      if (!members.length) {
-        $("talentPoolStatus").textContent = "请用英文分号分隔填写至少一个人名。";
+      if (!member) {
+        if (status) status.textContent = "请填写姓名。";
+        $("talentPoolMemberInput")?.focus();
         return;
       }
-      if (editingTalentPoolName && editingTalentPoolName !== name && talentPools.some(pool => pool.name === name)) {
-        $("talentPoolStatus").textContent = "人才池名称已存在，请换一个名称。";
+      let pool = talentPools.find(item => item.name === category);
+      if (!pool) {
+        pool = { name: category, members: [] };
+        talentPools.push(pool);
+      }
+      if ((pool.members || []).includes(member)) {
+        if (status) status.textContent = `「${member}」已在「${category}」中。`;
         return;
       }
-      const existing = talentPools.find(pool => pool.name === (editingTalentPoolName || name));
-      if (existing) {
-        existing.name = name;
-        existing.members = members;
-      } else {
-        talentPools.push({ name, members });
-      }
-      await saveTalentPools();
-      setTalentPoolForm();
+      pool.members.push(member);
+      markTalentPoolDirty();
+      editingTalentPoolName = category;
+      renderTalentPoolList();
+      if ($("talentPoolMemberInput")) $("talentPoolMemberInput").value = "";
+      $("talentPoolMemberInput")?.focus();
+      if (status) status.textContent = `已添加：${category} · ${member}（待合并保存）`;
+    }
+
+    function initTalentPoolEntry() {
+      if ($("addTalentPoolMemberBtn")?.dataset.bound) return;
+      $("addTalentPoolMemberBtn").dataset.bound = "1";
+      $("addTalentPoolMemberBtn")?.addEventListener("click", () => {
+        addTalentPoolMember().catch(error => {
+          if ($("talentPoolStatus")) $("talentPoolStatus").textContent = `保存失败：${error.message}`;
+        });
+      });
+      $("talentPoolMemberInput")?.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          addTalentPoolMember().catch(() => {});
+        }
+      });
+      loadTalentPools().catch(() => {});
     }
 
     function formatFileSize(size) {
@@ -11511,10 +11661,21 @@
       profiles: { endpoint: "/api/import/annual-performance-excel", stagedId: "profilesStaged", inputId: "profileJsonInput", label: "25年度绩效" },
       cadre360: { endpoint: "/api/import/cadre-360-excel", stagedId: "cadre360Staged", inputId: "cadre360ExcelInput", label: "干部360评分" },
       noGrowth: { endpoint: "/api/import/no-growth-excel", stagedId: "noGrowthStaged", inputId: "noGrowthExcelInput", label: "无成长表" },
-      talentPool: { endpoint: "/api/import/talent-pool-excel", stagedId: "talentPoolStaged", inputId: "talentPoolExcelInput", label: "人才池" },
     };
 
-    const importStaged = { review: [], employee: [], profiles: [], cadre360: [], noGrowth: [], talentPool: [] };
+    const importStaged = { review: [], employee: [], profiles: [], cadre360: [], noGrowth: [] };
+    let talentPoolDirty = false;
+
+    function markTalentPoolDirty() {
+      talentPoolDirty = true;
+      updateStagedSummary();
+    }
+
+    function talentPoolPendingSummary() {
+      if (!talentPoolDirty || !talentPools.length) return "";
+      const memberCount = talentPools.reduce((sum, pool) => sum + (pool.members?.length || 0), 0);
+      return `人才池 ${talentPools.length} 类 / ${memberCount} 人`;
+    }
 
     function moduleForInput(inputId) {
       return Object.keys(importModuleConfig).find(key => importModuleConfig[key].inputId === inputId);
@@ -11555,16 +11716,20 @@
       const summary = $("importStagedSummary");
       const btn = $("importMergeBtn");
       const total = totalStagedCount();
-      if (btn) btn.disabled = total === 0;
+      const poolSummary = talentPoolPendingSummary();
+      if (btn) btn.disabled = total === 0 && !poolSummary;
       if (!summary) return;
-      if (!total) {
-        summary.textContent = "";
-        return;
-      }
       const parts = Object.keys(importModuleConfig)
         .filter(key => importStaged[key].length)
         .map(key => `${importModuleConfig[key].label} ${importStaged[key].length}`);
-      summary.textContent = `已选 ${total} 个文件：${parts.join(" · ")}`;
+      if (poolSummary) parts.push(poolSummary);
+      if (!parts.length) {
+        summary.textContent = "";
+        return;
+      }
+      summary.textContent = total
+        ? `已选 ${total} 个文件${poolSummary ? ` · ${poolSummary}` : ""}：${parts.join(" · ")}`
+        : poolSummary;
     }
 
     function integritySummaryText(data) {
@@ -11643,14 +11808,19 @@
     async function uploadAllStaged() {
       const status = $("importActionStatus");
       const modules = Object.keys(importModuleConfig).filter(key => importStaged[key].length);
-      if (!modules.length) {
-        if (status) status.textContent = "请先为至少一个项目选择文件。";
+      const poolSummary = talentPoolPendingSummary();
+      if (!modules.length && !poolSummary) {
+        if (status) status.textContent = "请先为 1–5 项选择文件，或在第 6 项录入人才池。";
         return;
       }
       const btn = $("importMergeBtn");
       if (btn) btn.disabled = true;
       try {
         let totalFiles = 0;
+        if (talentPoolDirty) {
+          if (status) status.textContent = "正在保存人才池…";
+          await saveTalentPools();
+        }
         for (const module of modules) {
           const config = importModuleConfig[module];
           if (status) status.textContent = `正在上传并合并：${config.label}…`;
@@ -11673,13 +11843,18 @@
         applyImportSourceLabel(inventoryData.summary || {});
         await loadPeople({ skipInventoryRefresh: true });
         await loadTalentPools().catch(() => {});
+        const poolCount = (talentPools || []).length;
+        const poolMemberCount = talentPools.reduce((sum, pool) => sum + (pool.members?.length || 0), 0);
         if (status) {
-          status.textContent = `已上传并合并 ${totalFiles} 个文件，当前合计 ${inventoryData.summary?.peopleCount || 0} 人。请点下方红色「更新数据」确认列表。`;
+          const filePart = totalFiles ? `已上传并合并 ${totalFiles} 个文件` : "人才池已保存";
+          const poolPart = poolCount ? ` · ${poolCount} 个人才池 / ${poolMemberCount} 人` : "";
+          status.textContent = `${filePart}${poolPart}，当前合计 ${inventoryData.summary?.peopleCount || 0} 人。请点下方红色「更新数据」确认列表（九宫格【人才池】筛选已同步）。`;
         }
       } catch (error) {
         if (status) status.textContent = `上传失败：${error.message}`;
       } finally {
         if (btn) btn.disabled = false;
+        updateStagedSummary();
       }
     }
 
@@ -11809,6 +11984,7 @@
         });
       });
       initImportDangerModal();
+      initTalentPoolEntry();
       updateStagedSummary();
       $("importFileInventory")?.addEventListener("click", event => {
         const btn = event.target.closest("[data-del-module]");
@@ -11836,8 +12012,14 @@
 
       if (summaryNode) {
         const parts = blocks
-          .filter(item => item.block?.fileCount)
-          .map(item => `<span>${escapeHtml(item.block.label)} <strong>${item.block.fileCount}</strong> 个 / ${item.block.totalPeople || 0} 人</span>`);
+          .filter(item => item.block?.fileCount || (item.key === "talentPool" && item.block?.totalPeople))
+          .map(item => {
+            if (item.key === "talentPool" && !item.block?.fileCount) {
+              const memberCount = (talentPools || []).reduce((sum, pool) => sum + (pool.members?.length || 0), 0);
+              return `<span>${escapeHtml(item.block.label)} <strong>${item.block.totalPeople || 0}</strong> 类 / ${memberCount} 人</span>`;
+            }
+            return `<span>${escapeHtml(item.block.label)} <strong>${item.block.fileCount}</strong> 个 / ${item.block.totalPeople || 0} 人</span>`;
+          });
         summaryNode.innerHTML = parts.length
           ? `${parts.join("")}<span class="import-merge-hint">多文件自动叠加合并</span>`
           : `<span class="import-merge-hint">上传后在此查看记录，避免重复上传同一文件</span>`;
@@ -11861,6 +12043,15 @@
       rows.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
 
       if (!rows.length) {
+        if (importInventoryFilter === "talentPool" && (talentPools || []).length) {
+          const memberCount = talentPools.reduce((sum, pool) => sum + (pool.members?.length || 0), 0);
+          host.innerHTML = `
+            <div class="empty-report">
+              当前人才池为手动录入，共 ${talentPools.length} 类 / ${memberCount} 人。
+              ${talentPools.map(pool => `<div style="margin-top:6px"><strong>${escapeHtml(pool.name)}</strong>：${escapeHtml((pool.members || []).join("、")) || "—"}</div>`).join("")}
+            </div>`;
+          return;
+        }
         host.innerHTML = `<div class="empty-report">${
           totalFiles
             ? "当前筛选下暂无记录，可切换上方标签查看其他类型。"
@@ -11911,6 +12102,10 @@
       if (btn) btn.disabled = true;
       if (showStatus && status) status.textContent = "正在更新数据（重新合并导入文件 + 同步九宫格与各分析入口）…";
       try {
+        if (talentPoolDirty) {
+          if (showStatus && status) status.textContent = "正在保存人才池…";
+          await saveTalentPools();
+        }
         const refreshResponse = await fetch("/api/import/refresh", { method: "POST", cache: "no-store" });
         const data = await refreshResponse.json();
         if (!refreshResponse.ok || data.error) throw new Error(data.error || "服务器合并失败");
@@ -11918,11 +12113,13 @@
         applyImportSourceLabel(data.summary || {});
         renderImportFileInventory(data);
         await loadPeople();
+        await loadTalentPools().catch(() => {});
         const totalFiles = ["review", "employee", "profiles", "cadre360", "noGrowth", "talentPool"]
           .reduce((sum, key) => sum + (data[key]?.fileCount || 0), 0);
-        const poolCount = data.talentPool?.totalPeople || 0;
+        const poolCount = (talentPools || []).length;
+        const poolMemberCount = talentPools.reduce((sum, pool) => sum + (pool.members?.length || 0), 0);
         if (showStatus && status) {
-          status.textContent = `已同步：${data.summary?.peopleCount || 0} 人 · ${totalFiles} 个文件${poolCount ? ` · ${poolCount} 个人才池` : ""} · 九宫格/干部/成长性/AI 入口已刷新。`;
+          status.textContent = `已同步：${data.summary?.peopleCount || 0} 人 · ${totalFiles} 个文件${poolCount ? ` · ${poolCount} 个人才池 / ${poolMemberCount} 人` : ""} · 九宫格/干部/成长性/AI 入口已刷新（含【人才池】筛选）。`;
         }
       } catch (error) {
         if (showStatus && status) status.textContent = `更新失败：${error.message}`;
@@ -12558,7 +12755,7 @@
     }
 
     function profileGrowthOriginalHtml(person) {
-      const original = person.noGrowthWarningOriginal || "-";
+      const original = ledgerGrowthWarningOriginal(person) || person.noGrowthWarningOriginal || "-";
       const valueHtml = profileGrowthWarningValueHtml(person, original, "original");
       const body = `
         <div class="profile-detail-line">

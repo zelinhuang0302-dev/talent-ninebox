@@ -34,3 +34,12 @@ data/25年度绩效/
 data/报告生成/generated_report.json
 data/报告生成/history/
 release/*.zip
+release/logs/
+
+# Build / scratch
+build/
+dist/
+_check.js
+_orig_report_extract/
+_orig_report_html.txt
+_page2_diff.txt
